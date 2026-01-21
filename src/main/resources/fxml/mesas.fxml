@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane fx:id="mainPane" xmlns="http://javafx.com/javafx/20.0.1" 
+            xmlns:fx="http://javafx.com/fxml/1" 
+            fx:controller="com.barvip.controller.MesasController"
+            stylesheets="@../css/styles.css">
+    
+    <!-- TOP: Barra de título y filtros -->
+    <top>
+        <VBox spacing="10" style="-fx-background-color: #2c3e50; -fx-padding: 15;">
+            <!-- Título -->
+            <HBox alignment="CENTER_LEFT" spacing="15">
+                <Label text="🪑 Gestión de Mesas" textFill="white">
+                    <font>
+                        <Font name="System Bold" size="24"/>
+                    </font>
+                </Label>
+                
+                <Region HBox.hgrow="ALWAYS"/>
+                
+                <!-- Botón Nueva Mesa -->
+                <Button fx:id="btnNuevaMesa" text="➕ Nueva Mesa" 
+                        onAction="#handleNuevaMesa"
+                        style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 8 15; -fx-cursor: hand;">
+                </Button>
+                
+                <!-- Botón Refrescar -->
+                <Button fx:id="btnRefrescar" text="🔄 Refrescar" 
+                        onAction="#handleRefrescar"
+                        style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 8 15; -fx-cursor: hand;">
+                </Button>
+            </HBox>
+            
+            <!-- Filtros y Estadísticas -->
+            <HBox spacing="20" alignment="CENTER_LEFT">
+                <!-- Filtro de ubicación -->
+                <HBox spacing="8" alignment="CENTER_LEFT">
+                    <Label text="Ubicación:" textFill="white" style="-fx-font-weight: bold;"/>
+                    <ComboBox fx:id="filtroUbicacion" prefWidth="150" 
+                              style="-fx-background-color: white; -fx-font-size: 12px;"/>
+                </HBox>
+                
+                <Separator orientation="VERTICAL" prefHeight="30"/>
+                
+                <!-- Estadísticas -->
+                <HBox spacing="30" alignment="CENTER_LEFT">
+                    <Label fx:id="lblTotal" text="Total: 0" textFill="white" 
+                           style="-fx-font-weight: bold; -fx-font-size: 13px;"/>
+                    
+                    <Label fx:id="lblDisponibles" text="Disponibles: 0" textFill="#2ecc71" 
+                           style="-fx-font-weight: bold; -fx-font-size: 13px;"/>
+                    
+                    <Label fx:id="lblOcupadas" text="Ocupadas: 0" textFill="#e74c3c" 
+                           style="-fx-font-weight: bold; -fx-font-size: 13px;"/>
+                    
+                    <Label fx:id="lblReservadas" text="Reservadas: 0" textFill="#f39c12" 
+                           style="-fx-font-weight: bold; -fx-font-size: 13px;"/>
+                </HBox>
+            </HBox>
+        </VBox>
+    </top>
+    
+    <!-- CENTER: Grid de mesas -->
+    <center>
+        <ScrollPane fitToWidth="true" fitToHeight="true" 
+                    style="-fx-background-color: #ecf0f1; -fx-background: #ecf0f1;">
+            <content>
+                <VBox style="-fx-background-color: #ecf0f1;">
+                    <padding>
+                        <Insets top="20" right="20" bottom="20" left="20"/>
+                    </padding>
+                    
+                    <!-- Leyenda de colores -->
+                    <HBox spacing="25" alignment="CENTER" style="-fx-background-color: white; -fx-padding: 15; -fx-background-radius: 8;">
+                        <VBox.margin>
+                            <Insets bottom="20"/>
+                        </VBox.margin>
+                        
+                        <Label text="LEYENDA:" style="-fx-font-weight: bold; -fx-font-size: 12px;"/>
+                        
+                        <HBox spacing="5" alignment="CENTER">
+                            <Region prefWidth="20" prefHeight="20" 
+                                    style="-fx-background-color: #2ecc71; -fx-background-radius: 4;"/>
+                            <Label text="Disponible" style="-fx-font-size: 11px;"/>
+                        </HBox>
+                        
+                        <HBox spacing="5" alignment="CENTER">
+                            <Region prefWidth="20" prefHeight="20" 
+                                    style="-fx-background-color: #e74c3c; -fx-background-radius: 4;"/>
+                            <Label text="Ocupada" style="-fx-font-size: 11px;"/>
+                        </HBox>
+                        
+                        <HBox spacing="5" alignment="CENTER">
+                            <Region prefWidth="20" prefHeight="20" 
+                                    style="-fx-background-color: #f39c12; -fx-background-radius: 4;"/>
+                            <Label text="Reservada" style="-fx-font-size: 11px;"/>
+                        </HBox>
+                        
+                        <HBox spacing="5" alignment="CENTER">
+                            <Region prefWidth="20" prefHeight="20" 
+                                    style="-fx-background-color: #95a5a6; -fx-background-radius: 4;"/>
+                            <Label text="Limpieza" style="-fx-font-size: 11px;"/>
+                        </HBox>
+                        
+                        <HBox spacing="5" alignment="CENTER">
+                            <Region prefWidth="20" prefHeight="20" 
+                                    style="-fx-background-color: #34495e; -fx-background-radius: 4;"/>
+                            <Label text="Mantenimiento" style="-fx-font-size: 11px;"/>
+                        </HBox>
+                    </HBox>
+                    
+                    <!-- Grid de mesas -->
+                    <GridPane fx:id="mesasGrid" hgap="15" vgap="15" 
+                              style="-fx-background-color: transparent;">
+                        <padding>
+                            <Insets top="10"/>
+                        </padding>
+                    </GridPane>
+                </VBox>
+            </content>
+        </ScrollPane>
+    </center>
+    
+    <!-- BOTTOM: Información adicional -->
+    <bottom>
+        <HBox alignment="CENTER" spacing="10" 
+              style="-fx-background-color: #34495e; -fx-padding: 10;">
+            <Label text="💡 Haz clic en cualquier mesa para ver opciones" 
+                   textFill="white" style="-fx-font-style: italic; -fx-font-size: 11px;"/>
+            <Separator orientation="VERTICAL" prefHeight="15"/>
+            <Label text="🔄 Actualización automática cada 30 segundos" 
+                   textFill="#95a5a6" style="-fx-font-size: 10px;"/>
+        </HBox>
+    </bottom>
+    
+</BorderPane>

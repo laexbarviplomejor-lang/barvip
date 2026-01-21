@@ -1,0 +1,54 @@
+ANÁLISIS COMPLETO DEL MÓDULO DE PAGOS
+Perfecto, ahora tengo toda la información. Veo varios problemas críticos que están impidiendo que el módulo funcione correctamente.
+
+❌ PROBLEMAS IDENTIFICADOS
+1. INCONSISTENCIA CRÍTICA: Campo IVA vs IMPUESTO
+En la Base de Datos PostgreSQL:
+
+La columna se llama impuesto ✅
+
+En el Modelo Orden.java:
+
+El getter/setter se llama getIva() / setIva() ❌
+
+En OrdenDAO.java:
+javaorden.setIva(rs.getBigDecimal("impuesto")); // ✅ CORRECTO - mapea bien
+stmt.setBigDecimal(7, orden.getIva() != null ? orden.getIva() : BigDecimal.ZERO); // ✅ Envía bien
+En PagosController.java:
+javalblIVA.setText("$" + iva.setScale(2, RoundingMode.HALF_UP)); // ❌ Variable se llama 'iva' pero debería ser consistente
+2. PROBLEMA EN PagoDAO - Campo codigo_autorizacion
+En la BD:
+
+Columna: codigo_autorizacion
+
+En PagoDAO SQL:
+sqlcodigo_autorizacion  // ✅ CORRECTO
+En modelo Pago.java:
+javaprivate String autorizacion;  // ❌ Inconsistente - debería ser codigoAutorizacion
+3. Estados de Orden - Falta en CHECK CONSTRAINT
+Tu tabla permite: 'ABIERTA', 'PROCESANDO', 'LISTA', 'SERVIDA', 'PENDIENTE_PAGO', 'PAGO_PARCIAL', 'PAGADA', 'STANDBY', 'COMPLETADA', 'CANCELADA'
+Pero en Orden.java usas:
+javapublic static final String ESTADO_PENDIENTE = "PENDIENTE";  // ❌ NO EXISTE EN BD
+public static final String ESTADO_EN_PROCESO = "EN_PROCESO"; // ❌ NO EXISTE EN BD
+
+🔧 SOLUCIONES
+Voy a entregarte archivos corregidos y optimizados listos para producción:Orden.java - CORREGIDOCode package com.barvip.model.venta;
+
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * MODELO DE ORDEN - CORREGIDO Y OPTIMIZADO
+ * 100% Alineado con PostgreSQL tabla 'ordenes'
+ * EstadPago.java - CORREGIDOCode package com.barvip.model.venta;
+
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+
+/**
+ * MODELO DE PAGO - CORREGIDO Y OPTIMIZADO
+ * 100% Alineado con PostgreSQL tabla 'pagos'
+ * 
+ * Ubicación: C:\BARVIP\src\main\java\com\barvip\model\venAhora voy a crear el PagosController optimizado y el script SQL para probar el sistema:PagosController.java - OPTIMIZADO FINAL

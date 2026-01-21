@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.barvip.controller.MembresiasController"
+      spacing="20"
+      style="-fx-background-color: #ECF0F1;">
+    
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+    
+    <!-- HEADER -->
+    <HBox alignment="CENTER_LEFT" spacing="20">
+        <Label text="GESTIÓN DE MEMBRESÍAS VIP" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #2C3E50;"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <TextField fx:id="txtBuscar" promptText="🔍 Buscar por nombre, DUI, teléfono..." prefWidth="300" style="-fx-font-size: 14px;"/>
+        <Button fx:id="btnActualizar" text="🔄 Actualizar" onAction="#handleActualizar" styleClass="btn-primary"/>
+    </HBox>
+    
+    <Separator/>
+    
+    <!-- CONTENIDO PRINCIPAL -->
+    <SplitPane dividerPositions="0.6" VBox.vgrow="ALWAYS">
+        
+        <!-- PANEL IZQUIERDO: TABLA -->
+        <VBox spacing="10">
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Button fx:id="btnNuevo" text="➕ Nueva Membresía" onAction="#handleNuevo" styleClass="btn-success"/>
+                <Button fx:id="btnEditar" text="✏️ Editar" onAction="#handleEditar" styleClass="btn-primary"/>
+                <Button fx:id="btnEliminar" text="🗑️ Cancelar" onAction="#handleEliminar" styleClass="btn-danger"/>
+                <Button fx:id="btnVerQR" text="📱 Ver QR" onAction="#handleVerQR" styleClass="btn-primary"/>
+                <Button fx:id="btnRenovar" text="🔄 Renovar" onAction="#handleRenovar" styleClass="btn-warning"/>
+            </HBox>
+            
+            <TableView fx:id="tableMembresias" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colNumero" text="N° Membresía" prefWidth="100"/>
+                    <TableColumn fx:id="colNombre" text="Nombre Completo" prefWidth="200"/>
+                    <TableColumn fx:id="colDUI" text="DUI" prefWidth="120"/>
+                    <TableColumn fx:id="colTelefono" text="Teléfono" prefWidth="100"/>
+                    <TableColumn fx:id="colTipo" text="Tipo" prefWidth="100"/>
+                    <TableColumn fx:id="colEstado" text="Estado" prefWidth="100"/>
+                    <TableColumn fx:id="colVencimiento" text="Vencimiento" prefWidth="120"/>
+                </columns>
+            </TableView>
+        </VBox>
+        
+        <!-- PANEL DERECHO: FORMULARIO -->
+        <ScrollPane fitToWidth="true">
+            <VBox spacing="15" style="-fx-background-color: white; -fx-padding: 20; -fx-background-radius: 10;">
+                
+                <Label text="DATOS DE MEMBRESÍA" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #2C3E50;"/>
+                <Separator/>
+                
+                <!-- Número de Membresía -->
+                <VBox spacing="5">
+                    <Label text="Número de Membresía:" style="-fx-font-weight: bold;"/>
+                    <TextField fx:id="txtNumero" promptText="Se genera automáticamente" editable="false"/>
+                </VBox>
+                
+                <!-- Nombre Completo -->
+                <VBox spacing="5">
+                    <Label text="Nombre Completo: *" style="-fx-font-weight: bold;"/>
+                    <TextField fx:id="txtNombre" promptText="Ingrese nombre completo"/>
+                </VBox>
+                
+                <!-- Fecha de Nacimiento -->
+                <VBox spacing="5">
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Label text="Fecha de Nacimiento: *" style="-fx-font-weight: bold;"/>
+                        <Label fx:id="lblEdad" style="-fx-text-fill: #3498DB; -fx-font-weight: bold;"/>
+                    </HBox>
+                    <DatePicker fx:id="dpFechaNacimiento" promptText="Seleccione fecha" maxWidth="Infinity"/>
+                </VBox>
+                
+                <!-- Dirección -->
+                <VBox spacing="5">
+                    <Label text="Dirección: *" style="-fx-font-weight: bold;"/>
+                    <TextArea fx:id="txtDireccion" promptText="Ingrese dirección completa" prefRowCount="2"/>
+                </VBox>
+                
+                <!-- Teléfono -->
+                <VBox spacing="5">
+                    <Label text="Teléfono: * (Formato: 7XXX-XXXX)" style="-fx-font-weight: bold;"/>
+                    <TextField fx:id="txtTelefono" promptText="7123-4567"/>
+                </VBox>
+                
+                <!-- DUI/Pasaporte -->
+                <VBox spacing="5">
+                    <Label text="DUI/Pasaporte: * (Formato: 12345678-9)" style="-fx-font-weight: bold;"/>
+                    <TextField fx:id="txtDUI" promptText="12345678-9"/>
+                </VBox>
+                
+                <!-- Email -->
+                <VBox spacing="5">
+                    <Label text="Email:" style="-fx-font-weight: bold;"/>
+                    <TextField fx:id="txtEmail" promptText="ejemplo@email.com"/>
+                </VBox>
+                
+                <!-- Tipo de Membresía -->
+                <VBox spacing="5">
+                    <Label text="Tipo de Membresía: *" style="-fx-font-weight: bold;"/>
+                    <ComboBox fx:id="cmbTipo" maxWidth="Infinity"/>
+                </VBox>
+                
+                <Separator/>
+                
+                <!-- Información de Membresía -->
+                <VBox spacing="10" style="-fx-background-color: #E8F4F8; -fx-padding: 15; -fx-background-radius: 5;">
+                    <HBox spacing="10">
+                        <Label text="Código QR:" style="-fx-font-weight: bold;"/>
+                        <Label fx:id="lblCodigoQR" style="-fx-text-fill: #3498DB;"/>
+                    </HBox>
+                    <HBox spacing="10">
+                        <Label text="Fecha de Inscripción:" style="-fx-font-weight: bold;"/>
+                        <Label fx:id="lblFechaInscripcion" style="-fx-text-fill: #27AE60;"/>
+                    </HBox>
+                    <HBox spacing="10">
+                        <Label text="Fecha de Vencimiento:" style="-fx-font-weight: bold;"/>
+                        <Label fx:id="lblFechaVencimiento" style="-fx-text-fill: #E74C3C;"/>
+                    </HBox>
+                </VBox>
+                
+                <!-- Notas -->
+                <VBox spacing="5">
+                    <Label text="Notas Adicionales:" style="-fx-font-weight: bold;"/>
+                    <TextArea fx:id="txtNotas" promptText="Observaciones o comentarios" prefRowCount="3"/>
+                </VBox>
+                
+                <Separator/>
+                
+                <!-- Botones -->
+                <HBox spacing="10" alignment="CENTER">
+                    <Button fx:id="btnGuardar" text="💾 GUARDAR" onAction="#handleGuardar" styleClass="btn-success" prefWidth="150"/>
+                    <Button fx:id="btnCancelar" text="❌ CANCELAR" onAction="#handleCancelar" styleClass="btn-danger" prefWidth="150"/>
+                </HBox>
+                
+                <Label text="* Campos obligatorios" style="-fx-text-fill: #E74C3C; -fx-font-size: 11px;"/>
+            </VBox>
+        </ScrollPane>
+    </SplitPane>
+</VBox>

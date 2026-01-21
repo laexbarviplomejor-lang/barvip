@@ -1,0 +1,68 @@
+2026-01-07 16:44:48.199 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-01-07 16:44:48.410 [JavaFX Application Thread] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@79708187
+2026-01-07 16:44:48.412 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-01-07 16:44:48.430 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - Tables created/verified successfully
+2026-01-07 16:44:48.446 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - Initial data inserted successfully
+2026-01-07 16:44:48.454 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - Column 'destino_preparacion' exists in orden_detalles
+2026-01-07 16:44:48.458 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - Indexes created/verified successfully
+2026-01-07 16:44:48.458 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - Database initialized successfully
+2026-01-07 16:44:48.649 [JavaFX Application Thread] INFO  c.barvip.controller.LoginController - Inicializando LoginController
+2026-01-07 16:44:48.923 [JavaFX Application Thread] INFO  com.barvip.MainApp - Aplicaci贸n iniciada correctamente
+2026-01-07 16:44:56.864 [JavaFX Application Thread] WARN  c.barvip.controller.LoginController - Intento de login fallido: admin
+2026-01-07 16:45:10.502 [JavaFX Application Thread] WARN  c.barvip.controller.LoginController - Intento de login fallido: admin
+2026-01-07 16:45:12.446 [JavaFX Application Thread] INFO  com.barvip.MainApp - Cerrando aplicaci贸n...
+2026-01-07 16:45:12.446 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-01-07 16:45:12.450 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-01-07 16:45:12.451 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - Database connection pool closed
+2026-01-07 16:48:05.471 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-01-07 16:48:05.656 [JavaFX Application Thread] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@4af7d34
+2026-01-07 16:48:05.657 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-01-07 16:48:05.666 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - Tables created/verified successfully
+2026-01-07 16:48:05.674 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - Initial data inserted successfully
+2026-01-07 16:48:05.682 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - Column 'destino_preparacion' exists in orden_detalles
+2026-01-07 16:48:05.686 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - Indexes created/verified successfully
+2026-01-07 16:48:05.686 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - Database initialized successfully
+2026-01-07 16:48:05.823 [JavaFX Application Thread] INFO  c.barvip.controller.LoginController - Inicializando LoginController
+2026-01-07 16:48:06.050 [JavaFX Application Thread] INFO  com.barvip.MainApp - Aplicaci贸n iniciada correctamente
+2026-01-07 16:48:11.397 [JavaFX Application Thread] WARN  c.barvip.controller.LoginController - Intento de login fallido: admin
+2026-01-07 16:48:22.193 [JavaFX Application Thread] WARN  c.barvip.controller.LoginController - Intento de login fallido: admin
+2026-01-07 16:53:15.265 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-01-07 16:53:15.482 [JavaFX Application Thread] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@19ec9546
+2026-01-07 16:53:15.483 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-01-07 16:53:15.492 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - Tables created/verified successfully
+2026-01-07 16:53:15.499 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - Initial data inserted successfully
+2026-01-07 16:53:15.507 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - Column 'destino_preparacion' exists in orden_detalles
+2026-01-07 16:53:15.511 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - Indexes created/verified successfully
+2026-01-07 16:53:15.511 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - Database initialized successfully
+2026-01-07 16:53:15.644 [JavaFX Application Thread] INFO  c.barvip.controller.LoginController - Inicializando LoginController
+2026-01-07 16:53:15.882 [JavaFX Application Thread] INFO  com.barvip.MainApp - Aplicaci贸n iniciada correctamente
+2026-01-07 16:53:22.767 [JavaFX Application Thread] INFO  c.barvip.controller.LoginController - Login exitoso: Administrador (ADMIN)
+2026-01-07 16:54:00.335 [JavaFX Application Thread] INFO  com.barvip.MainApp - Cerrando aplicaci贸n...
+2026-01-07 16:54:00.336 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-01-07 16:54:00.338 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-01-07 16:54:00.338 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - Database connection pool closed
+2026-01-07 16:54:07.997 [JavaFX Application Thread] INFO  c.barvip.controller.LoginController - Login exitoso: Administrador (ADMIN)
+2026-01-07 19:08:21.706 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=2h14m15s871ms922祍500ns).
+2026-01-07 19:09:37.318 [JavaFX Application Thread] INFO  com.barvip.MainApp - Cerrando aplicaci贸n...
+2026-01-07 19:09:37.319 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-01-07 19:09:37.322 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-01-07 19:09:37.322 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - Database connection pool closed
+2026-01-07 20:23:21.020 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-01-07 20:23:21.225 [JavaFX Application Thread] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@388e33bd
+2026-01-07 20:23:21.226 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-01-07 20:23:21.240 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - Tables created/verified successfully
+2026-01-07 20:23:21.261 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - Initial data inserted successfully
+2026-01-07 20:23:21.270 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - Column 'destino_preparacion' exists in orden_detalles
+2026-01-07 20:23:21.275 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - Indexes created/verified successfully
+2026-01-07 20:23:21.275 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - Database initialized successfully
+2026-01-07 20:23:21.445 [JavaFX Application Thread] INFO  c.barvip.controller.LoginController - Inicializando LoginController
+2026-01-07 20:23:21.671 [JavaFX Application Thread] INFO  com.barvip.MainApp - Aplicaci贸n iniciada correctamente
+2026-01-07 20:23:30.443 [JavaFX Application Thread] INFO  c.barvip.controller.LoginController - Login exitoso: Administrador (ADMIN)
+2026-01-07 20:23:41.392 [JavaFX Application Thread] INFO  c.barvip.controller.LoginController - Login exitoso: Administrador (ADMIN)
+2026-01-07 21:33:44.315 [JavaFX Application Thread] WARN  c.barvip.controller.LoginController - Intento de login fallido: admin
+2026-01-07 21:33:51.239 [JavaFX Application Thread] INFO  c.barvip.controller.LoginController - Login exitoso: Administrador (ADMIN)
+2026-01-07 21:34:01.371 [JavaFX Application Thread] INFO  c.barvip.controller.LoginController - Login exitoso: Administrador (ADMIN)
+2026-01-07 21:55:58.526 [JavaFX Application Thread] INFO  com.barvip.MainApp - Cerrando aplicaci贸n...
+2026-01-07 21:55:58.527 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-01-07 21:55:58.531 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-01-07 21:55:58.531 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - Database connection pool closed

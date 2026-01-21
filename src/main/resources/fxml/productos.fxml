@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.barvip.controller.ProductosController"
+      spacing="20"
+      style="-fx-background-color: #ECF0F1;">
+    
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+    
+    <!-- HEADER -->
+    <HBox alignment="CENTER_LEFT" spacing="20">
+        <Label text="GESTIÓN DE PRODUCTOS" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #2C3E50;"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <TextField fx:id="txtBuscar" promptText="🔍 Buscar productos..." prefWidth="300" style="-fx-font-size: 14px;"/>
+        <Button fx:id="btnBajoStock" text="⚠️ Bajo Stock" onAction="#handleBajoStock" styleClass="btn-warning"/>
+        <Button fx:id="btnActualizar" text="🔄 Actualizar" onAction="#handleActualizar" styleClass="btn-primary"/>
+    </HBox>
+    
+    <Separator/>
+    
+    <!-- CONTENIDO PRINCIPAL -->
+    <SplitPane dividerPositions="0.6" VBox.vgrow="ALWAYS">
+        
+        <!-- PANEL IZQUIERDO: TABLA -->
+        <VBox spacing="10">
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Button fx:id="btnNuevo" text="➕ Nuevo Producto" onAction="#handleNuevo" styleClass="btn-success"/>
+                <Button fx:id="btnEditar" text="✏️ Editar" onAction="#handleEditar" styleClass="btn-primary"/>
+                <Button fx:id="btnEliminar" text="🗑️ Eliminar" onAction="#handleEliminar" styleClass="btn-danger"/>
+                <Button fx:id="btnVerBarcode" text="📊 Ver Código" onAction="#handleVerBarcode" styleClass="btn-primary"/>
+                <Button fx:id="btnEtiqueta" text="🏷️ Etiqueta" onAction="#handleEtiqueta" styleClass="btn-warning"/>
+            </HBox>
+            
+            <TableView fx:id="tableProductos" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colCodigo" text="Código Barras" prefWidth="150"/>
+                    <TableColumn fx:id="colNombre" text="Producto" prefWidth="200"/>
+                    <TableColumn fx:id="colCategoria" text="Categoría" prefWidth="120"/>
+                    <TableColumn fx:id="colPrecio" text="Precio" prefWidth="100"/>
+                    <TableColumn fx:id="colStock" text="Stock" prefWidth="80"/>
+                    <TableColumn fx:id="colStockMin" text="Stock Mín" prefWidth="80"/>
+                    <TableColumn fx:id="colEstado" text="Estado" prefWidth="100"/>
+                </columns>
+            </TableView>
+        </VBox>
+        
+        <!-- PANEL DERECHO: FORMULARIO -->
+        <ScrollPane fitToWidth="true">
+            <VBox spacing="15" style="-fx-background-color: white; -fx-padding: 20; -fx-background-radius: 10;">
+                
+                <Label text="DATOS DEL PRODUCTO" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #2C3E50;"/>
+                <Separator/>
+                
+                <!-- Código de Barras -->
+                <VBox spacing="5">
+                    <Label text="Código de Barras:" style="-fx-font-weight: bold;"/>
+                    <TextField fx:id="txtCodigo" promptText="Se genera automáticamente" editable="false"/>
+                </VBox>
+                
+                <!-- Nombre -->
+                <VBox spacing="5">
+                    <Label text="Nombre del Producto: *" style="-fx-font-weight: bold;"/>
+                    <TextField fx:id="txtNombre" promptText="Ingrese nombre del producto"/>
+                </VBox>
+                
+                <!-- Descripción -->
+                <VBox spacing="5">
+                    <Label text="Descripción:" style="-fx-font-weight: bold;"/>
+                    <TextArea fx:id="txtDescripcion" promptText="Descripción del producto" prefRowCount="2"/>
+                </VBox>
+                
+                <!-- Categoría -->
+                <VBox spacing="5">
+                    <Label text="Categoría: *" style="-fx-font-weight: bold;"/>
+                    <ComboBox fx:id="cmbCategoria" maxWidth="Infinity"/>
+                </VBox>
+                
+                <!-- Precios -->
+                <HBox spacing="10">
+                    <VBox spacing="5" HBox.hgrow="ALWAYS">
+                        <Label text="Precio de Venta: *" style="-fx-font-weight: bold;"/>
+                        <TextField fx:id="txtPrecioVenta" promptText="0.00"/>
+                    </VBox>
+                    <VBox spacing="5" HBox.hgrow="ALWAYS">
+                        <Label text="Precio de Costo:" style="-fx-font-weight: bold;"/>
+                        <TextField fx:id="txtPrecioCosto" promptText="0.00"/>
+                    </VBox>
+                </HBox>
+                
+                <!-- Margen de Ganancia -->
+                <Label fx:id="lblMargen" style="-fx-text-fill: #27AE60; -fx-font-weight: bold; -fx-font-size: 14px;"/>
+                
+                <!-- Stock -->
+                <HBox spacing="10">
+                    <VBox spacing="5" HBox.hgrow="ALWAYS">
+                        <Label text="Stock Actual:" style="-fx-font-weight: bold;"/>
+                        <Spinner fx:id="spnStock" editable="true" maxWidth="Infinity"/>
+                    </VBox>
+                    <VBox spacing="5" HBox.hgrow="ALWAYS">
+                        <Label text="Stock Mínimo:" style="-fx-font-weight: bold;"/>
+                        <Spinner fx:id="spnStockMin" editable="true" maxWidth="Infinity"/>
+                    </VBox>
+                </HBox>
+                
+                <!-- Valor de Inventario -->
+                <Label fx:id="lblValorInventario" style="-fx-text-fill: #3498DB; -fx-font-weight: bold; -fx-font-size: 14px;"/>
+                
+                <!-- Unidad de Medida -->
+                <VBox spacing="5">
+                    <Label text="Unidad de Medida:" style="-fx-font-weight: bold;"/>
+                    <ComboBox fx:id="cmbUnidad" maxWidth="Infinity"/>
+                </VBox>
+                
+                <Separator/>
+                
+                <!-- Botones -->
+                <HBox spacing="10" alignment="CENTER">
+                    <Button fx:id="btnGuardar" text="💾 GUARDAR" onAction="#handleGuardar" styleClass="btn-success" prefWidth="150"/>
+                    <Button fx:id="btnCancelar" text="❌ CANCELAR" onAction="#handleCancelar" styleClass="btn-danger" prefWidth="150"/>
+                </HBox>
+                
+                <Label text="* Campos obligatorios" style="-fx-text-fill: #E74C3C; -fx-font-size: 11px;"/>
+            </VBox>
+        </ScrollPane>
+    </SplitPane>
+</VBox>

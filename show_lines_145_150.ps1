@@ -1,0 +1,1 @@
+Get-Content "C:\BARVIP\src\main\resources\fxml\ventas.fxml" | Select-Object -First 150 | ForEach-Object { $i = $_.ReadCount; Write-Host ("{0,3}: {1}" -f $i, $_) } | Select-String -Pattern "145|146|147|148|149|150" -Context 0,0

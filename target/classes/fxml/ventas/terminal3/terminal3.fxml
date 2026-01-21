@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.barvip.ventas.terminal.Terminal3Controller"
+            prefWidth="1400" prefHeight="900"
+            style="-fx-background-color: #ecf0f1;">
+    
+    <!-- HEADER -->
+    <top>
+        <VBox spacing="10" style="-fx-background-color: #9b59b6; -fx-padding: 15;">
+            <HBox alignment="CENTER_LEFT" spacing="20">
+                <Label text="🚚 TERMINAL 3 - DELIVERY" 
+                       style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="lblUsuario" text="Usuario: Admin" 
+                       style="-fx-font-size: 14px; -fx-text-fill: #ecf0f1;"/>
+                <Label fx:id="lblHora" text="00:00:00" 
+                       style="-fx-font-size: 14px; -fx-text-fill: #ecf0f1;"/>
+                <Button text="🚪 Cerrar Sesión" onAction="#cerrarSesion"
+                        style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-font-size: 12px;"/>
+            </HBox>
+            
+            <!-- Indicadores de Estado -->
+            <HBox spacing="15" alignment="CENTER_LEFT">
+                <Label fx:id="lblEstadoConexion" text="🟢 ONLINE" 
+                       style="-fx-text-fill: #2ecc71; -fx-font-weight: bold;"/>
+                <Separator orientation="VERTICAL"/>
+                <Label fx:id="lblOrdenesHoy" text="Deliveries hoy: 0" 
+                       style="-fx-text-fill: white;"/>
+                <Separator orientation="VERTICAL"/>
+                <Label fx:id="lblVentasHoy" text="Ventas: $0.00" 
+                       style="-fx-text-fill: #f1c40f; -fx-font-weight: bold;"/>
+            </HBox>
+        </VBox>
+    </top>
+    
+    <!-- CONTENIDO PRINCIPAL -->
+    <center>
+        <HBox spacing="15" style="-fx-padding: 15;">
+            
+            <!-- PANEL IZQUIERDO: BÚSQUEDA Y CARRITO -->
+            <VBox spacing="15" HBox.hgrow="ALWAYS" prefWidth="850">
+                
+                <!-- BÚSQUEDA DE PRODUCTOS -->
+                <VBox spacing="10" style="-fx-background-color: white; -fx-padding: 15; -fx-background-radius: 8; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 10, 0, 0, 2);">
+                    <Label text="🔍 Buscar Productos" 
+                           style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                    
+                    <HBox spacing="10">
+                        <TextField fx:id="txtBuscarProducto" 
+                                   promptText="Escanea código de barras o busca por nombre..."
+                                   HBox.hgrow="ALWAYS"
+                                   style="-fx-font-size: 14px;"
+                                   onAction="#buscarProductos"/>
+                        <Button text="🔍 Buscar" onAction="#buscarProductos"
+                                style="-fx-background-color: #9b59b6; -fx-text-fill: white; -fx-font-weight: bold; -fx-min-width: 100px;"/>
+                    </HBox>
+                </VBox>
+                
+                <!-- CARRITO DE COMPRAS -->
+                <VBox spacing="10" VBox.vgrow="ALWAYS" style="-fx-background-color: white; -fx-padding: 15; -fx-background-radius: 8; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 10, 0, 0, 2);">
+                    <HBox alignment="CENTER_LEFT" spacing="10">
+                        <Label text="🛒 Carrito de Compras" 
+                               style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Button text="🗑️ Vaciar" onAction="#vaciarCarrito"
+                                style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-font-size: 12px;"/>
+                    </HBox>
+                    
+                    <TableView fx:id="tblCarrito" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="colProducto" text="Producto" prefWidth="250"/>
+                            <TableColumn fx:id="colCantidad" text="Cant." prefWidth="80"/>
+                            <TableColumn fx:id="colPrecio" text="Precio Unit." prefWidth="120"/>
+                            <TableColumn fx:id="colSubtotal" text="Subtotal" prefWidth="120"/>
+                        </columns>
+                        <placeholder>
+                            <Label text="Carrito vacío. Agregue productos para comenzar." 
+                                   style="-fx-text-fill: #95a5a6;"/>
+                        </placeholder>
+                    </TableView>
+                    
+                    <!-- CONTROLES DEL CARRITO -->
+                    <HBox spacing="10" alignment="CENTER">
+                        <Button text="➕ Aumentar" onAction="#aumentarCantidad"
+                                style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-min-width: 120px;"/>
+                        <Button text="➖ Disminuir" onAction="#disminuirCantidad"
+                                style="-fx-background-color: #f39c12; -fx-text-fill: white; -fx-min-width: 120px;"/>
+                        <Button text="🗑️ Eliminar" onAction="#eliminarProducto"
+                                style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-min-width: 120px;"/>
+                    </HBox>
+                </VBox>
+            </VBox>
+            
+            <!-- PANEL DERECHO: DATOS DEL DELIVERY Y TOTALES -->
+            <VBox spacing="15" prefWidth="400" style="-fx-background-color: white; -fx-padding: 20; -fx-background-radius: 8; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 10, 0, 0, 2);">
+                
+                <!-- DATOS DEL DELIVERY -->
+                <Label text="📦 Información del Delivery" 
+                       style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                
+                <Separator/>
+                
+                <!-- Tipo de Orden -->
+                <VBox spacing="5">
+                    <Label text="Tipo de Orden:" style="-fx-font-weight: bold;"/>
+                    <ComboBox fx:id="cbMesa" prefWidth="350"
+                              promptText="Seleccione tipo de orden">
+                        <items>
+                            <FXString fx:value="🚚 Delivery"/>
+                            <FXString fx:value="🥡 Para llevar"/>
+                        </items>
+                    </ComboBox>
+                </VBox>
+                
+                <!-- Dirección de Entrega -->
+                <VBox spacing="5">
+                    <Label text="Dirección de Entrega:" style="-fx-font-weight: bold;"/>
+                    <TextArea fx:id="txtDireccion" 
+                              promptText="Ingrese dirección completa..."
+                              prefRowCount="2"
+                              wrapText="true"/>
+                </VBox>
+                
+                <!-- Cliente -->
+                <VBox spacing="5">
+                    <Label text="Cliente:" style="-fx-font-weight: bold;"/>
+                    <TextField fx:id="txtCliente" 
+                               promptText="Nombre del cliente"/>
+                </VBox>
+                
+                <!-- Teléfono -->
+                <VBox spacing="5">
+                    <Label text="Teléfono: *" style="-fx-font-weight: bold;"/>
+                    <TextField fx:id="txtTelefono" 
+                               promptText="Ej: 7890-1234"/>
+                </VBox>
+                
+                <!-- Email -->
+                <VBox spacing="5">
+                    <Label text="Email:" style="-fx-font-weight: bold;"/>
+                    <TextField fx:id="txtEmail" 
+                               promptText="email@ejemplo.com"/>
+                </VBox>
+                
+                <!-- Membresía -->
+                <VBox spacing="5">
+                    <Label text="Membresía:" style="-fx-font-weight: bold;"/>
+                    <ComboBox fx:id="cbMembresia" prefWidth="350"
+                              promptText="Seleccione membresía (opcional)"/>
+                </VBox>
+                
+                <!-- Notas adicionales -->
+                <VBox spacing="5">
+                    <Label text="Observaciones:" style="-fx-font-weight: bold;"/>
+                    <TextArea fx:id="txtNotas" 
+                              promptText="Instrucciones especiales..."
+                              prefRowCount="2"/>
+                </VBox>
+                
+                <Separator/>
+                
+                <!-- TOTALES -->
+                <VBox spacing="8" style="-fx-background-color: #f8f9fa; -fx-padding: 15; -fx-background-radius: 5;">
+                    <HBox alignment="CENTER_LEFT" spacing="10">
+                        <Label text="Subtotal:" style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="lblSubtotal" text="$0.00" 
+                               style="-fx-font-size: 14px; -fx-text-fill: #2c3e50;"/>
+                    </HBox>
+                    
+                    <HBox alignment="CENTER_LEFT" spacing="10">
+                        <Label text="IVA (13%):" style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="lblIva" text="$0.00" 
+                               style="-fx-font-size: 14px; -fx-text-fill: #2c3e50;"/>
+                    </HBox>
+                    
+                    <HBox alignment="CENTER_LEFT" spacing="10">
+                        <Label text="Costo Delivery:" style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="lblCostoDelivery" text="$2.50" 
+                               style="-fx-font-size: 14px; -fx-text-fill: #2c3e50;"/>
+                    </HBox>
+                    
+                    <Separator style="-fx-background-color: #bdc3c7;"/>
+                    
+                    <HBox alignment="CENTER_LEFT" spacing="10">
+                        <Label text="TOTAL:" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #9b59b6;"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="lblTotal" text="$0.00" 
+                               style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #9b59b6;"/>
+                    </HBox>
+                </VBox>
+                
+                <!-- BOTONES DE ACCIÓN -->
+                <VBox spacing="10">
+                    <Button text="✅ CREAR ORDEN" onAction="#crearOrden"
+                            style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-size: 16px; -fx-font-weight: bold; -fx-min-height: 50px; -fx-background-radius: 5;"/>
+                    
+                    <HBox spacing="10">
+                        <Button text="⏸️ Guardar" onAction="#guardarOrden"
+                                HBox.hgrow="ALWAYS"
+                                style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-weight: bold;"/>
+                        <Button text="🗑️ Cancelar" onAction="#cancelarOrden"
+                                HBox.hgrow="ALWAYS"
+                                style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-font-weight: bold;"/>
+                    </HBox>
+                </VBox>
+                
+            </VBox>
+            
+        </HBox>
+    </center>
+    
+    <!-- FOOTER -->
+    <bottom>
+        <HBox alignment="CENTER" spacing="10" style="-fx-background-color: #34495e; -fx-padding: 10;">
+            <Label text="💜 Terminal 3 - Delivery | BARVIP System v2.0" 
+                   style="-fx-text-fill: white; -fx-font-size: 12px;"/>
+            <Separator orientation="VERTICAL" style="-fx-background-color: white;"/>
+            <Label fx:id="lblFecha" text="Sábado, 10 de Enero 2026" 
+                   style="-fx-text-fill: #ecf0f1; -fx-font-size: 12px;"/>
+        </HBox>
+    </bottom>
+    
+</BorderPane>

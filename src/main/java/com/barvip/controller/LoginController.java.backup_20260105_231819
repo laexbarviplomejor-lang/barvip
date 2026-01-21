@@ -1,0 +1,92 @@
+package com.barvip.controller;
+
+import com.barvip.MainApp;
+import com.barvip.model.Usuario;
+import com.barvip.service.AutenticacionService;
+import com.barvip.util.SessionManager;
+import javafx.fxml.FXML;
+import javafx.scene.control.*;
+import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyEvent;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+import java.util.Optional;
+
+public class LoginController {
+    private static final Logger logger = LoggerFactory.getLogger(LoginController.class);
+    
+    @FXML private TextField usernameField;
+    @FXML private PasswordField passwordField;
+    @FXML private Button loginButton;
+    @FXML private Label errorLabel;
+    @FXML private ProgressIndicator loadingIndicator;
+    
+    private final AutenticacionService autenticacionService;
+    
+    public LoginController() {
+        this.autenticacionService = new AutenticacionService();
+    }
+    
+    @FXML
+    public void initialize() {
+        errorLabel.setVisible(false);
+        loadingIndicator.setVisible(false);
+        
+        passwordField.setOnKeyPressed(this::handleKeyPressed);
+        usernameField.setOnKeyPressed(this::handleKeyPressed);
+    }
+    
+    @FXML
+    private void handleLogin() {
+        String username = usernameField.getText().trim();
+        String password = passwordField.getText();
+        
+        if (username.isEmpty() || password.isEmpty()) {
+            mostrarError("Por favor ingrese usuario y contraseÃƒÆ’Ã‚Â±a");
+            return;
+        }
+        
+        loadingIndicator.setVisible(true);
+        loginButton.setDisable(true);
+        errorLabel.setVisible(false);
+        
+        new Thread(() -> {
+            try {
+                Optional<Usuario> usuarioOpt = autenticacionService.autenticar(username, password);
+                
+                javafx.application.Platform.runLater(() -> {
+                    loadingIndicator.setVisible(false);
+                    loginButton.setDisable(false);
+                    
+                    if (usuarioOpt.isPresent()) {
+                        SessionManager.setUsuarioActual(usuarioOpt.get());
+                        logger.info("Login exitoso para usuario: {}", username);
+                        MainApp.mostrarDashboard();
+                    } else {
+                        mostrarError("Usuario o contraseÃƒÆ’Ã‚Â±a incorrectos");
+                    }
+                });
+                
+            } catch (Exception e) {
+                javafx.application.Platform.runLater(() -> {
+                    loadingIndicator.setVisible(false);
+                    loginButton.setDisable(false);
+                    mostrarError("Error al iniciar sesiÃƒÆ’Ã‚Â³n: " + e.getMessage());
+                });
+                logger.error("Error en login", e);
+            }
+        }).start();
+    }
+    
+    private void handleKeyPressed(KeyEvent event) {
+        if (event.getCode() == KeyCode.ENTER) {
+            handleLogin();
+        }
+    }
+    
+    private void mostrarError(String mensaje) {
+        errorLabel.setText(mensaje);
+        errorLabel.setVisible(true);
+    }
+}

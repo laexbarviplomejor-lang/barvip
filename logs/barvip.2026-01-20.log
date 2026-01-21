@@ -1,0 +1,730 @@
+2026-01-20 06:22:49.910 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - ? Properties file loaded successfully
+2026-01-20 06:22:49.918 [JavaFX Application Thread] DEBUG com.barvip.config.DatabaseConfig - Using environment variable DB_URL = jdbc:postgresql://localhost:5432/barvip
+2026-01-20 06:22:49.923 [JavaFX Application Thread] DEBUG com.barvip.config.DatabaseConfig - Using environment variable DB_USERNAME = postgres
+2026-01-20 06:22:49.924 [JavaFX Application Thread] DEBUG com.barvip.config.DatabaseConfig - Using environment variable DB_PASSWORD = Malt327
+2026-01-20 06:22:49.924 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - ===========================================
+2026-01-20 06:22:49.924 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - Iniciando conexión a base de datos...
+2026-01-20 06:22:49.925 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - URL: jdbc:postgresql://localhost:5432/barvip
+2026-01-20 06:22:49.925 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - Usuario: postgres
+2026-01-20 06:22:49.925 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - ===========================================
+2026-01-20 06:22:49.937 [JavaFX Application Thread] DEBUG com.barvip.config.DatabaseConfig - Environment variable DB_POOL_MAX not found, using default: 20
+2026-01-20 06:22:49.937 [JavaFX Application Thread] DEBUG com.barvip.config.DatabaseConfig - Environment variable DB_POOL_MIN not found, using default: 5
+2026-01-20 06:22:49.942 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-01-20 06:22:50.250 [JavaFX Application Thread] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@3aec423c
+2026-01-20 06:22:50.252 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-01-20 06:22:50.252 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - ? HikariCP pool initialized successfully
+2026-01-20 06:22:50.254 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - ? Database connection test successful
+2026-01-20 06:22:50.265 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - Creating database schema...
+2026-01-20 06:22:50.287 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - ? Tables created/verified successfully
+2026-01-20 06:22:50.322 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - ? Initial data inserted successfully
+2026-01-20 06:22:50.329 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - ? Column 'destino_preparacion' exists in orden_detalles
+2026-01-20 06:22:50.338 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - ? Indexes created/verified successfully
+2026-01-20 06:22:50.339 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - ? Database initialized successfully
+2026-01-20 06:22:50.339 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - ===========================================
+2026-01-20 06:22:50.626 [JavaFX Application Thread] INFO  c.barvip.controller.LoginController - Inicializando LoginController - MODO PRODUCCION
+2026-01-20 06:22:50.685 [JavaFX Application Thread] INFO  com.barvip.MainApp - Pantalla de login mostrada
+2026-01-20 06:22:51.084 [JavaFX Application Thread] INFO  com.barvip.MainApp - Aplicación iniciada correctamente
+2026-01-20 06:22:55.334 [JavaFX Application Thread] INFO  com.barvip.dao.UsuarioDAO - Login exitoso: admin (Rol: ADMIN)
+2026-01-20 06:22:55.352 [JavaFX Application Thread] INFO  c.barvip.controller.LoginController - LOGIN EXITOSO - Produccion: Administrador (admin@barvip.com), Rol: ADMIN, ID: 42
+2026-01-20 06:22:55.377 [JavaFX Application Thread] INFO  c.b.controller.DashboardController - Inicializando Dashboard
+2026-01-20 06:22:55.600 [JavaFX Application Thread] INFO  com.barvip.MainApp - Dashboard mostrado correctamente
+2026-01-20 06:22:58.443 [JavaFX Application Thread] INFO  c.b.controller.DashboardController - Abriendo módulo de Membresías
+2026-01-20 06:22:58.444 [JavaFX Application Thread] INFO  c.b.controller.DashboardController - Cargando módulo simple: Membresías
+2026-01-20 06:22:58.607 [JavaFX Application Thread] INFO  c.b.controller.MembresiasController - MembresÃ­as cargadas: 7
+2026-01-20 06:22:58.608 [JavaFX Application Thread] INFO  c.b.controller.DashboardController - ? Módulo Membresías cargado exitosamente en dashboard
+2026-01-20 06:23:00.110 [JavaFX Application Thread] INFO  c.b.controller.MembresiasController - MembresÃ­a seleccionada: MEM-00006 - Laura Patricia Flores
+2026-01-20 06:23:00.635 [JavaFX Application Thread] INFO  c.b.controller.MembresiasController - MembresÃ­a seleccionada: MEM-00001 - Juan Carlos PÃ©rez
+2026-01-20 06:23:01.509 [JavaFX Application Thread] INFO  c.b.controller.MembresiasController - MembresÃ­a seleccionada: MEM-00006 - Laura Patricia Flores
+2026-01-20 06:23:02.592 [JavaFX Application Thread] INFO  com.barvip.service.QRCodeService - QR Code generado para: QR-PLT-002
+2026-01-20 06:23:05.437 [JavaFX Application Thread] INFO  c.b.controller.MembresiasController - MembresÃ­a seleccionada: MEM-00005 - Carlos Eduardo Romero
+2026-01-20 06:23:14.453 [JavaFX Application Thread] INFO  c.b.controller.MembresiasController - MembresÃ­a seleccionada: MEM-00007 - Fernando JosÃ© Campos
+2026-01-20 06:23:22.269 [JavaFX Application Thread] INFO  c.b.controller.MembresiasController - MembresÃ­a seleccionada: MEM-00001 - Juan Carlos PÃ©rez
+2026-01-20 06:23:23.605 [JavaFX Application Thread] INFO  c.b.controller.MembresiasController - MembresÃ­a seleccionada: MEM-00007 - Fernando JosÃ© Campos
+2026-01-20 06:23:32.525 [JavaFX Application Thread] INFO  c.b.controller.MembresiasController - MembresÃ­a seleccionada: MEM-00003 - Roberto MartÃ­nez
+2026-01-20 06:23:33.613 [JavaFX Application Thread] INFO  c.b.controller.MembresiasController - MembresÃ­a seleccionada: MEM-00007 - Fernando JosÃ© Campos
+2026-01-20 06:24:29.933 [JavaFX Application Thread] INFO  com.barvip.dao.MembresiaDAO - MembresÃ­a actualizada: 7
+2026-01-20 06:24:31.051 [JavaFX Application Thread] INFO  c.b.controller.MembresiasController - MembresÃ­a actualizada: MEM-00007
+2026-01-20 06:24:31.060 [JavaFX Application Thread] INFO  c.b.controller.MembresiasController - MembresÃ­as cargadas: 7
+2026-01-20 06:24:46.396 [JavaFX Application Thread] INFO  c.b.controller.MembresiasController - MembresÃ­a seleccionada: MEM-00007 - Fernando Jose Campos
+2026-01-20 06:24:54.319 [JavaFX Application Thread] INFO  c.b.controller.MembresiasController - MembresÃ­as cargadas: 7
+2026-01-20 06:24:57.219 [JavaFX Application Thread] INFO  c.b.controller.MembresiasController - MembresÃ­as cargadas: 7
+2026-01-20 06:25:10.055 [JavaFX Application Thread] INFO  c.b.controller.DashboardController - Abriendo módulo de Productos
+2026-01-20 06:25:10.055 [JavaFX Application Thread] INFO  c.b.controller.DashboardController - Cargando módulo simple: Productos
+2026-01-20 06:25:10.104 [JavaFX Application Thread] INFO  c.b.controller.ProductosController - Productos cargados: 3
+2026-01-20 06:25:10.108 [JavaFX Application Thread] INFO  c.b.controller.DashboardController - ? Módulo Productos cargado exitosamente en dashboard
+2026-01-20 06:25:11.259 [JavaFX Application Thread] INFO  c.b.controller.ProductosController - Producto seleccionado: Cerveza Artesanal
+2026-01-20 06:25:17.860 [JavaFX Application Thread] INFO  c.b.controller.ProductosController - Producto seleccionado: Whisky Don Pablo
+2026-01-20 06:25:19.896 [JavaFX Application Thread] INFO  com.barvip.dao.ProductoDAO - Producto desactivado: 3
+2026-01-20 06:25:22.461 [JavaFX Application Thread] INFO  c.b.controller.ProductosController - Productos cargados: 2
+2026-01-20 06:25:24.917 [JavaFX Application Thread] INFO  c.b.controller.ProductosController - Producto seleccionado: Cerveza Artesanal
+2026-01-20 06:25:26.145 [JavaFX Application Thread] INFO  com.barvip.service.BarcodeService - CÃ³digo de barras generado: TEST001
+2026-01-20 06:25:28.588 [JavaFX Application Thread] INFO  c.b.controller.ProductosController - Producto seleccionado: Hamburguesa Clásica
+2026-01-20 06:25:30.084 [JavaFX Application Thread] INFO  com.barvip.service.BarcodeService - CÃ³digo de barras generado: TEST002
+2026-01-20 06:26:49.295 [JavaFX Application Thread] INFO  com.barvip.dao.ProductoDAO - Producto creado: La Bonita
+2026-01-20 06:26:51.168 [JavaFX Application Thread] INFO  c.b.controller.ProductosController - Productos cargados: 3
+2026-01-20 06:26:59.229 [JavaFX Application Thread] INFO  c.b.controller.ProductosController - Producto seleccionado: Hamburguesa Clásica
+2026-01-20 06:27:02.041 [JavaFX Application Thread] INFO  c.b.controller.ProductosController - Producto seleccionado: La Bonita
+2026-01-20 06:27:02.795 [JavaFX Application Thread] INFO  c.b.controller.ProductosController - Producto seleccionado: Hamburguesa Clásica
+2026-01-20 06:27:07.439 [JavaFX Application Thread] INFO  com.barvip.dao.ProductoDAO - Producto desactivado: 2
+2026-01-20 06:27:08.282 [JavaFX Application Thread] INFO  c.b.controller.ProductosController - Productos cargados: 2
+2026-01-20 06:27:09.508 [JavaFX Application Thread] INFO  c.b.controller.ProductosController - Producto seleccionado: Cerveza Artesanal
+2026-01-20 06:27:12.633 [JavaFX Application Thread] INFO  com.barvip.dao.ProductoDAO - Producto desactivado: 1
+2026-01-20 06:27:13.840 [JavaFX Application Thread] INFO  c.b.controller.ProductosController - Productos cargados: 1
+2026-01-20 06:27:17.259 [JavaFX Application Thread] INFO  c.b.controller.ProductosController - Producto seleccionado: La Bonita
+2026-01-20 06:27:18.350 [JavaFX Application Thread] INFO  com.barvip.service.BarcodeService - CÃ³digo de barras generado: PRD1768912009284019B
+2026-01-20 06:28:30.884 [JavaFX Application Thread] INFO  com.barvip.dao.ProductoDAO - Producto creado: La Ex's
+2026-01-20 06:28:32.708 [JavaFX Application Thread] INFO  c.b.controller.ProductosController - Productos cargados: 2
+2026-01-20 06:28:35.941 [JavaFX Application Thread] INFO  c.b.controller.ProductosController - Producto seleccionado: La Ex's
+2026-01-20 06:28:36.963 [JavaFX Application Thread] INFO  com.barvip.service.BarcodeService - CÃ³digo de barras generado: PRD17689121108790A9C
+2026-01-20 06:30:02.019 [JavaFX Application Thread] INFO  c.b.controller.DashboardController - Abriendo Dashboard de Ventas
+2026-01-20 06:30:02.019 [JavaFX Application Thread] INFO  c.b.controller.DashboardController - Abriendo ventana modal: BARVIP - Dashboard de Ventas
+2026-01-20 06:30:02.021 [JavaFX Application Thread] INFO  c.b.controller.DashboardController - ? Archivo encontrado: file:/C:/BARVIP/target/classes/fxml/ventas/dashboard/ventas_dashboard.fxml
+2026-01-20 06:30:02.060 [JavaFX Application Thread] INFO  c.b.v.d.VentasDashboardController - Inicializando Dashboard Ventas...
+2026-01-20 06:30:02.061 [JavaFX Application Thread] INFO  c.barvip.ventas.core.TerminalManager - ? TerminalManager inicializado
+2026-01-20 06:30:02.068 [JavaFX Application Thread] INFO  c.b.v.d.VentasDashboardController - ? Dashboard Ventas Listo
+2026-01-20 06:30:02.225 [JavaFX Application Thread] INFO  c.b.controller.DashboardController - ? Ventana BARVIP - Dashboard de Ventas abierta exitosamente
+2026-01-20 06:30:12.824 [JavaFX Application Thread] ERROR c.b.v.d.VentasDashboardController - Error abriendo terminal T1: 
+/C:/BARVIP/target/classes/fxml/ventas/terminal1/terminal1.fxml:198
+
+2026-01-20 06:30:16.197 [JavaFX Application Thread] ERROR c.b.v.d.VentasDashboardController - Error abriendo terminal T2: 
+/C:/BARVIP/target/classes/fxml/ventas/terminal2/terminal2.fxml:198
+
+2026-01-20 06:30:18.039 [JavaFX Application Thread] ERROR c.b.v.d.VentasDashboardController - Error abriendo terminal T3: Error resolving onAction='#buscarProductos', either the event handler is not in the Namespace or there is an error in the script.
+/C:/BARVIP/target/classes/fxml/ventas/terminal3/terminal3.fxml:59
+
+2026-01-20 06:30:20.286 [JavaFX Application Thread] ERROR c.b.v.d.VentasDashboardController - Error abriendo Caja: 
+/C:/BARVIP/target/classes/fxml/ventas/caja/caja.fxml:71
+
+2026-01-20 06:30:22.677 [JavaFX Application Thread] INFO  c.b.v.preparacion.CocinaController - Inicializando Módulo de Cocina/Preparación
+2026-01-20 06:30:22.677 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - UI configurada
+2026-01-20 06:30:22.683 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Tabla configurada
+2026-01-20 06:30:22.725 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 06:30:22.726 [JavaFX Application Thread] INFO  c.b.v.preparacion.CocinaController - Actualizador automático iniciado
+2026-01-20 06:30:22.727 [JavaFX Application Thread] INFO  c.b.v.preparacion.CocinaController - ? Módulo de Cocina inicializado correctamente
+2026-01-20 06:30:32.791 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 06:30:47.183 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 06:31:02.767 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 06:31:03.323 [JavaFX Application Thread] INFO  c.b.controller.DashboardController - Abriendo módulo de Mesas
+2026-01-20 06:31:03.323 [JavaFX Application Thread] INFO  c.b.controller.DashboardController - Cargando módulo simple: Mesas
+2026-01-20 06:31:03.338 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 06:31:03.358 [JavaFX Application Thread] INFO  c.b.controller.DashboardController - ? Módulo Mesas cargado exitosamente en dashboard
+2026-01-20 06:31:17.851 [JavaFX Application Thread] INFO  c.b.controller.DashboardController - Abriendo módulo de Mesas
+2026-01-20 06:31:17.851 [JavaFX Application Thread] INFO  c.b.controller.DashboardController - Cargando módulo simple: Mesas
+2026-01-20 06:31:17.858 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 06:31:17.867 [JavaFX Application Thread] INFO  c.b.controller.DashboardController - ? Módulo Mesas cargado exitosamente en dashboard
+2026-01-20 06:31:22.541 [JavaFX Application Thread] INFO  com.barvip.MainApp - Cerrando aplicación...
+2026-01-20 06:31:22.541 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-01-20 06:31:22.546 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-01-20 06:31:22.546 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - Database connection pool closed
+2026-01-20 06:43:31.190 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - ? Properties file loaded successfully
+2026-01-20 06:43:31.194 [JavaFX Application Thread] DEBUG com.barvip.config.DatabaseConfig - Using environment variable DB_URL = jdbc:postgresql://localhost:5432/barvip
+2026-01-20 06:43:31.199 [JavaFX Application Thread] DEBUG com.barvip.config.DatabaseConfig - Using environment variable DB_USERNAME = postgres
+2026-01-20 06:43:31.199 [JavaFX Application Thread] DEBUG com.barvip.config.DatabaseConfig - Using environment variable DB_PASSWORD = Malt327
+2026-01-20 06:43:31.199 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - ===========================================
+2026-01-20 06:43:31.199 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - Iniciando conexión a base de datos...
+2026-01-20 06:43:31.200 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - URL: jdbc:postgresql://localhost:5432/barvip
+2026-01-20 06:43:31.200 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - Usuario: postgres
+2026-01-20 06:43:31.200 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - ===========================================
+2026-01-20 06:43:31.211 [JavaFX Application Thread] DEBUG com.barvip.config.DatabaseConfig - Environment variable DB_POOL_MAX not found, using default: 20
+2026-01-20 06:43:31.212 [JavaFX Application Thread] DEBUG com.barvip.config.DatabaseConfig - Environment variable DB_POOL_MIN not found, using default: 5
+2026-01-20 06:43:31.218 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-01-20 06:43:31.517 [JavaFX Application Thread] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@6b22413b
+2026-01-20 06:43:31.519 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-01-20 06:43:31.520 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - ? HikariCP pool initialized successfully
+2026-01-20 06:43:31.522 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - ? Database connection test successful
+2026-01-20 06:43:31.533 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - Creating database schema...
+2026-01-20 06:43:31.544 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - ? Tables created/verified successfully
+2026-01-20 06:43:31.554 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - ? Initial data inserted successfully
+2026-01-20 06:43:31.558 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - ? Column 'destino_preparacion' exists in orden_detalles
+2026-01-20 06:43:31.564 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - ? Indexes created/verified successfully
+2026-01-20 06:43:31.565 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - ? Database initialized successfully
+2026-01-20 06:43:31.565 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - ===========================================
+2026-01-20 06:43:31.832 [JavaFX Application Thread] INFO  c.barvip.controller.LoginController - Inicializando LoginController - MODO PRODUCCION
+2026-01-20 06:43:31.890 [JavaFX Application Thread] INFO  com.barvip.MainApp - Pantalla de login mostrada
+2026-01-20 06:43:32.256 [JavaFX Application Thread] INFO  com.barvip.MainApp - Aplicación iniciada correctamente
+2026-01-20 06:43:36.459 [JavaFX Application Thread] INFO  com.barvip.dao.UsuarioDAO - Login exitoso: admin (Rol: ADMIN)
+2026-01-20 06:43:36.480 [JavaFX Application Thread] INFO  c.barvip.controller.LoginController - LOGIN EXITOSO - Produccion: Administrador (admin@barvip.com), Rol: ADMIN, ID: 42
+2026-01-20 06:43:36.519 [JavaFX Application Thread] INFO  c.b.controller.DashboardController - Inicializando Dashboard
+2026-01-20 06:43:36.696 [JavaFX Application Thread] INFO  com.barvip.MainApp - Dashboard mostrado correctamente
+2026-01-20 06:43:38.743 [JavaFX Application Thread] INFO  c.b.controller.DashboardController - Abriendo Dashboard de Ventas
+2026-01-20 06:43:38.743 [JavaFX Application Thread] INFO  c.b.controller.DashboardController - Abriendo ventana modal: BARVIP - Dashboard de Ventas
+2026-01-20 06:43:38.744 [JavaFX Application Thread] INFO  c.b.controller.DashboardController - ? Archivo encontrado: file:/C:/BARVIP/target/classes/fxml/ventas/dashboard/ventas_dashboard.fxml
+2026-01-20 06:43:38.843 [JavaFX Application Thread] INFO  c.b.v.d.VentasDashboardController - Inicializando Dashboard Ventas...
+2026-01-20 06:43:38.844 [JavaFX Application Thread] INFO  c.barvip.ventas.core.TerminalManager - ? TerminalManager inicializado
+2026-01-20 06:43:38.846 [JavaFX Application Thread] INFO  c.b.v.d.VentasDashboardController - ? Dashboard Ventas Listo
+2026-01-20 06:43:39.122 [JavaFX Application Thread] INFO  c.b.controller.DashboardController - ? Ventana BARVIP - Dashboard de Ventas abierta exitosamente
+2026-01-20 06:43:43.072 [JavaFX Application Thread] ERROR c.b.v.d.VentasDashboardController - Error abriendo terminal T1: 
+/C:/BARVIP/target/classes/fxml/ventas/terminal1/terminal1.fxml:198
+
+2026-01-20 06:43:46.977 [JavaFX Application Thread] INFO  c.b.v.preparacion.CocinaController - Inicializando Módulo de Cocina/Preparación
+2026-01-20 06:43:46.977 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - UI configurada
+2026-01-20 06:43:46.979 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Tabla configurada
+2026-01-20 06:43:47.018 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 06:43:47.018 [JavaFX Application Thread] INFO  c.b.v.preparacion.CocinaController - Actualizador automático iniciado
+2026-01-20 06:43:47.018 [JavaFX Application Thread] INFO  c.b.v.preparacion.CocinaController - ? Módulo de Cocina inicializado correctamente
+2026-01-20 06:44:02.196 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 06:44:32.076 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 06:45:02.086 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 06:45:32.077 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 06:46:02.190 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 06:46:32.211 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 06:47:02.083 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 06:47:32.067 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 06:48:02.063 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 06:48:32.068 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 06:49:02.083 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 06:49:32.085 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 06:50:02.080 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 06:50:29.723 [JavaFX Application Thread] INFO  c.b.controller.DashboardController - Abriendo Dashboard de Ventas
+2026-01-20 06:50:29.723 [JavaFX Application Thread] INFO  c.b.controller.DashboardController - Abriendo ventana modal: BARVIP - Dashboard de Ventas
+2026-01-20 06:50:29.723 [JavaFX Application Thread] INFO  c.b.controller.DashboardController - ? Archivo encontrado: file:/C:/BARVIP/target/classes/fxml/ventas/dashboard/ventas_dashboard.fxml
+2026-01-20 06:50:29.736 [JavaFX Application Thread] INFO  c.b.v.d.VentasDashboardController - Inicializando Dashboard Ventas...
+2026-01-20 06:50:29.736 [JavaFX Application Thread] INFO  c.b.v.d.VentasDashboardController - ? Dashboard Ventas Listo
+2026-01-20 06:50:29.834 [JavaFX Application Thread] INFO  c.b.controller.DashboardController - ? Ventana BARVIP - Dashboard de Ventas abierta exitosamente
+2026-01-20 06:50:32.045 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 06:50:33.068 [JavaFX Application Thread] INFO  c.b.v.preparacion.CocinaController - Inicializando Módulo de Cocina/Preparación
+2026-01-20 06:50:33.068 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - UI configurada
+2026-01-20 06:50:33.068 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Tabla configurada
+2026-01-20 06:50:33.106 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 06:50:33.107 [JavaFX Application Thread] INFO  c.b.v.preparacion.CocinaController - Actualizador automático iniciado
+2026-01-20 06:50:33.107 [JavaFX Application Thread] INFO  c.b.v.preparacion.CocinaController - ? Módulo de Cocina inicializado correctamente
+2026-01-20 06:50:33.213 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 06:50:51.591 [JavaFX Application Thread] INFO  c.b.v.d.VentasDashboardController - Actualizando dashboard manualmente...
+2026-01-20 06:51:02.048 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 06:51:03.138 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 06:51:07.106 [JavaFX Application Thread] INFO  c.b.controller.DashboardController - Abriendo módulo de Productos
+2026-01-20 06:51:07.106 [JavaFX Application Thread] INFO  c.b.controller.DashboardController - Cargando módulo simple: Productos
+2026-01-20 06:51:07.128 [JavaFX Application Thread] INFO  c.b.controller.ProductosController - Productos cargados: 2
+2026-01-20 06:51:07.130 [JavaFX Application Thread] INFO  c.b.controller.DashboardController - ? Módulo Productos cargado exitosamente en dashboard
+2026-01-20 06:51:08.304 [JavaFX Application Thread] INFO  c.b.controller.ProductosController - Producto seleccionado: La Bonita
+2026-01-20 06:51:14.447 [JavaFX Application Thread] INFO  com.barvip.service.BarcodeService - Etiqueta de producto generada: La Bonita
+2026-01-20 06:51:32.051 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 06:51:33.139 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 06:52:01.388 [JavaFX Application Thread] INFO  com.barvip.service.BarcodeService - Etiqueta de producto generada: La Bonita
+2026-01-20 06:52:02.049 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 06:52:03.140 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 06:52:28.595 [JavaFX Application Thread] INFO  c.b.controller.DashboardController - Abriendo Dashboard de Ventas
+2026-01-20 06:52:28.595 [JavaFX Application Thread] INFO  c.b.controller.DashboardController - Abriendo ventana modal: BARVIP - Dashboard de Ventas
+2026-01-20 06:52:28.595 [JavaFX Application Thread] INFO  c.b.controller.DashboardController - ? Archivo encontrado: file:/C:/BARVIP/target/classes/fxml/ventas/dashboard/ventas_dashboard.fxml
+2026-01-20 06:52:28.609 [JavaFX Application Thread] INFO  c.b.v.d.VentasDashboardController - Inicializando Dashboard Ventas...
+2026-01-20 06:52:28.610 [JavaFX Application Thread] INFO  c.b.v.d.VentasDashboardController - ? Dashboard Ventas Listo
+2026-01-20 06:52:28.695 [JavaFX Application Thread] INFO  c.b.controller.DashboardController - ? Ventana BARVIP - Dashboard de Ventas abierta exitosamente
+2026-01-20 06:52:31.766 [JavaFX Application Thread] INFO  c.b.controller.DashboardController - Abriendo módulo de Mesas
+2026-01-20 06:52:31.766 [JavaFX Application Thread] INFO  c.b.controller.DashboardController - Cargando módulo simple: Mesas
+2026-01-20 06:52:31.777 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 06:52:31.793 [JavaFX Application Thread] INFO  c.b.controller.DashboardController - ? Módulo Mesas cargado exitosamente en dashboard
+2026-01-20 06:52:32.052 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 06:52:33.140 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 06:52:37.346 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Mesa 17 ocupada con orden 999
+2026-01-20 06:52:37.347 [JavaFX Application Thread] INFO  com.barvip.service.MesaService - Mesa B5 ocupada con orden 999
+2026-01-20 06:52:37.349 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 06:52:42.494 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Mesa 17 liberada
+2026-01-20 06:52:42.494 [JavaFX Application Thread] INFO  com.barvip.service.MesaService - Mesa B5 liberada
+2026-01-20 06:52:42.496 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 06:52:51.097 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Estado de mesa 17 cambiado a Mantenimiento
+2026-01-20 06:52:51.097 [JavaFX Application Thread] INFO  com.barvip.service.MesaService - Estado de mesa B5 cambiado de Disponible a Mantenimiento
+2026-01-20 06:52:51.100 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 06:52:57.788 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Estado de mesa 17 cambiado a En Limpieza
+2026-01-20 06:52:57.788 [JavaFX Application Thread] INFO  com.barvip.service.MesaService - Estado de mesa B5 cambiado de Mantenimiento a En Limpieza
+2026-01-20 06:52:57.792 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 06:53:01.794 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 06:53:02.048 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 06:53:03.141 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 06:53:08.926 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Estado de mesa 17 cambiado a Reservada
+2026-01-20 06:53:08.926 [JavaFX Application Thread] INFO  com.barvip.service.MesaService - Estado de mesa B5 cambiado de En Limpieza a Reservada
+2026-01-20 06:53:08.928 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 06:53:13.870 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Mesa 17 liberada
+2026-01-20 06:53:13.870 [JavaFX Application Thread] INFO  com.barvip.service.MesaService - Estado de mesa B5 cambiado de Reservada a Disponible
+2026-01-20 06:53:13.872 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 06:53:23.466 [JavaFX Application Thread] INFO  c.b.controller.DashboardController - Abriendo módulo de Usuarios
+2026-01-20 06:53:23.466 [JavaFX Application Thread] INFO  c.b.controller.DashboardController - Cargando módulo simple: Usuarios
+2026-01-20 06:53:31.791 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 06:53:32.046 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 06:53:33.139 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 06:54:01.792 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 06:54:02.048 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 06:54:03.134 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 06:54:31.799 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 06:54:32.050 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 06:54:33.149 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 06:55:01.800 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 06:55:02.064 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 06:55:03.162 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 06:55:31.809 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 06:55:32.070 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 06:55:33.146 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 06:56:01.816 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 06:56:02.063 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 06:56:03.141 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 06:56:31.829 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 06:56:32.064 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 06:56:33.152 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 06:57:01.836 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 06:57:02.175 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 06:57:03.147 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 06:57:31.846 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 06:57:32.071 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 06:57:33.146 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 06:58:01.858 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 06:58:02.176 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 06:58:03.148 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 06:58:31.868 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 06:58:32.053 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 06:58:33.141 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 06:59:01.878 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 06:59:02.065 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 06:59:03.147 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 06:59:31.894 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 06:59:32.068 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 06:59:33.147 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:00:01.902 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:00:02.053 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:00:03.153 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:00:31.905 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:00:32.070 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:00:33.151 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:01:01.915 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:01:02.085 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:01:03.162 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:01:31.923 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:01:32.070 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:01:33.150 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:02:01.943 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:02:02.064 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:02:03.140 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:02:31.954 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:02:32.064 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:02:33.153 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:03:01.954 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:03:02.059 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:03:03.146 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:03:31.956 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:03:32.063 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:03:33.147 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:04:01.957 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:04:02.066 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:04:03.146 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:04:31.971 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:04:32.060 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:04:33.153 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:05:01.978 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:05:02.056 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:05:03.141 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:05:31.984 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:05:32.064 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:05:33.146 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:06:02.001 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:06:02.068 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:06:03.147 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:06:32.021 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:06:32.067 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:06:33.157 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:07:02.053 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:07:02.054 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:07:03.146 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:07:32.031 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:07:32.063 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:07:33.139 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:08:02.055 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:08:02.058 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:08:03.140 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:08:32.072 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:08:32.074 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:08:33.143 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:09:02.052 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:09:02.069 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:09:03.158 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:09:32.063 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:09:32.081 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:09:33.152 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:10:02.049 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:10:02.081 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:10:03.141 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:10:32.064 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:10:32.103 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:10:33.153 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:11:02.047 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:11:02.097 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:11:03.142 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:11:32.062 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:11:32.109 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:11:33.137 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:12:02.062 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:12:02.110 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:12:03.160 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:12:32.052 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:12:32.113 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:12:33.159 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:13:02.061 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:13:02.120 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:13:03.144 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:13:32.057 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:13:32.140 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:13:33.149 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:14:02.180 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:14:02.181 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:14:03.144 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:14:32.076 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:14:32.154 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:14:33.155 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:15:02.069 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:15:02.160 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:15:03.139 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:15:32.179 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:15:32.179 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:15:33.154 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:16:02.080 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:16:02.179 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:16:03.152 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:16:32.061 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:16:32.182 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:16:33.148 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:17:02.054 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:17:02.194 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:17:03.136 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:17:32.055 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:17:32.198 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:17:33.144 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:18:02.060 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:18:02.208 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:18:03.276 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:18:32.067 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:18:32.221 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:18:33.157 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:19:02.062 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:19:02.238 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:19:03.152 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:19:32.053 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:19:32.245 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:19:33.145 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:20:02.055 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:20:02.250 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:20:03.137 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:20:32.047 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:20:32.254 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:20:33.152 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:21:02.057 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:21:02.265 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:21:03.149 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:21:32.051 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:21:32.278 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:21:33.147 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:22:02.066 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:22:02.283 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:22:03.148 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:22:32.075 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:22:32.297 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:22:33.151 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:23:02.056 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:23:02.313 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:23:03.150 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:23:32.072 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:23:32.329 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:23:33.145 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:24:02.179 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:24:02.331 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:24:03.157 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:24:32.080 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:24:32.334 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:24:33.157 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:25:02.047 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:25:02.340 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:25:03.142 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:25:32.058 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:25:32.340 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:25:33.249 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:26:02.056 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:26:02.353 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:26:03.143 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:26:32.071 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:26:32.363 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:26:33.135 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:27:02.058 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:27:02.368 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:27:03.142 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:27:32.086 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:27:32.378 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:27:33.162 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:28:02.090 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:28:02.386 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:28:03.161 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:28:32.051 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:28:32.398 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:28:33.141 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:29:02.077 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:29:02.404 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:29:03.151 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:29:32.052 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:29:32.411 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:29:33.150 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:30:02.053 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:30:02.414 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:30:03.144 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:30:32.053 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:30:32.419 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:30:33.150 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:31:02.056 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:31:02.430 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:31:03.165 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:31:32.068 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:31:32.440 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:31:33.137 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:32:02.061 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:32:02.447 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:32:03.144 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:32:32.058 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:32:32.461 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:32:33.137 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:33:02.063 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:33:02.468 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:33:03.154 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:33:32.057 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:33:32.471 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:33:33.136 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:34:02.065 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:34:02.483 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:34:03.133 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:34:32.050 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:34:32.493 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:34:33.151 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:35:02.052 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:35:02.494 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:35:03.153 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:35:32.062 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:35:32.510 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:35:33.146 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:36:02.055 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:36:02.523 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:36:03.149 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:36:32.059 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:36:32.540 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:36:33.144 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:37:02.054 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:37:02.555 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:37:03.145 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:37:32.061 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:37:32.562 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:37:33.152 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:38:02.062 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:38:02.576 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:38:03.157 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:38:32.050 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:38:32.585 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:38:33.141 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:39:02.051 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:39:02.601 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:39:03.146 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:39:32.078 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:39:32.609 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:39:33.157 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:40:02.074 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:40:02.623 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:40:03.167 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:40:32.061 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:40:32.639 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:40:33.145 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:41:02.055 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:41:02.657 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:41:03.141 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:41:32.056 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:41:32.664 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:41:33.143 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:42:02.067 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:42:02.681 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:42:03.270 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:42:32.060 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:42:32.692 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:42:33.147 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:43:02.055 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:43:02.703 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:43:03.148 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:43:32.064 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:43:32.701 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:43:33.160 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:44:02.049 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:44:02.711 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:44:03.138 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:44:32.058 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:44:32.714 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:44:33.150 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:45:02.050 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:45:02.718 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:45:03.154 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:45:32.052 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:45:32.730 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:45:33.140 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:46:02.060 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:46:02.733 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:46:03.150 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:46:32.073 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:46:32.744 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:46:33.144 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:47:02.075 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:47:02.745 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:47:03.143 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:47:32.064 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:47:32.757 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:47:33.155 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:48:02.052 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:48:02.768 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:48:03.158 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:48:32.059 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:48:32.777 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:48:33.158 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:49:02.075 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:49:02.784 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:49:03.154 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:49:32.067 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:49:32.806 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:49:33.142 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:50:02.057 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:50:02.813 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:50:03.134 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:50:32.056 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:50:32.826 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:50:33.157 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:51:02.057 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:51:02.836 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:51:03.145 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:51:32.061 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:51:32.842 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:51:33.151 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:52:02.060 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:52:02.852 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:52:03.152 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:52:32.065 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:52:32.862 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:52:33.257 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:53:02.061 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:53:02.874 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:53:03.140 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:53:32.046 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:53:32.885 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:53:33.158 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:54:02.059 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:54:02.892 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:54:03.142 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:54:32.075 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:54:32.911 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:54:33.158 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:55:02.057 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:55:02.918 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:55:03.151 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:55:32.057 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:55:32.936 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:55:33.148 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:56:02.059 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:56:02.952 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:56:03.154 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:56:32.047 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:56:32.966 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:56:33.147 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:57:02.049 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:57:02.976 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:57:03.157 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:57:32.056 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:57:32.990 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:57:33.145 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:58:02.062 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:58:02.992 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:58:03.143 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:58:32.054 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:58:33.003 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:58:33.137 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:59:02.063 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:59:03.007 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:59:03.238 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:59:32.062 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 07:59:33.010 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 07:59:33.171 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 08:00:02.069 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 08:00:03.013 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 08:00:03.155 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 08:00:32.082 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 08:00:33.016 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 08:00:33.141 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 08:01:02.047 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 08:01:03.023 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 08:01:03.145 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 08:01:32.058 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 08:01:33.036 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 08:01:33.156 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 08:02:02.052 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 08:02:03.050 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 08:02:03.142 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 08:02:32.065 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 08:02:33.060 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 08:02:33.204 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 08:03:02.043 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 08:03:03.065 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 08:03:03.136 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 08:03:32.055 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 08:03:33.072 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 08:03:33.142 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 08:04:02.049 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 08:04:03.078 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 08:04:03.137 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 08:04:32.062 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 08:04:33.091 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 08:04:33.193 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 08:05:02.060 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 08:05:03.099 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 08:05:03.139 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 08:05:32.057 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 08:05:33.098 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 08:05:33.257 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 08:06:02.052 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 08:06:03.137 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 08:06:03.138 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 08:06:32.049 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 08:06:33.115 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 08:06:33.151 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 08:07:02.057 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 08:07:03.118 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 08:07:03.151 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 08:07:32.060 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 08:07:33.148 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 08:07:33.149 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 08:08:02.052 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 08:08:03.150 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 08:08:03.151 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 08:08:32.054 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 08:08:33.149 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 08:08:33.165 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 08:09:02.073 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 08:09:03.144 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 08:09:03.172 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 08:09:32.060 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 08:09:33.165 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 08:09:33.186 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 08:10:02.048 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 08:10:03.144 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 08:10:03.192 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 08:10:32.057 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 08:10:33.180 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 08:10:33.232 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 08:11:02.053 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 08:11:03.147 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 08:11:03.241 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 08:11:32.058 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 08:11:33.153 [JavaFX Application Thread] DEBUG c.b.v.preparacion.CocinaController - Cargadas 0 órdenes
+2026-01-20 08:11:33.250 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-20 08:11:34.900 [JavaFX Application Thread] INFO  c.b.controller.DashboardController - Abriendo Dashboard de Ventas
+2026-01-20 08:11:34.900 [JavaFX Application Thread] INFO  c.b.controller.DashboardController - Abriendo ventana modal: BARVIP - Dashboard de Ventas
+2026-01-20 08:11:34.901 [JavaFX Application Thread] INFO  c.b.controller.DashboardController - ? Archivo encontrado: file:/C:/BARVIP/target/classes/fxml/ventas/dashboard/ventas_dashboard.fxml
+2026-01-20 08:11:34.914 [JavaFX Application Thread] INFO  c.b.v.d.VentasDashboardController - Inicializando Dashboard Ventas...
+2026-01-20 08:11:34.915 [JavaFX Application Thread] INFO  c.b.v.d.VentasDashboardController - ? Dashboard Ventas Listo
+2026-01-20 08:11:34.981 [JavaFX Application Thread] INFO  c.b.controller.DashboardController - ? Ventana BARVIP - Dashboard de Ventas abierta exitosamente
+2026-01-20 08:11:37.348 [JavaFX Application Thread] ERROR c.b.v.d.VentasDashboardController - Error abriendo Caja: 
+/C:/BARVIP/target/classes/fxml/ventas/caja/caja.fxml:71
+
+2026-01-20 08:11:40.105 [JavaFX Application Thread] ERROR c.b.v.d.VentasDashboardController - Error abriendo terminal T1: 
+/C:/BARVIP/target/classes/fxml/ventas/terminal1/terminal1.fxml:198
+
+2026-01-20 08:11:50.360 [JavaFX Application Thread] INFO  c.b.controller.DashboardController - Cerrando sesión
+2026-01-20 08:11:50.364 [JavaFX Application Thread] INFO  c.barvip.controller.LoginController - Inicializando LoginController - MODO PRODUCCION
+2026-01-20 08:11:50.392 [JavaFX Application Thread] INFO  com.barvip.MainApp - Pantalla de login mostrada
+2026-01-20 08:11:53.903 [JavaFX Application Thread] INFO  com.barvip.MainApp - Cerrando aplicación...
+2026-01-20 08:11:53.904 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-01-20 08:11:53.907 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-01-20 08:11:53.907 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - Database connection pool closed

@@ -1,0 +1,117 @@
+package com.barvip.controller;
+
+import com.barvip.dao.UsuarioDAO;
+import com.barvip.model.Usuario;
+import com.barvip.util.SessionManager;
+import javafx.fxml.FXML;
+import javafx.fxml.Initializable;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.control.PasswordField;
+import javafx.scene.control.TextField;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+import java.net.URL;
+import java.sql.SQLException;
+import java.util.Optional;
+import java.util.ResourceBundle;
+
+public class LoginController implements Initializable {
+
+    private UsuarioDAO usuarioDAO = new UsuarioDAO();
+    private static final Logger logger = LoggerFactory.getLogger(LoginController.class);
+    
+    @FXML private TextField txtUsername;
+    @FXML private PasswordField txtPassword;
+    @FXML private Button btnLogin;
+    @FXML private Label lblMensaje;
+    
+    // private final UsuarioDAO usuarioDAO = new UsuarioDAO(); // Comentado temporalmente    @Override
+    public void initialize(URL location, ResourceBundle resources) {
+        logger.info("Inicializando LoginController");
+        
+        // Configurar evento para Enter
+        txtPassword.setOnAction(event -> login());
+        btnLogin.setOnAction(event -> login());
+        
+        // Establecer foco inicial
+        txtUsername.requestFocus();
+    }
+    
+    private boolean autenticarSimplificado(String username, String password) {
+        // SIMULACIÃƒâ€œN para pruebas - en producciÃƒÂ³n usarÃƒÂ­as DAO real
+        if ("admin".equals(username) && "admin".equals(password)) {
+            return true;
+        }
+        if ("mesero".equals(username) && "mesero".equals(password)) {
+            return true;
+        }
+        return false;
+    }
+    
+    @FXML
+    private void login() {
+        String username = txtUsername.getText().trim();
+        String password = txtPassword.getText().trim();
+        
+        if (username.isEmpty() || password.isEmpty()) {
+            lblMensaje.setText("Usuario y contraseÃƒÆ’Ã‚Â±a requeridos");
+            lblMensaje.setStyle("-fx-text-fill: red;");
+            return;
+        }
+        
+        try {
+            Optional<Usuario> usuarioOpt = usuarioDAO.autenticar(username, password);
+            
+            if (usuarioOpt.isPresent()) {
+                Usuario usuario = usuarioOpt.get();
+                
+                // Crear usuario de sesiÃƒÆ’Ã‚Â³n
+                SessionManager.Usuario usuarioSesion = new SessionManager.Usuario(
+                    usuario.getId().longValue(),
+                    usuario.getNombre(),
+                    usuario.getUsername(),
+                    usuario.getRol()
+                );
+                
+                SessionManager.setUsuarioActual(usuarioSesion);
+                
+                logger.info("Login exitoso: {} ({})", usuario.getNombre(), usuario.getRol());
+                lblMensaje.setText("Login exitoso! Redirigiendo...");
+                lblMensaje.setStyle("-fx-text-fill: green;");
+                
+                // Cerrar ventana de login (manejado por MainController)
+                cerrarLoginExitoso();
+                
+            } else {
+                lblMensaje.setText("Usuario o contraseÃƒÆ’Ã‚Â±a incorrectos");
+                lblMensaje.setStyle("-fx-text-fill: red;");
+                txtPassword.clear();
+                txtPassword.requestFocus();
+                logger.warn("Intento de login fallido: {}", username);
+            }
+            
+        } catch (SQLException e) {
+            logger.error("Error en autenticaciÃƒÆ’Ã‚Â³n", e);
+            lblMensaje.setText("Error de conexiÃƒÆ’Ã‚Â³n a base de datos");
+            lblMensaje.setStyle("-fx-text-fill: red;");
+        }
+    }
+    
+    private void cerrarLoginExitoso() {
+        // Este mÃƒÆ’Ã‚Â©todo serÃƒÆ’Ã‚Â¡ llamado por MainController para cambiar de escena
+        // Por ahora solo limpiamos los campos
+        txtUsername.clear();
+        txtPassword.clear();
+        lblMensaje.setText("");
+    }
+    
+    @FXML
+    private void limpiarCampos() {
+        txtUsername.clear();
+        txtPassword.clear();
+        lblMensaje.setText("");
+        txtUsername.requestFocus();
+    }
+}

@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane xmlns="http://javafx.com/javafx/20.0.1" 
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.barvip.controller.PagosController"
+            stylesheets="@../css/style.css">
+    
+    <!-- HEADER -->
+    <top>
+        <VBox styleClass="header-section">
+            <HBox alignment="CENTER_LEFT" spacing="20">
+                <Label text="💳 MÓDULO DE PAGOS" styleClass="header-title">
+                    <font>
+                        <Font name="System Bold" size="24"/>
+                    </font>
+                </Label>
+                
+                <Region HBox.hgrow="ALWAYS"/>
+                
+                <!-- ESTADO DE CAJA -->
+                <VBox alignment="CENTER_RIGHT" spacing="5">
+                    <HBox spacing="10" alignment="CENTER_RIGHT">
+                        <Label text="Estado Caja:"/>
+                        <Label fx:id="lblEstadoCaja" text="CERRADA" 
+                               style="-fx-text-fill: red; -fx-font-weight: bold;"/>
+                    </HBox>
+                    <HBox spacing="5">
+                        <Button fx:id="btnAbrirCaja" text="Abrir Caja" 
+                                onAction="#abrirCaja" styleClass="btn-success"/>
+                        <Button fx:id="btnCerrarCaja" text="Cerrar Caja" 
+                                onAction="#cerrarCaja" styleClass="btn-danger"/>
+                        <Button fx:id="btnReporteCaja" text="Reporte" 
+                                onAction="#generarReporteCaja" styleClass="btn-info"/>
+                    </HBox>
+                </VBox>
+            </HBox>
+            
+            <padding>
+                <Insets top="15" right="20" bottom="15" left="20"/>
+            </padding>
+        </VBox>
+    </top>
+    
+    <!-- CONTENIDO PRINCIPAL -->
+    <center>
+        <SplitPane dividerPositions="0.45">
+            
+            <!-- PANEL IZQUIERDO: ÓRDENES PENDIENTES -->
+            <VBox spacing="10">
+                <VBox.margin>
+                    <Insets top="10" right="10" bottom="10" left="10"/>
+                </VBox.margin>
+                
+                <HBox alignment="CENTER_LEFT" spacing="10">
+                    <Label text="🍽️ ÓRDENES PENDIENTES DE PAGO" styleClass="section-title">
+                        <font>
+                            <Font name="System Bold" size="16"/>
+                        </font>
+                    </Label>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button fx:id="btnActualizar" text="🔄 Actualizar" 
+                            onAction="#cargarOrdenesPendientes" styleClass="btn-primary"/>
+                </HBox>
+                
+                <!-- TABLA DE ÓRDENES -->
+                <TableView fx:id="tablaOrdenesPendientes" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="colNumeroOrden" text="N° Orden" prefWidth="100"/>
+                        <TableColumn fx:id="colMesa" text="Mesa" prefWidth="80"/>
+                        <TableColumn fx:id="colMesero" text="Mesero" prefWidth="120"/>
+                        <TableColumn fx:id="colFecha" text="Fecha/Hora" prefWidth="140"/>
+                        <TableColumn fx:id="colTotal" text="Total" prefWidth="90"/>
+                        <TableColumn fx:id="colEstado" text="Estado" prefWidth="100"/>
+                    </columns>
+                    <placeholder>
+                        <Label text="No hay órdenes pendientes" styleClass="placeholder-text"/>
+                    </placeholder>
+                </TableView>
+            </VBox>
+            
+            <!-- PANEL DERECHO: DETALLES Y PAGO -->
+            <VBox spacing="10">
+                <VBox.margin>
+                    <Insets top="10" right="10" bottom="10" left="10"/>
+                </VBox.margin>
+                
+                <!-- INFORMACIÓN DE LA ORDEN -->
+                <VBox spacing="8" styleClass="info-box">
+                    <Label text="📋 INFORMACIÓN DE LA ORDEN" styleClass="section-title">
+                        <font>
+                            <Font name="System Bold" size="14"/>
+                        </font>
+                    </Label>
+                    
+                    <GridPane hgap="10" vgap="8">
+                        <Label text="N° Orden:" GridPane.columnIndex="0" GridPane.rowIndex="0" 
+                               styleClass="label-bold"/>
+                        <Label fx:id="lblNumeroOrden" text="-" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                        
+                        <Label text="Mesa:" GridPane.columnIndex="0" GridPane.rowIndex="1" 
+                               styleClass="label-bold"/>
+                        <Label fx:id="lblMesaNumero" text="-" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                        
+                        <Label text="Mesero:" GridPane.columnIndex="0" GridPane.rowIndex="2" 
+                               styleClass="label-bold"/>
+                        <Label fx:id="lblMesero" text="-" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+                        
+                        <Label text="Fecha:" GridPane.columnIndex="0" GridPane.rowIndex="3" 
+                               styleClass="label-bold"/>
+                        <Label fx:id="lblFechaCreacion" text="-" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+                    </GridPane>
+                    
+                    <padding>
+                        <Insets top="10" right="10" bottom="10" left="10"/>
+                    </padding>
+                </VBox>
+                
+                <!-- DETALLES DE LA ORDEN -->
+                <VBox spacing="5" VBox.vgrow="ALWAYS">
+                    <Label text="🛒 ITEMS" styleClass="section-subtitle">
+                        <font>
+                            <Font name="System Bold" size="12"/>
+                        </font>
+                    </Label>
+                    
+                    <TableView fx:id="tablaDetalles" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="colProducto" text="Producto" prefWidth="150"/>
+                            <TableColumn fx:id="colCantidad" text="Cant." prefWidth="50"/>
+                            <TableColumn fx:id="colPrecioUnitario" text="Precio" prefWidth="70"/>
+                            <TableColumn fx:id="colSubtotalItem" text="Subtotal" prefWidth="80"/>
+                        </columns>
+                        <placeholder>
+                            <Label text="Seleccione una orden" styleClass="placeholder-text"/>
+                        </placeholder>
+                    </TableView>
+                </VBox>
+                
+                <!-- TOTALES -->
+                <GridPane hgap="10" vgap="8" styleClass="totals-box">
+                    <Label text="Subtotal:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                    <Label fx:id="lblSubtotal" text="\$0.00" GridPane.columnIndex="1" GridPane.rowIndex="0" 
+                           styleClass="total-amount"/>
+                    
+                    <Label text="IVA (13%):" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                    <Label fx:id="lblIVA" text="\$0.00" GridPane.columnIndex="1" GridPane.rowIndex="1" 
+                           styleClass="total-amount"/>
+                    
+                    <Label text="Descuento:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                    <HBox spacing="5" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                        <Label fx:id="lblDescuento" text="\$0.00" styleClass="total-amount"/>
+                        <TextField fx:id="txtDescuentoPorcentaje" promptText="%" prefWidth="60"/>
+                    </HBox>
+                    
+                    <Label text="Propina:" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+                    <HBox spacing="5" GridPane.columnIndex="1" GridPane.rowIndex="3">
+                        <Label fx:id="lblPropina" text="\$0.00" styleClass="total-amount"/>
+                        <TextField fx:id="txtPropina" promptText="\$0.00" prefWidth="80"/>
+                    </HBox>
+                    
+                    <Separator GridPane.columnSpan="2" GridPane.rowIndex="4"/>
+                    
+                    <Label text="TOTAL:" GridPane.columnIndex="0" GridPane.rowIndex="5" 
+                           styleClass="total-label">
+                        <font>
+                            <Font name="System Bold" size="16"/>
+                        </font>
+                    </Label>
+                    <Label fx:id="lblTotalFinal" text="\$0.00" GridPane.columnIndex="1" GridPane.rowIndex="5" 
+                           styleClass="total-final">
+                        <font>
+                            <Font name="System Bold" size="20"/>
+                        </font>
+                    </Label>
+                    
+                    <padding>
+                        <Insets top="10" right="10" bottom="10" left="10"/>
+                    </padding>
+                    
+                    <columnConstraints>
+                        <ColumnConstraints hgrow="SOMETIMES" minWidth="100" prefWidth="120"/>
+                        <ColumnConstraints hgrow="ALWAYS"/>
+                    </columnConstraints>
+                </GridPane>
+                
+                <!-- SECCIÓN DE PAGO -->
+                <VBox spacing="10" styleClass="payment-section">
+                    <Label text="💰 PROCESAR PAGO" styleClass="section-title">
+                        <font>
+                            <Font name="System Bold" size="14"/>
+                        </font>
+                    </Label>
+                    
+                    <GridPane hgap="10" vgap="10">
+                        <Label text="Método de Pago:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                        <ComboBox fx:id="cmbMetodoPago" GridPane.columnIndex="1" GridPane.rowIndex="0" 
+                                  prefWidth="200"/>
+                        
+                        <Label text="Referencia:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                        <TextField fx:id="txtReferenciaPago" GridPane.columnIndex="1" GridPane.rowIndex="1" 
+                                   promptText="Número de transacción, cheque, etc."/>
+                        
+                        <Label text="Monto Pagado:" GridPane.columnIndex="0" GridPane.rowIndex="2" 
+                               styleClass="label-bold"/>
+                        <TextField fx:id="txtMontoPagado" GridPane.columnIndex="1" GridPane.rowIndex="2" 
+                                   promptText="\$0.00" styleClass="money-input">
+                            <font>
+                                <Font name="System Bold" size="14"/>
+                            </font>
+                        </TextField>
+                        
+                        <Label text="Cambio:" GridPane.columnIndex="0" GridPane.rowIndex="3" 
+                               styleClass="label-bold"/>
+                        <Label fx:id="lblCambio" text="\$0.00" GridPane.columnIndex="1" GridPane.rowIndex="3" 
+                               styleClass="change-amount">
+                            <font>
+                                <Font name="System Bold" size="16"/>
+                            </font>
+                        </Label>
+                        
+                        <Label text="Notas:" GridPane.columnIndex="0" GridPane.rowIndex="4" 
+                               GridPane.valignment="TOP"/>
+                        <TextArea fx:id="txtNotasPago" GridPane.columnIndex="1" GridPane.rowIndex="4" 
+                                  prefRowCount="2" promptText="Observaciones del pago..."/>
+                        
+                        <columnConstraints>
+                            <ColumnConstraints hgrow="NEVER" minWidth="120" prefWidth="120"/>
+                            <ColumnConstraints hgrow="ALWAYS"/>
+                        </columnConstraints>
+                    </GridPane>
+                    
+                    <padding>
+                        <Insets top="10" right="10" bottom="10" left="10"/>
+                    </padding>
+                </VBox>
+                
+                <!-- BOTONES DE ACCIÓN -->
+                <HBox spacing="10" alignment="CENTER">
+                    <Button fx:id="btnProcesarPago" text="✅ PROCESAR PAGO" 
+                            onAction="#procesarPago" styleClass="btn-success-large" 
+                            prefWidth="150" prefHeight="40">
+                        <font>
+                            <Font name="System Bold" size="14"/>
+                        </font>
+                    </Button>
+                    
+                    <Button fx:id="btnImprimirPrecuenta" text="🖨️ Pre-cuenta" 
+                            onAction="#imprimirPrecuenta" styleClass="btn-info" 
+                            prefWidth="120"/>
+                    
+                    <Button fx:id="btnCancelarOrden" text="❌ Cancelar Orden" 
+                            onAction="#cancelarOrden" styleClass="btn-danger" 
+                            prefWidth="120"/>
+                </HBox>
+            </VBox>
+        </SplitPane>
+    </center>
+    
+    <padding>
+        <Insets top="0" right="0" bottom="10" left="0"/>
+    </padding>
+</BorderPane>

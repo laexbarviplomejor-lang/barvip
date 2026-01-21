@@ -1,0 +1,108 @@
+package com.barvip;
+
+import com.barvip.config.DatabaseConfig;
+import com.barvip.model.Usuario;
+import com.barvip.service.AutenticacionService;
+
+import java.util.Optional;
+import java.util.Scanner;
+
+public class TestAutenticacion {
+    
+    public static void main(String[] args) {
+        System.out.println("=== TEST DE AUTENTICACION BAR VIP ===\n");
+        
+        try {
+            // Inicializar base de datos
+            System.out.println("Inicializando base de datos...");
+            DatabaseConfig.initialize();
+            System.out.println("âœ“ Base de datos inicializada\n");
+            
+            AutenticacionService authService = new AutenticacionService();
+            Scanner scanner = new Scanner(System.in);
+            
+            // Probar con usuario admin por defecto
+            System.out.println("--- PRUEBA CON USUARIO ADMIN POR DEFECTO ---");
+            System.out.println("Username: admin");
+            System.out.println("Password: admin123");
+            
+            Optional<Usuario> resultado = authService.autenticar("admin", "admin123");
+            
+            if (resultado.isPresent()) {
+                Usuario usuario = resultado.get();
+                System.out.println("\nâœ“ LOGIN EXITOSO!");
+                System.out.println("ID: " + usuario.getId());
+                System.out.println("Username: " + usuario.getUsername());
+                System.out.println("Nombre: " + usuario.getNombre());
+                System.out.println("Email: " + usuario.getEmail());
+                System.out.println("Rol: " + usuario.getRol().getDescripcion());
+                System.out.println("Activo: " + usuario.isActivo());
+            } else {
+                System.out.println("\nâœ— LOGIN FALLIDO!");
+            }
+            
+            // Menu interactivo
+            System.out.println("\n\n=== MENU DE PRUEBAS ===");
+            System.out.println("1. Probar login con credenciales personalizadas");
+            System.out.println("2. Crear nuevo superadmin");
+            System.out.println("3. Salir");
+            System.out.print("\nSeleccione una opciÃ³n: ");
+            
+            int opcion = scanner.nextInt();
+            scanner.nextLine(); // Limpiar buffer
+            
+            switch (opcion) {
+                case 1:
+                    System.out.print("\nUsername: ");
+                    String user = scanner.nextLine();
+                    System.out.print("Password: ");
+                    String pass = scanner.nextLine();
+                    
+                    Optional<Usuario> login = authService.autenticar(user, pass);
+                    if (login.isPresent()) {
+                        System.out.println("\nâœ“ LOGIN EXITOSO: " + login.get().getNombre());
+                    } else {
+                        System.out.println("\nâœ— Credenciales incorrectas");
+                    }
+                    break;
+                    
+                case 2:
+                    System.out.println("\n--- CREAR NUEVO SUPERADMIN ---");
+                    System.out.print("Username: ");
+                    String newUser = scanner.nextLine();
+                    System.out.print("Password: ");
+                    String newPass = scanner.nextLine();
+                    System.out.print("Nombre completo: ");
+                    String nombre = scanner.nextLine();
+                    System.out.print("Email: ");
+                    String email = scanner.nextLine();
+                    
+                    try {
+                        Usuario nuevoUsuario = authService.crearUsuario(
+                            newUser, newPass, nombre, email, Usuario.Rol.ADMIN
+                        );
+                        System.out.println("\nâœ“ SUPERADMIN CREADO EXITOSAMENTE!");
+                        System.out.println("ID: " + nuevoUsuario.getId());
+                        System.out.println("Username: " + nuevoUsuario.getUsername());
+                    } catch (Exception e) {
+                        System.out.println("\nâœ— Error: " + e.getMessage());
+                    }
+                    break;
+                    
+                case 3:
+                    System.out.println("\nCerrando...");
+                    break;
+                    
+                default:
+                    System.out.println("\nOpciÃ³n invÃ¡lida");
+            }
+            
+            scanner.close();
+            DatabaseConfig.shutdown();
+            
+        } catch (Exception e) {
+            System.err.println("âœ— ERROR: " + e.getMessage());
+            e.printStackTrace();
+        }
+    }
+}

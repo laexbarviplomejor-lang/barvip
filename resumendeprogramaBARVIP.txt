@@ -1,0 +1,677 @@
+ANÁLISIS COMPLETO DEL SISTEMA BAR VIP
+Perfecto, ahora tengo TODA la información. Aquí está el análisis completo y detallado:
+
+🎯 RESUMEN EJECUTIVO
+Sistema: Bar VIP - Sistema de Gestión Integral para Bar con Membresías VIP
+Tecnologías: JavaFX + PostgreSQL + Spring Boot (backend secundario)
+Estado: ~40% completado - 2 módulos funcionales de 5+ requeridos
+Patrón: DAO + Service + Controller (MVC) con JavaFX
+
+✅ MÓDULOS COMPLETADOS (2/5+)
+1. MÓDULO DE MEMBRESÍAS ⭐ COMPLETO
+Archivos:
+
+Membresia.java - Modelo con enum TipoMembresia y EstadoMembresia
+MembresiaDAO.java - 15+ métodos CRUD completos
+MembresiaService.java - Lógica de negocio, validaciones, generación QR
+MembresiasController.java - Controller JavaFX con TableView
+QRCodeService.java - Generación de códigos QR con ZXing
+
+Funcionalidades:
+
+✅ CRUD completo de membresías
+✅ Validación de DUI/Pasaporte (formato salvadoreño)
+✅ Validación de teléfono (formato salvadoreño 7XXX-XXXX)
+✅ Generación automática de número de membresía secuencial
+✅ Generación de código QR único (VIP-XXXXXXXX)
+✅ Sistema de puntos acumulables
+✅ 4 tipos de membresía: SILVER, GOLD, PLATINUM, BLACK
+✅ Descuentos automáticos por tipo (5%, 10%, 15%, 20%)
+✅ Sistema de upgrade automático según gasto total
+✅ Renovación de membresías con días adicionales
+✅ Estados: ACTIVA, VENCIDA, SUSPENDIDA, CANCELADA
+✅ Búsqueda por múltiples criterios (nombre, email, QR, número, DUI, teléfono)
+✅ Generación y descarga de tarjeta QR en PNG
+✅ Actualización automática de estados vencidos
+
+Campos del modelo:
+- Integer id
+- String numeroMembresia (001, 002, 003...)
+- String codigoQR (VIP-ABC12345)
+- String nombreCompleto
+- LocalDate fechaNacimiento
+- String direccion
+- String telefono (7XXX-XXXX validado)
+- String duiPasaporte (XXXXXXXX-X validado)
+- String email
+- TipoMembresia tipoMembresia
+- EstadoMembresia estado
+- LocalDate fechaInicio
+- LocalDate fechaVencimiento (90 días por defecto)
+- BigDecimal gastoTotal
+- Integer puntosAcumulados
+- Integer descuentoPorcentaje
+- String notas
+- String fotoUrl
+- LocalDateTime fechaCreacion
+- LocalDateTime fechaActualizacion2. MÓDULO DE PRODUCTOS ⭐ COMPLETO
+Archivos:
+
+Producto.java - Modelo de productos
+ProductoDAO.java - DAO con 12+ métodos
+ProductoService.java - Servicio con generación de códigos
+ProductosController.java - Controller JavaFX
+Categoria.java + CategoriaDAO.java - Sistema de categorías
+BarcodeService.java - Generación de códigos de barras
+
+Funcionalidades:
+
+✅ CRUD completo de productos
+✅ Generación automática de SKU por categoría
+✅ Generación automática de código de barras
+✅ Imagen de código de barras (PNG)
+✅ Etiquetas de producto con código de barras
+✅ Control de stock con alertas de reabastecimiento
+✅ Stock mínimo configurable
+✅ Cálculo automático de margen de ganancia
+✅ Valor de inventario por producto
+✅ Sistema de categorías (6 predefinidas)
+✅ Búsqueda por nombre o código de barras
+✅ Filtro de productos con stock bajo
+✅ Múltiples unidades de medida
+✅ Spinners para control numérico
+✅ Indicadores visuales de estado
+
+Campos del modelo:- Integer id
+- String codigoBarras (generado automáticamente)
+- String nombre
+- String descripcion
+- Integer categoriaId
+- String categoriaNombre (join con categorias)
+- BigDecimal precioVenta
+- BigDecimal precioCosto
+- Integer stockActual
+- Integer stockMinimo
+- String unidadMedida (UNIDAD, CAJA, BOTELLA, etc.)
+- boolean activo
+- String imagenUrl
+- LocalDateTime fechaCreacion
+- LocalDateTime fechaActualizacion
+Categorías predefinidas:
+
+Licores
+Vinos
+Cervezas
+Cócteles
+Bebidas (sin alcohol)
+Botanas
+
+
+🔧 INFRAESTRUCTURA COMPLETADA
+Base de Datos - DatabaseConfig.java
+
+✅ HikariCP para pool de conexiones
+✅ Configuración optimizada (10 max, 2 min)
+✅ Auto-creación de tablas si no existen
+✅ Inserción automática de datos iniciales
+✅ Usuario admin por defecto (admin/admin123 con BCrypt)
+✅ 6 categorías predefinidas
+✅ Índices para optimización
+✅ Constraints y checks
+
+Seguridad y Autenticación
+
+AutenticacionService.java ✅
+UsuarioDAO.java ✅
+Usuario.java con enum Rol ✅
+BCrypt para passwords ✅
+SessionManager para estado ✅
+Sistema de permisos por rol ✅
+
+Roles implementados:ADMIN      -> Permisos: "*" (todos)
+GERENTE    -> ventas, reportes, inventario, membresias
+CAJERO     -> ventas, cobros
+MESERO     -> ordenes, mesas
+INVENTARIO -> productos, stockUI/UX JavaFX
+
+MainApp.java - Punto de entrada ✅
+LoginController.java - Pantalla de login funcional ✅
+DashboardController.java - Dashboard principal ✅
+CSS personalizado con tema oscuro ✅
+Carga dinámica de vistas ✅
+Manejo de permisos en UI ✅
+
+
+❌ MÓDULOS FALTANTES (5 principales)
+3. MÓDULO DE VENTAS / PUNTO DE VENTA (POS) 🔴 PENDIENTE
+Lo que necesita:
+Modelos requeridos:Order.java
+- Long id
+- String numeroOrden (ORD-XXXXXXXXX)
+- Mesa mesa
+- Membresia membresia (opcional)
+- Usuario mesero
+- EstadoOrden estado (ABIERTA, EN_PROCESO, LISTA, SERVIDA, PAGADA, CANCELADA)
+- BigDecimal subtotal
+- BigDecimal descuento (por membresía)
+- BigDecimal impuesto (13% IVA)
+- BigDecimal total
+- List<OrdenDetalle> items
+- LocalDateTime fechaCreacion
+- LocalDateTime fechaCierre
+- String metodoPago
+
+OrderItem.java / OrdenDetalle.java
+- Long id
+- Orden orden
+- Producto producto
+- Integer cantidad
+- BigDecimal precioUnitario
+- BigDecimal subtotal
+- String notas (ej: "sin hielo")DAOs requeridos:
+
+OrdenDAO.java - CRUD de órdenes
+OrdenDetalleDAO.java - CRUD de items
+
+Servicios requeridos:VentaService.java
+- crearOrden(mesaId, membresiaId, usuarioId)
+- agregarProducto(ordenId, productoId, cantidad)
+- quitarProducto(ordenId, itemId)
+- aplicarDescuentoMembresia(ordenId, membresiaId)
+- calcularTotal(ordenId)
+- cerrarOrden(ordenId, metodoPago)
+- cancelarOrden(ordenId, motivo)
+- verificarMembresiaQR(codigoQR)
+- registrarPuntos(membresiaId, montoCompra)
+Controller JavaFX:VentasController.java
+- TableView de productos disponibles
+- ListView de items en la orden actual
+- Campo de búsqueda por código de barras
+- Botón de escanear QR de membresía
+- Display de totales en tiempo real
+- Botones de métodos de pago
+- ComboBox de mesas
+- Labels de descuento aplicado
+- Impresión de ticket
+Funcionalidades:
+
+🔴 Crear nueva orden para una mesa
+🔴 Escanear código de barras de productos
+🔴 Escanear código QR de membresía
+🔴 Aplicar descuento automático por nivel VIP
+🔴 Calcular impuesto (13% IVA El Salvador)
+🔴 Dividir cuenta entre personas
+🔴 Múltiples métodos de pago (efectivo, tarjeta, transferencia)
+🔴 Actualizar stock automáticamente
+🔴 Registrar puntos al miembro
+🔴 Generar ticket de venta
+🔴 Historial de ventas del día
+4. MÓDULO DE MESAS 🔴 PENDIENTE
+Modelo requerido:Mesa.java
+- Long id
+- String numeroMesa (M1, M2, B1...)
+- String ubicacion (Terraza, Interior, VIP, Barra)
+- Integer capacidad
+- EstadoMesa estado (DISPONIBLE, OCUPADA, RESERVADA, LIMPIEZA, MANTENIMIENTO)
+- LocalDateTime horaOcupacion
+- Orden ordenActual
+DAO requerido:
+
+MesaDAO.java
+
+Servicio requerido:MesaService.java
+- listarTodas()
+- listarDisponibles()
+- ocuparMesa(mesaId, ordenId)
+- liberarMesa(mesaId)
+- reservarMesa(mesaId, nombreCliente, hora)
+- cambiarEstado(mesaId, nuevoEstado)
+- transferirOrden(mesaOrigenId, mesaDestinoId)
+Controller JavaFX:
+MesasController.java
+- GridPane con botones visuales de mesas
+- Código de colores por estado:
+  * Verde: DISPONIBLE
+  * Rojo: OCUPADA
+  * Amarillo: RESERVADA
+  * Gris: LIMPIEZA/MANTENIMIENTO
+- Click en mesa → Ver detalles/orden
+- Menú contextual: Ocupar, Reservar, Liberar, Transferir
+5. MÓDULO DE INVENTARIO 🔴 PENDIENTE
+Modelo requerido:MovimientoInventario.java
+- Long id
+- Producto producto
+- TipoMovimiento tipo (ENTRADA, SALIDA, AJUSTE, VENTA, DEVOLUCION, MERMA)
+- Integer cantidad
+- Integer stockAnterior
+- Integer stockNuevo
+- Usuario usuario
+- String referencia (número de orden, factura, etc.)
+- String notas
+- LocalDateTime fechaMovimiento
+DAO requerido:
+
+MovimientoInventarioDAO.java
+
+Servicio requerido:
+InventarioService.java
+- registrarEntrada(productoId, cantidad, referencia)
+- registrarSalida(productoId, cantidad, referencia)
+- ajustarStock(productoId, nuevoStock, motivo)
+- registrarMerma(productoId, cantidad, motivo)
+- listarMovimientos(productoId, fechaInicio, fechaFin)
+- generarReporteInventario()
+- obtenerProductosBajoStock()
+- calcularValorInventario()
+- historialPorProducto(productoId)
+6. MÓDULO DE REPORTES 🔴 PENDIENTE
+Servicios requeridos:
+ReporteService.java
+- generarReporteVentasDiarias(fecha)
+- generarReporteVentasPeriodo(fechaInicio, fechaFin)
+- reporteProductosMasVendidos(periodo)
+- reporteVentasPorMesa(periodo)
+- reporteVentasPorMesero(periodo)
+- reporteVentasPorHora() // Peak hours
+- reporteIngresos(periodo)
+- reporteGastosMembresias(periodo)
+- reporteInventarioActual()
+- reporteMovimientosInventario(periodo)
+- reporteCrecimientoMembresias()
+- reporteMiembrosActivos()
+- exportarReporteExcel(reporte)
+- exportarReportePDF(reporte)
+Controller JavaFX:ReportesController.java
+- DatePicker rango de fechas
+- ComboBox tipo de reporte
+- TableView/ListView resultados
+- Gráficos (LineChart, BarChart, PieChart)
+- Botón "Generar"
+- Botón "Exportar Excel"
+- Botón "Exportar PDF"
+- Botón "Imprimir"Tipos de reportes:
+
+🔴 Ventas diarias/mensuales/anuales
+🔴 Productos más vendidos
+🔴 Meseros con más ventas
+🔴 Mesas más productivas
+🔴 Horas pico
+🔴 Ingresos por membresías
+🔴 Crecimiento de membresías
+🔴 Utilidades (ingresos - costos)
+🔴 Inventario actual vs óptimo
+🔴 Productos con mayor rotación
+🔴 Productos con menor rotación (candidatos a descontinuar)
+
+7. MÓDULO DE USUARIOS 🔴 PENDIENTE
+Ya tienes el modelo, pero falta:
+Controller JavaFX:UsuariosController.java
+- TableView de usuarios
+- CRUD completo
+- Asignación de roles
+- Cambio de contraseña
+- Activar/Desactivar usuarios
+- Registro de último acceso
+- Auditoría de acciones
+```
+
+**Funcionalidades:**
+- 🔴 Crear usuarios nuevos
+- 🔴 Editar usuarios existentes
+- 🔴 Cambiar roles
+- 🔴 Resetear contraseñas
+- 🔴 Ver historial de accesos
+- 🔴 Auditoría de acciones por usuario
+
+---
+
+## 📊 ESTRUCTURA DE ARCHIVOS ACTUAL
+```
+barvip/
+├── config/
+│   └── DatabaseConfig.java ✅
+│
+├── controller/
+│   ├── DashboardController.java ✅
+│   ├── LoginController.java ✅
+│   ├── MembresiasController.java ✅
+│   └── ProductosController.java ✅
+│
+├── dao/
+│   ├── CategoriaDAO.java ✅
+│   ├── ConfiguracionDAO.java ✅
+│   ├── MembresiaDAO.java ✅
+│   ├── ProductoDAO.java ✅
+│   └── UsuarioDAO.java ✅
+│
+├── model/
+│   ├── Categoria.java ✅
+│   ├── Membresia.java ✅
+│   ├── Producto.java ✅
+│   └── Usuario.java ✅
+│
+├── service/
+│   ├── AutenticacionService.java ✅
+│   ├── BarcodeService.java ✅
+│   ├── MembresiaService.java ✅
+│   ├── ProductoService.java ✅
+│   └── QRCodeService.java ✅
+│
+├── util/
+│   └── SessionManager.java ✅
+│
+├── MainApp.java ✅
+└── TestAutenticacion.java ✅
+```
+
+---
+
+## 🎨 LÓGICA DE TRABAJO ESTABLECIDA
+
+### **Patrón Arquitectónico: MVC + DAO + Service**
+```
+┌─────────────┐
+│   JavaFX    │ ← Usuario interactúa
+│ Controller  │
+└──────┬──────┘
+       │ llama a
+       ▼
+┌─────────────┐
+│   Service   │ ← Lógica de negocio, validaciones
+│   Layer     │
+└──────┬──────┘
+       │ usa
+       ▼
+┌─────────────┐
+│     DAO     │ ← Acceso a datos
+│   Layer     │
+└──────┬──────┘
+       │ consulta
+       ▼
+┌─────────────┐
+│  PostgreSQL │
+│  Database   │
+└─────────────┘Flujo de una operación típica:
+Ejemplo: Crear nueva membresía
+
+Usuario → Llena formulario en MembresiasController
+Controller → Click en "Guardar" ejecuta handleGuardar()
+Controller → Valida campos básicos (no vacíos)
+Controller → Llama a membresiaService.crearMembresia(...)
+Service → Ejecuta validaciones de negocio:
+
+Valida formato de DUI
+Valida formato de teléfono
+Valida edad mínima (18 años)
+Verifica que no exista DUI duplicado
+Verifica que no exista teléfono duplicado
+
+
+Service → Genera datos automáticos:
+
+numeroMembresia secuencial (001, 002, 003...)
+codigoQR único (VIP-ABC12345)
+fechaVencimiento (+90 días)
+descuentoPorcentaje según tipo
+
+
+Service → Llama a membresiaDAO.crear(membresia)
+DAO → Ejecuta INSERT en PostgreSQL
+DAO → Retorna membresía con ID generado
+Service → Genera código QR usando QRCodeService
+Service → Actualiza membresía con ruta del QR
+Service → Retorna membresía completa
+Controller → Muestra mensaje de éxito con alert
+Controller → Limpia formulario
+Controller → Recarga tabla
+
+Convenciones de código establecidas:
+✅ Nombres de métodos DAO:
+
+crear(T entidad) → INSERT
+actualizar(T entidad) → UPDATE
+buscarPorId(Integer id) → SELECT con Optional
+listarTodas() / listarTodos() → SELECT ALL
+eliminar(Integer id) → UPDATE activo=false (soft delete)
+buscar(String criterio) → SELECT con LIKE
+
+✅ Nombres de métodos Service:
+
+crearX(...) → Validación + DAO.crear()
+actualizarX(...) → Validación + DAO.actualizar()
+buscarPorId(...) → DAO.buscarPorId()
+listarX() → DAO.listarX()
+Métodos de negocio específicos (ej: renovarMembresia, aplicarDescuento)
+
+✅ Nombres de métodos Controller:
+
+handle[Accion]() → Ej: handleGuardar(), handleEditar(), handleEliminar()
+initialize() → Setup inicial
+configurarX() → Métodos privados de configuración
+cargarX() → Carga de datos
+validarX() → Validaciones
+mostrarX() → Mostrar alerts/dialogs
+
+✅ Validaciones:
+
+Controllers: Validación de campos obligatorios
+Services: Validación de reglas de negocio
+DAOs: Solo acceso a datos, sin validación
+
+✅ Manejo de excepciones:try {
+    // operación
+} catch (SQLException e) {
+    logger.error("Error: ", e);
+    mostrarError("Error: " + e.getMessage());
+}✅ Logging:
+logger.info("Operación exitosa: {}", detalle);
+logger.warn("Advertencia: {}", detalle);
+logger.error("Error: ", excepcion);
+```
+
+---
+
+## 🚀 LO QUE ESPERAMOS AL TERMINAR
+
+### **Sistema Completo Funcional:**
+
+**Desde que el usuario inicia la aplicación:**
+
+1. **Login Screen** ✅
+   - Usuario: admin / Contraseña: admin123
+   - Roles: Admin, Gerente, Cajero, Mesero, Inventario
+
+2. **Dashboard Principal** ✅
+   - Sidebar con módulos disponibles según permisos
+   - Área de contenido dinámica
+   - Indicadores en tiempo real:
+     - Mesas ocupadas
+     - Órdenes activas
+     - Ventas del día
+     - Productos con stock bajo
+
+3. **Módulo Membresías** ✅ COMPLETO
+   - Lista de todos los miembros
+   - Crear/Editar/Eliminar
+   - Generar tarjeta QR
+   - Renovar membresía
+   - Búsqueda instantánea
+
+4. **Módulo Productos** ✅ COMPLETO
+   - Lista de productos
+   - Crear/Editar/Eliminar
+   - Generar código de barras
+   - Generar etiquetas
+   - Alertas de stock bajo
+
+5. **Módulo Ventas (POS)** 🔴 PENDIENTE
+   - Seleccionar mesa
+   - Escanear productos (código de barras)
+   - Escanear membresía VIP (QR)
+   - Ver carrito en tiempo real
+   - Aplicar descuentos automáticos
+   - Calcular impuestos
+   - Procesar pago
+   - Imprimir ticket
+
+6. **Módulo Mesas** 🔴 PENDIENTE
+   - Vista de plano del bar
+   - Estados visuales con colores
+   - Ocupar/Liberar mesas
+   - Ver órdenes activas
+   - Transferir órdenes
+
+7. **Módulo Inventario** 🔴 PENDIENTE
+   - Ver stock actual
+   - Registrar entradas
+   - Registrar salidas
+   - Ajustes de inventario
+   - Historial de movimientos
+   - Alertas automáticas
+
+8. **Módulo Reportes** 🔴 PENDIENTE
+   - Dashboard de estadísticas
+   - Gráficos interactivos
+   - Reportes por período
+   - Exportar a Excel/PDF
+   - Productos más vendidos
+   - Análisis de ventas
+
+9. **Módulo Usuarios** 🔴 PENDIENTE
+   - Gestión de empleados
+   - Asignación de roles
+   - Control de accesos
+   - Historial de sesiones
+
+---
+
+## 🎯 FLUJO DE TRABAJO TÍPICO EN EL BAR
+
+**Escenario: Cliente VIP llega y hace una orden**
+
+1. **Mesero** abre el sistema → Login
+2. Va a **Módulo Mesas** → Selecciona mesa disponible (ej: M3)
+3. Sistema cambia mesa a OCUPADA y crea orden nueva
+4. Mesero va a **Módulo Ventas (POS)**
+5. Escanea código QR de membresía del cliente → Sistema valida y muestra:
+   - Nombre del miembro
+   - Tipo de membresía
+   - Descuento aplicable (ej: 15% PLATINUM)
+   - Puntos actuales
+6. Cliente ordena: 2 Coronas, 1 Whisky, 1 Nachos
+7. Mesero escanea códigos de barras:
+   - *beep* CER-001 → +Corona $45
+   - *beep* CER-001 → +Corona $45
+   - *beep* WHI-001 → +Johnnie Walker $180
+   - *beep* SNK-002 → +Nachos $85
+8. Sistema muestra en pantalla:
+```
+   ORDEN M3 - Miembro VIP-0002 (Ana Garcia - PLATINUM)
+   
+   2x Corona Extra        $90.00
+   1x Johnnie Walker     $180.00
+   1x Nachos con Queso    $85.00
+   ────────────────────────────
+   Subtotal:             $355.00
+   Descuento (10%):      -$35.50
+   Subtotal desc:        $319.50
+   IVA (13%):            +$41.54
+   ────────────────────────────
+   TOTAL:                $361.04
+   
+   Puntos a ganar: 36Cliente termina → Mesero procesa pago
+Sistema:
+
+Descuenta stock automáticamente
+Agrega 36 puntos a la membresía
+Suma $361.04 al gasto total del miembro
+Libera la mesa M3
+Genera ticket de venta
+Registra movimientos de inventario
+
+
+Gerente al final del día:
+
+Va a Módulo Reportes
+Genera reporte de ventas del día
+Ve que Ana Garcia (VIP-0002) ya acumuló $5,180 → Upgrade automático a BLACK
+
+
+
+
+📈 PRIORIDAD DE DESARROLLO
+Orden recomendado para completar:
+
+VENTAS (POS) - CRÍTICO 🔥
+
+Es el corazón del sistema
+Une Productos + Membresías + Mesas
+40% de la funcionalidad del sistema
+
+
+MESAS - ALTO ⚡
+
+Necesario para POS
+Gestión visual importante
+15% de la funcionalidad
+
+
+INVENTARIO - ALTO ⚡
+
+Control de stock crítico
+Ya se registran ventas, necesita control de entradas
+20% de la funcionalidad
+
+
+REPORTES - MEDIO 📊
+
+Importante pero no bloquea operación
+15% de la funcionalidad
+
+
+USUARIOS - BAJO ⚙️
+
+Ya tienes login funcional
+Es más administración
+10% de la funcionalidad
+
+
+
+
+🛠️ TECNOLOGÍAS Y DEPENDENCIAS
+Actuales (pom.xml):✅ JavaFX 20.0.1
+✅ PostgreSQL Driver 42.6.0
+✅ HikariCP 5.0.1 (Connection pooling)
+✅ BCrypt 0.4 (Password hashing)
+✅ JWT 0.11.5 (Tokens)
+✅ ZXing 3.5.1 (QR codes)
+✅ Barbecue 1.5 (Barcodes)
+✅ iText 5.5.13 (PDF generation)
+✅ Apache POI 5.2.3 (Excel)
+✅ Gson 2.10.1 (JSON)
+✅ SLF4J + Logback (Logging) PATRONES Y BUENAS PRÁCTICAS APLICADAS
+✅ DAO Pattern - Separación de acceso a datos
+✅ Service Layer - Lógica de negocio centralizada
+✅ MVC - Separación de responsabilidades
+✅ Dependency Injection - Manual pero consistente
+✅ Connection Pooling - HikariCP para performance
+✅ Logging - SLF4J + Logback
+✅ Error Handling - Try-catch consistente
+✅ Validation - En Service layer
+✅ Soft Delete - No se borran registros, se desactivan
+✅ Timestamps - Auditoría automática
+✅ Optional - Para evitar nulls
+✅ Enums - Para estados y tipos
+✅ BigDecimal - Para montos (nunca double)
+✅ PreparedStatement - Prevención de SQL injection
+✅ Transactions - Implícitas en operaciones atómicasCONCLUSIÓN
+Estado actual: Sistema con base sólida y 2 módulos completamente funcionales siguiendo una arquitectura consistente y escalable.
+Avance: ~40% completado
+Lo que falta: 3-5 módulos críticos, siendo VENTAS (POS) el más importante.
+Fortaleza: La lógica de trabajo está perfectamente establecida. Cualquier nuevo módulo seguirá el mismo patrón: Modelo → DAO → Service → Controller.
+Siguiente paso recomendado: Crear el Módulo de Ventas completo, que incluye:
+
+Modelos Orden y OrdenDetalle
+DAOs correspondientes
+VentaService con toda la lógica
+VentasController con la UI del POS

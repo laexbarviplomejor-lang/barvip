@@ -1,0 +1,164 @@
+package com.barvip.model;
+
+import java.time.LocalDateTime;
+
+public class Usuario {
+    // CORRECCIÓN: id debe ser Integer, no String (coincide con BD)
+    private Integer id;
+    private String email;
+    private String passwordHash;
+    private String fullName;
+    private Rol rol;
+    private Boolean activo;
+    private LocalDateTime fechaCreacion;
+    private LocalDateTime ultimoAcceso;
+    
+    public enum Rol {
+        ADMIN("Administrador del sistema"),
+        MESERO("Mesero - toma pedidos"),
+        CAJERO("Cajero - procesa pagos"),
+        COCINERO("Cocinero - prepara comida"),
+        BARTENDER("Bartender - prepara bebidas"),
+        GERENTE("Gerente - supervisión general");
+        
+        private final String descripcion;
+        
+        Rol(String descripcion) {
+            this.descripcion = descripcion;
+        }
+        
+        public String getDescripcion() {
+            return descripcion;
+        }
+        
+        public boolean tienePermiso(String permiso) {
+            if (this == ADMIN || this == GERENTE) {
+                return true;
+            }
+            
+            switch (this) {
+                case CAJERO:
+                    return permiso.contains("PAGO") || permiso.contains("VENTA");
+                case MESERO:
+                    return permiso.contains("ORDEN") || permiso.contains("MESA");
+                case COCINERO:
+                    return permiso.contains("COCINA") || permiso.contains("PREPARACION");
+                case BARTENDER:
+                    return permiso.contains("BAR") || permiso.contains("BEBIDA");
+                default:
+                    return false;
+            }
+        }
+    }
+    
+    public Usuario() {}
+    
+    public Usuario(String email, String fullName, Rol rol) {
+        this.email = email;
+        this.fullName = fullName;
+        this.rol = rol;
+        this.activo = true;
+        this.fechaCreacion = LocalDateTime.now();
+    }
+    
+    // CORRECCIÓN: Retorna Integer, no String
+    public Integer getId() {
+        return id;
+    }
+    
+    // CORRECCIÓN: Acepta Integer, no String
+    public void setId(Integer id) {
+        this.id = id;
+    }
+    
+    // Métodos de compatibilidad (ya no necesarios pero los mantengo por si acaso)
+    public Integer getIdAsInteger() {
+        return id;
+    }
+    
+    public Long getIdAsLong() {
+        return id != null ? id.longValue() : null;
+    }
+    
+    public String getEmail() {
+        return email;
+    }
+    
+    public void setEmail(String email) {
+        this.email = email;
+    }
+    
+    public String getUsername() {
+        return email;
+    }
+    
+    public void setUsername(String username) {
+        this.email = username;
+    }
+    
+    public String getPasswordHash() {
+        return passwordHash;
+    }
+    
+    public void setPasswordHash(String passwordHash) {
+        this.passwordHash = passwordHash;
+    }
+    
+    public String getFullName() {
+        return fullName;
+    }
+    
+    public void setFullName(String fullName) {
+        this.fullName = fullName;
+    }
+    
+    public String getNombre() {
+        return fullName;
+    }
+    
+    public void setNombre(String nombre) {
+        this.fullName = nombre;
+    }
+    
+    public Rol getRol() {
+        return rol;
+    }
+    
+    public void setRol(Rol rol) {
+        this.rol = rol;
+    }
+    
+    public Boolean isActivo() {
+        return activo != null ? activo : true;
+    }
+    
+    public void setActivo(Boolean activo) {
+        this.activo = activo;
+    }
+    
+    public LocalDateTime getFechaCreacion() {
+        return fechaCreacion;
+    }
+    
+    public void setFechaCreacion(LocalDateTime fechaCreacion) {
+        this.fechaCreacion = fechaCreacion;
+    }
+    
+    public LocalDateTime getUltimoAcceso() {
+        return ultimoAcceso;
+    }
+    
+    public void setUltimoAcceso(LocalDateTime ultimoAcceso) {
+        this.ultimoAcceso = ultimoAcceso;
+    }
+    
+    @Override
+    public String toString() {
+        return String.format("Usuario{id=%s, email=%s, fullName=%s, rol=%s}", 
+            id, email, fullName, rol);
+    }
+    
+    public boolean verificarPassword(String password) {
+        return password != null && password.equals(passwordHash);
+    }
+}

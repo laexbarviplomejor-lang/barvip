@@ -1,0 +1,481 @@
+2026-01-04 08:01:16.234 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-01-04 08:01:16.513 [JavaFX Application Thread] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@394f49cd
+2026-01-04 08:01:16.514 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-01-04 08:01:16.541 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - Database schema created successfully
+2026-01-04 08:01:16.551 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - Database initialized successfully
+2026-01-04 08:01:17.018 [JavaFX Application Thread] INFO  com.barvip.MainApp - Aplicación iniciada correctamente
+2026-01-04 08:01:36.123 [Thread-3] INFO  c.b.service.AutenticacionService - Usuario autenticado: maalex3331
+2026-01-04 08:01:36.125 [JavaFX Application Thread] INFO  c.barvip.controller.LoginController - Login exitoso para usuario: maalex3331
+2026-01-04 08:01:39.811 [JavaFX Application Thread] INFO  c.b.controller.MembresiasController - Membresías cargadas: 3
+2026-01-04 08:01:39.813 [JavaFX Application Thread] INFO  c.b.controller.DashboardController - Vista cargada: /fxml/membresias.fxml
+2026-01-04 08:02:51.115 [JavaFX Application Thread] INFO  c.b.controller.MembresiasController - Membresías cargadas: 3
+2026-01-04 08:07:28.544 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-01-04 08:07:28.743 [JavaFX Application Thread] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@6c8944d1
+2026-01-04 08:07:28.745 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-01-04 08:07:28.754 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - Database schema created successfully
+2026-01-04 08:07:28.760 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - Database initialized successfully
+2026-01-04 08:07:29.161 [JavaFX Application Thread] INFO  com.barvip.MainApp - Aplicación iniciada correctamente
+2026-01-04 08:07:45.131 [Thread-3] INFO  c.b.service.AutenticacionService - Usuario autenticado: maalex3331
+2026-01-04 08:07:45.133 [JavaFX Application Thread] INFO  c.barvip.controller.LoginController - Login exitoso para usuario: maalex3331
+2026-01-04 08:07:47.856 [JavaFX Application Thread] INFO  c.b.controller.MembresiasController - Membresías cargadas: 3
+2026-01-04 08:07:47.858 [JavaFX Application Thread] INFO  c.b.controller.DashboardController - Vista cargada: /fxml/membresias.fxml
+2026-01-04 08:07:54.758 [JavaFX Application Thread] INFO  c.b.controller.MembresiasController - Membresías cargadas: 3
+2026-01-04 08:08:36.983 [JavaFX Application Thread] INFO  c.b.controller.DashboardController - Sesión cerrada
+2026-01-04 08:08:43.343 [JavaFX Application Thread] INFO  com.barvip.MainApp - Cerrando aplicación...
+2026-01-04 08:08:43.343 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-01-04 08:08:43.346 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-01-04 08:08:43.346 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - Database connection pool closed
+2026-01-04 08:11:56.299 [JavaFX Application Thread] INFO  com.barvip.MainApp - Cerrando aplicación...
+2026-01-04 08:11:56.300 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-01-04 08:11:56.305 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-01-04 08:11:56.305 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - Database connection pool closed
+2026-01-04 08:13:18.626 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-01-04 08:13:18.827 [JavaFX Application Thread] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@12f91f67
+2026-01-04 08:13:18.829 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-01-04 08:13:18.837 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - Database schema created successfully
+2026-01-04 08:13:18.844 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - Database initialized successfully
+2026-01-04 08:13:19.220 [JavaFX Application Thread] INFO  com.barvip.MainApp - Aplicación iniciada correctamente
+2026-01-04 08:13:35.310 [Thread-3] INFO  c.b.service.AutenticacionService - Usuario autenticado: maalex3331
+2026-01-04 08:13:35.312 [JavaFX Application Thread] INFO  c.barvip.controller.LoginController - Login exitoso para usuario: maalex3331
+2026-01-04 08:13:37.862 [JavaFX Application Thread] INFO  c.b.controller.MembresiasController - Membresías cargadas: 3
+2026-01-04 08:13:37.863 [JavaFX Application Thread] INFO  c.b.controller.DashboardController - Vista cargada: /fxml/membresias.fxml
+2026-01-04 08:13:40.779 [JavaFX Application Thread] INFO  c.b.controller.MembresiasController - Membresías cargadas: 3
+2026-01-04 08:14:53.494 [JavaFX Application Thread] INFO  c.b.controller.DashboardController - Sesión cerrada
+2026-01-04 08:14:54.852 [JavaFX Application Thread] INFO  com.barvip.MainApp - Cerrando aplicación...
+2026-01-04 08:14:54.852 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-01-04 08:14:54.856 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-01-04 08:14:54.856 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - Database connection pool closed
+2026-01-04 08:17:09.265 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-01-04 08:17:09.457 [JavaFX Application Thread] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@7ba7f59d
+2026-01-04 08:17:09.458 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-01-04 08:17:09.465 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - Database schema created successfully
+2026-01-04 08:17:09.471 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - Database initialized successfully
+2026-01-04 08:17:09.857 [JavaFX Application Thread] INFO  com.barvip.MainApp - Aplicación iniciada correctamente
+2026-01-04 08:17:24.584 [Thread-3] INFO  c.b.service.AutenticacionService - Usuario autenticado: maalex3331
+2026-01-04 08:17:24.586 [JavaFX Application Thread] INFO  c.barvip.controller.LoginController - Login exitoso para usuario: maalex3331
+2026-01-04 08:17:26.390 [JavaFX Application Thread] INFO  c.b.controller.MembresiasController - Membresías cargadas: 3
+2026-01-04 08:17:26.391 [JavaFX Application Thread] INFO  c.b.controller.DashboardController - Vista cargada: /fxml/membresias.fxml
+2026-01-04 08:19:19.697 [JavaFX Application Thread] INFO  c.b.controller.DashboardController - Sesión cerrada
+2026-01-04 08:19:21.285 [JavaFX Application Thread] INFO  com.barvip.MainApp - Cerrando aplicación...
+2026-01-04 08:19:21.285 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-01-04 08:19:21.288 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-01-04 08:19:21.289 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - Database connection pool closed
+2026-01-04 08:20:04.406 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-01-04 08:20:04.599 [JavaFX Application Thread] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@19ec9546
+2026-01-04 08:20:04.601 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-01-04 08:20:04.612 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - Database schema created successfully
+2026-01-04 08:20:04.618 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - Database initialized successfully
+2026-01-04 08:20:04.992 [JavaFX Application Thread] INFO  com.barvip.MainApp - Aplicación iniciada correctamente
+2026-01-04 08:21:10.445 [Thread-3] INFO  c.b.service.AutenticacionService - Usuario autenticado: maalex3331
+2026-01-04 08:21:10.447 [JavaFX Application Thread] INFO  c.barvip.controller.LoginController - Login exitoso para usuario: maalex3331
+2026-01-04 08:21:13.368 [JavaFX Application Thread] INFO  c.b.controller.MembresiasController - Membresías cargadas: 3
+2026-01-04 08:21:13.369 [JavaFX Application Thread] INFO  c.b.controller.DashboardController - Vista cargada: /fxml/membresias.fxml
+2026-01-04 08:21:17.677 [JavaFX Application Thread] INFO  c.b.controller.MembresiasController - Membresías cargadas: 3
+2026-01-04 08:24:26.681 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-01-04 08:24:26.868 [JavaFX Application Thread] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@12f91f67
+2026-01-04 08:24:26.870 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-01-04 08:24:26.878 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - Database schema created successfully
+2026-01-04 08:24:26.883 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - Database initialized successfully
+2026-01-04 08:24:27.296 [JavaFX Application Thread] INFO  com.barvip.MainApp - Aplicación iniciada correctamente
+2026-01-04 08:24:55.611 [Thread-3] INFO  c.b.service.AutenticacionService - Usuario autenticado: maalex3331
+2026-01-04 08:24:55.614 [JavaFX Application Thread] INFO  c.barvip.controller.LoginController - Login exitoso para usuario: maalex3331
+2026-01-04 08:24:57.553 [JavaFX Application Thread] INFO  c.b.controller.MembresiasController - Membresías cargadas: 3
+2026-01-04 08:24:57.554 [JavaFX Application Thread] INFO  c.b.controller.DashboardController - Vista cargada: /fxml/membresias.fxml
+2026-01-04 08:25:15.959 [JavaFX Application Thread] INFO  c.b.controller.MembresiasController - Membresía seleccionada: 003 - juan perez
+2026-01-04 08:25:17.138 [JavaFX Application Thread] INFO  c.b.controller.MembresiasController - Membresía seleccionada: 002 - pedro prueba
+2026-01-04 08:25:17.816 [JavaFX Application Thread] INFO  c.b.controller.MembresiasController - Membresía seleccionada: 001 - mario dominguez
+2026-01-04 08:25:19.017 [JavaFX Application Thread] INFO  c.b.controller.MembresiasController - Membresía seleccionada: 003 - juan perez
+2026-01-04 08:25:19.769 [JavaFX Application Thread] INFO  c.b.controller.MembresiasController - Membresía seleccionada: 002 - pedro prueba
+2026-01-04 08:25:20.617 [JavaFX Application Thread] INFO  c.b.controller.MembresiasController - Membresía seleccionada: 001 - mario dominguez
+2026-01-04 08:25:46.297 [JavaFX Application Thread] INFO  com.barvip.dao.MembresiaDAO - Membresía actualizada: 1
+2026-01-04 08:25:49.627 [JavaFX Application Thread] INFO  c.b.controller.MembresiasController - Membresía actualizada: 001
+2026-01-04 08:25:49.631 [JavaFX Application Thread] INFO  c.b.controller.MembresiasController - Membresías cargadas: 3
+2026-01-04 08:25:54.338 [JavaFX Application Thread] INFO  c.b.controller.MembresiasController - Membresía seleccionada: 002 - pedro prueba
+2026-01-04 08:25:55.106 [JavaFX Application Thread] INFO  c.b.controller.MembresiasController - Membresía seleccionada: 001 - mario dominguez
+2026-01-04 08:26:06.991 [JavaFX Application Thread] INFO  com.barvip.dao.MembresiaDAO - Membresía actualizada: 1
+2026-01-04 08:26:08.479 [JavaFX Application Thread] INFO  c.b.controller.MembresiasController - Membresía actualizada: 001
+2026-01-04 08:26:08.487 [JavaFX Application Thread] INFO  c.b.controller.MembresiasController - Membresías cargadas: 3
+2026-01-04 08:26:11.169 [JavaFX Application Thread] INFO  c.b.controller.MembresiasController - Membresía seleccionada: 001 - mario dominguez
+2026-01-04 08:26:12.904 [JavaFX Application Thread] INFO  com.barvip.service.QRCodeService - QR Code generado para: VIP-9DC630C6
+2026-01-04 08:26:37.577 [JavaFX Application Thread] INFO  c.b.controller.MembresiasController - Membresía seleccionada: 002 - pedro prueba
+2026-01-04 08:26:39.791 [JavaFX Application Thread] INFO  com.barvip.service.QRCodeService - QR Code generado para: VIP-DC12D96E
+2026-01-04 08:27:09.446 [JavaFX Application Thread] INFO  com.barvip.dao.MembresiaDAO - Membresía actualizada: 2
+2026-01-04 08:27:09.446 [JavaFX Application Thread] INFO  com.barvip.service.MembresiaService - Membresía suspendida: 2
+2026-01-04 08:27:11.440 [JavaFX Application Thread] INFO  c.b.controller.MembresiasController - Membresías cargadas: 3
+2026-01-04 08:27:43.928 [JavaFX Application Thread] INFO  com.barvip.MainApp - Cerrando aplicación...
+2026-01-04 08:27:43.930 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-01-04 08:27:43.933 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-01-04 08:27:43.933 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - Database connection pool closed
+2026-01-04 08:29:10.002 [JavaFX Application Thread] INFO  c.b.controller.DashboardController - Sesión cerrada
+2026-01-04 08:29:11.639 [JavaFX Application Thread] INFO  com.barvip.MainApp - Cerrando aplicación...
+2026-01-04 08:29:11.640 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-01-04 08:29:11.644 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-01-04 08:29:11.644 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - Database connection pool closed
+2026-01-04 19:07:19.691 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-01-04 19:07:20.001 [JavaFX Application Thread] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@bc3405e
+2026-01-04 19:07:20.003 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-01-04 19:07:20.012 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - Database schema created successfully
+2026-01-04 19:07:20.017 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - Database initialized successfully
+2026-01-04 19:07:20.431 [JavaFX Application Thread] INFO  com.barvip.MainApp - Aplicación iniciada correctamente
+2026-01-04 19:07:34.260 [Thread-3] INFO  c.b.service.AutenticacionService - Usuario autenticado: maalex3331
+2026-01-04 19:07:34.263 [JavaFX Application Thread] INFO  c.barvip.controller.LoginController - Login exitoso para usuario: maalex3331
+2026-01-04 19:07:36.386 [JavaFX Application Thread] INFO  c.b.controller.ProductosController - Productos cargados: 0
+2026-01-04 19:07:36.391 [JavaFX Application Thread] INFO  c.b.controller.DashboardController - Vista cargada: /fxml/productos.fxml
+2026-01-04 19:07:40.594 [JavaFX Application Thread] INFO  c.b.controller.MembresiasController - Membresías cargadas: 3
+2026-01-04 19:07:40.595 [JavaFX Application Thread] INFO  c.b.controller.DashboardController - Vista cargada: /fxml/membresias.fxml
+2026-01-04 19:07:43.491 [JavaFX Application Thread] INFO  c.b.controller.ProductosController - Productos cargados: 0
+2026-01-04 19:07:43.494 [JavaFX Application Thread] INFO  c.b.controller.DashboardController - Vista cargada: /fxml/productos.fxml
+2026-01-04 19:08:47.043 [JavaFX Application Thread] INFO  com.barvip.dao.ProductoDAO - Producto creado: Cerveza Corona
+2026-01-04 19:08:50.586 [JavaFX Application Thread] INFO  c.b.controller.ProductosController - Productos cargados: 1
+2026-01-04 19:08:52.919 [JavaFX Application Thread] INFO  c.b.controller.ProductosController - Producto seleccionado: Cerveza Corona
+2026-01-04 19:10:27.985 [JavaFX Application Thread] INFO  com.barvip.dao.ProductoDAO - Producto actualizado: 1
+2026-01-04 19:10:29.482 [JavaFX Application Thread] INFO  c.b.controller.ProductosController - Productos cargados: 1
+2026-01-04 19:10:33.013 [JavaFX Application Thread] INFO  c.b.controller.ProductosController - Producto seleccionado: Cerveza Corona
+2026-01-04 20:41:39.334 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-01-04 20:41:39.525 [JavaFX Application Thread] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@6c8944d1
+2026-01-04 20:41:39.526 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-01-04 20:41:39.568 [JavaFX Application Thread] ERROR com.barvip.config.DatabaseConfig - Error creating database schema
+org.postgresql.util.PSQLException: ERROR: column "numero_mesa" does not exist
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2713)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2401)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:368)
+	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:498)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:415)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:335)
+	at org.postgresql.jdbc.PgStatement.executeCachedSql(PgStatement.java:321)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:297)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:292)
+	at com.zaxxer.hikari.pool.ProxyStatement.execute(ProxyStatement.java:94)
+	at com.zaxxer.hikari.pool.HikariProxyStatement.execute(HikariProxyStatement.java)
+	at com.barvip.config.DatabaseConfig.createTablesIfNotExist(DatabaseConfig.java:253)
+	at com.barvip.config.DatabaseConfig.initialize(DatabaseConfig.java:41)
+	at com.barvip.MainApp.start(MainApp.java:25)
+	at javafx.graphics@20.0.1/com.sun.javafx.application.LauncherImpl.lambda$launchApplication1$9(LauncherImpl.java:839)
+	at javafx.graphics@20.0.1/com.sun.javafx.application.PlatformImpl.lambda$runAndWait$12(PlatformImpl.java:483)
+	at javafx.graphics@20.0.1/com.sun.javafx.application.PlatformImpl.lambda$runLater$10(PlatformImpl.java:456)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:399)
+	at javafx.graphics@20.0.1/com.sun.javafx.application.PlatformImpl.lambda$runLater$11(PlatformImpl.java:455)
+	at javafx.graphics@20.0.1/com.sun.glass.ui.InvokeLaterDispatcher$Future.run(InvokeLaterDispatcher.java:95)
+	at javafx.graphics@20.0.1/com.sun.glass.ui.win.WinApplication._runLoop(Native Method)
+	at javafx.graphics@20.0.1/com.sun.glass.ui.win.WinApplication.lambda$runLoop$3(WinApplication.java:185)
+	at java.base/java.lang.Thread.run(Thread.java:842)
+2026-01-04 20:41:39.569 [JavaFX Application Thread] ERROR com.barvip.config.DatabaseConfig - Failed to initialize database
+java.lang.RuntimeException: Failed to create database schema
+	at com.barvip.config.DatabaseConfig.createTablesIfNotExist(DatabaseConfig.java:262)
+	at com.barvip.config.DatabaseConfig.initialize(DatabaseConfig.java:41)
+	at com.barvip.MainApp.start(MainApp.java:25)
+	at javafx.graphics@20.0.1/com.sun.javafx.application.LauncherImpl.lambda$launchApplication1$9(LauncherImpl.java:839)
+	at javafx.graphics@20.0.1/com.sun.javafx.application.PlatformImpl.lambda$runAndWait$12(PlatformImpl.java:483)
+	at javafx.graphics@20.0.1/com.sun.javafx.application.PlatformImpl.lambda$runLater$10(PlatformImpl.java:456)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:399)
+	at javafx.graphics@20.0.1/com.sun.javafx.application.PlatformImpl.lambda$runLater$11(PlatformImpl.java:455)
+	at javafx.graphics@20.0.1/com.sun.glass.ui.InvokeLaterDispatcher$Future.run(InvokeLaterDispatcher.java:95)
+	at javafx.graphics@20.0.1/com.sun.glass.ui.win.WinApplication._runLoop(Native Method)
+	at javafx.graphics@20.0.1/com.sun.glass.ui.win.WinApplication.lambda$runLoop$3(WinApplication.java:185)
+	at java.base/java.lang.Thread.run(Thread.java:842)
+Caused by: org.postgresql.util.PSQLException: ERROR: column "numero_mesa" does not exist
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2713)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2401)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:368)
+	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:498)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:415)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:335)
+	at org.postgresql.jdbc.PgStatement.executeCachedSql(PgStatement.java:321)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:297)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:292)
+	at com.zaxxer.hikari.pool.ProxyStatement.execute(ProxyStatement.java:94)
+	at com.zaxxer.hikari.pool.HikariProxyStatement.execute(HikariProxyStatement.java)
+	at com.barvip.config.DatabaseConfig.createTablesIfNotExist(DatabaseConfig.java:253)
+	... 11 common frames omitted
+2026-01-04 20:41:39.569 [JavaFX Application Thread] ERROR com.barvip.MainApp - Error al iniciar la aplicación
+java.lang.RuntimeException: Database initialization failed
+	at com.barvip.config.DatabaseConfig.initialize(DatabaseConfig.java:46)
+	at com.barvip.MainApp.start(MainApp.java:25)
+	at javafx.graphics@20.0.1/com.sun.javafx.application.LauncherImpl.lambda$launchApplication1$9(LauncherImpl.java:839)
+	at javafx.graphics@20.0.1/com.sun.javafx.application.PlatformImpl.lambda$runAndWait$12(PlatformImpl.java:483)
+	at javafx.graphics@20.0.1/com.sun.javafx.application.PlatformImpl.lambda$runLater$10(PlatformImpl.java:456)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:399)
+	at javafx.graphics@20.0.1/com.sun.javafx.application.PlatformImpl.lambda$runLater$11(PlatformImpl.java:455)
+	at javafx.graphics@20.0.1/com.sun.glass.ui.InvokeLaterDispatcher$Future.run(InvokeLaterDispatcher.java:95)
+	at javafx.graphics@20.0.1/com.sun.glass.ui.win.WinApplication._runLoop(Native Method)
+	at javafx.graphics@20.0.1/com.sun.glass.ui.win.WinApplication.lambda$runLoop$3(WinApplication.java:185)
+	at java.base/java.lang.Thread.run(Thread.java:842)
+Caused by: java.lang.RuntimeException: Failed to create database schema
+	at com.barvip.config.DatabaseConfig.createTablesIfNotExist(DatabaseConfig.java:262)
+	at com.barvip.config.DatabaseConfig.initialize(DatabaseConfig.java:41)
+	... 10 common frames omitted
+Caused by: org.postgresql.util.PSQLException: ERROR: column "numero_mesa" does not exist
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2713)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2401)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:368)
+	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:498)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:415)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:335)
+	at org.postgresql.jdbc.PgStatement.executeCachedSql(PgStatement.java:321)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:297)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:292)
+	at com.zaxxer.hikari.pool.ProxyStatement.execute(ProxyStatement.java:94)
+	at com.zaxxer.hikari.pool.HikariProxyStatement.execute(HikariProxyStatement.java)
+	at com.barvip.config.DatabaseConfig.createTablesIfNotExist(DatabaseConfig.java:253)
+	... 11 common frames omitted
+2026-01-04 20:46:41.657 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-01-04 20:46:41.834 [JavaFX Application Thread] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@41226f8e
+2026-01-04 20:46:41.835 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-01-04 20:46:41.866 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - Database schema created successfully
+2026-01-04 20:46:41.870 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - Initial data inserted successfully
+2026-01-04 20:46:41.875 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - Database initialized successfully
+2026-01-04 20:46:42.230 [JavaFX Application Thread] INFO  com.barvip.MainApp - Aplicación iniciada correctamente
+2026-01-04 20:47:01.652 [Thread-3] INFO  c.b.service.AutenticacionService - Usuario autenticado: maalex3331
+2026-01-04 20:47:01.656 [JavaFX Application Thread] INFO  c.barvip.controller.LoginController - Login exitoso para usuario: maalex3331
+2026-01-04 20:47:05.890 [JavaFX Application Thread] INFO  c.b.controller.MembresiasController - Membresías cargadas: 3
+2026-01-04 20:47:05.891 [JavaFX Application Thread] INFO  c.b.controller.DashboardController - Vista cargada: /fxml/membresias.fxml
+2026-01-04 20:47:07.580 [JavaFX Application Thread] INFO  c.b.controller.MembresiasController - Membresía seleccionada: 003 - juan perez
+2026-01-04 20:47:10.245 [JavaFX Application Thread] INFO  c.b.controller.ProductosController - Productos cargados: 1
+2026-01-04 20:47:10.248 [JavaFX Application Thread] INFO  c.b.controller.DashboardController - Vista cargada: /fxml/productos.fxml
+2026-01-04 20:47:11.086 [JavaFX Application Thread] INFO  c.b.controller.ProductosController - Producto seleccionado: Cerveza Corona
+2026-01-04 20:47:31.214 [JavaFX Application Thread] INFO  c.b.controller.DashboardController - Sesión cerrada
+2026-01-04 20:47:33.237 [JavaFX Application Thread] INFO  com.barvip.MainApp - Cerrando aplicación...
+2026-01-04 20:47:33.237 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-01-04 20:47:33.241 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-01-04 20:47:33.241 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - Database connection pool closed
+2026-01-04 20:48:29.138 [JavaFX Application Thread] INFO  c.b.controller.DashboardController - Sesión cerrada
+2026-01-04 20:48:30.548 [JavaFX Application Thread] INFO  com.barvip.MainApp - Cerrando aplicación...
+2026-01-04 20:48:30.548 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-01-04 20:48:30.551 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-01-04 20:48:30.551 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - Database connection pool closed
+2026-01-04 21:08:18.046 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-01-04 21:08:18.233 [JavaFX Application Thread] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@19ec9546
+2026-01-04 21:08:18.234 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-01-04 21:08:18.248 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - Database schema created successfully
+2026-01-04 21:08:18.251 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - Initial data inserted successfully
+2026-01-04 21:08:18.257 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - Database initialized successfully
+2026-01-04 21:08:18.625 [JavaFX Application Thread] INFO  com.barvip.MainApp - Aplicación iniciada correctamente
+2026-01-04 21:08:35.545 [Thread-3] INFO  c.b.service.AutenticacionService - Usuario autenticado: maalex3331
+2026-01-04 21:08:35.546 [JavaFX Application Thread] INFO  c.barvip.controller.LoginController - Login exitoso para usuario: maalex3331
+2026-01-04 21:11:14.958 [JavaFX Application Thread] INFO  c.b.controller.MembresiasController - Membresías cargadas: 3
+2026-01-04 21:11:14.959 [JavaFX Application Thread] INFO  c.b.controller.DashboardController - Vista cargada: /fxml/membresias.fxml
+2026-01-04 21:11:16.698 [JavaFX Application Thread] INFO  c.b.controller.MembresiasController - Membresía seleccionada: 003 - juan perez
+2026-01-04 21:11:18.374 [JavaFX Application Thread] INFO  c.b.controller.MembresiasController - Membresía seleccionada: 002 - pedro prueba
+2026-01-04 21:11:19.261 [JavaFX Application Thread] INFO  c.b.controller.MembresiasController - Membresía seleccionada: 001 - mario dominguez
+2026-01-04 21:11:20.239 [JavaFX Application Thread] INFO  c.b.controller.MembresiasController - Membresía seleccionada: 002 - pedro prueba
+2026-01-04 21:11:21.058 [JavaFX Application Thread] INFO  c.b.controller.ProductosController - Productos cargados: 1
+2026-01-04 21:11:21.061 [JavaFX Application Thread] INFO  c.b.controller.DashboardController - Vista cargada: /fxml/productos.fxml
+2026-01-04 21:11:22.309 [JavaFX Application Thread] INFO  c.b.controller.ProductosController - Producto seleccionado: Cerveza Corona
+2026-01-04 21:54:49.669 [JavaFX Application Thread] INFO  c.b.controller.DashboardController - Sesión cerrada
+2026-01-04 21:54:51.268 [JavaFX Application Thread] INFO  com.barvip.MainApp - Cerrando aplicación...
+2026-01-04 21:54:51.269 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-01-04 21:54:51.272 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-01-04 21:54:51.272 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - Database connection pool closed
+2026-01-04 21:55:39.849 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-01-04 21:55:40.028 [JavaFX Application Thread] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@2dcdcce5
+2026-01-04 21:55:40.029 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-01-04 21:55:40.040 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - Database schema created successfully
+2026-01-04 21:55:40.044 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - Initial data inserted successfully
+2026-01-04 21:55:40.050 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - Database initialized successfully
+2026-01-04 21:55:40.440 [JavaFX Application Thread] INFO  com.barvip.MainApp - Aplicación iniciada correctamente
+2026-01-04 21:56:01.350 [Thread-3] WARN  c.b.service.AutenticacionService - Password incorrecto para usuario: maalex3331
+2026-01-04 21:56:09.834 [Thread-4] INFO  c.b.service.AutenticacionService - Usuario autenticado: maalex3331
+2026-01-04 21:56:09.835 [JavaFX Application Thread] INFO  c.barvip.controller.LoginController - Login exitoso para usuario: maalex3331
+2026-01-04 22:00:47.628 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-01-04 22:00:47.809 [JavaFX Application Thread] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@4af7d34
+2026-01-04 22:00:47.810 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-01-04 22:00:47.820 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - Database schema created successfully
+2026-01-04 22:00:47.824 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - Initial data inserted successfully
+2026-01-04 22:00:47.830 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - Database initialized successfully
+2026-01-04 22:00:48.187 [JavaFX Application Thread] INFO  com.barvip.MainApp - Aplicación iniciada correctamente
+2026-01-04 22:01:01.680 [Thread-3] INFO  c.b.service.AutenticacionService - Usuario autenticado: maalex3331
+2026-01-04 22:01:01.681 [JavaFX Application Thread] INFO  c.barvip.controller.LoginController - Login exitoso para usuario: maalex3331
+2026-01-04 22:10:14.445 [JavaFX Application Thread] INFO  com.barvip.MainApp - Cerrando aplicación...
+2026-01-04 22:10:14.445 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-01-04 22:10:14.448 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-01-04 22:10:14.448 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - Database connection pool closed
+2026-01-04 22:15:29.732 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-01-04 22:15:29.918 [JavaFX Application Thread] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@35a9a460
+2026-01-04 22:15:29.919 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-01-04 22:15:29.929 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - Database schema created successfully
+2026-01-04 22:15:29.934 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - Initial data inserted successfully
+2026-01-04 22:15:29.940 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - Database initialized successfully
+2026-01-04 22:15:30.299 [JavaFX Application Thread] INFO  com.barvip.MainApp - Aplicación iniciada correctamente
+2026-01-04 22:15:42.216 [Thread-3] INFO  c.b.service.AutenticacionService - Usuario autenticado: maalex3331
+2026-01-04 22:15:42.217 [JavaFX Application Thread] INFO  c.barvip.controller.LoginController - Login exitoso para usuario: maalex3331
+2026-01-04 22:15:44.642 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 24 mesas
+2026-01-04 22:15:44.667 [JavaFX Application Thread] INFO  c.b.controller.DashboardController - Vista cargada: /fxml/mesas.fxml
+2026-01-04 22:15:55.275 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 24 mesas
+2026-01-04 22:16:14.665 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 24 mesas
+2026-01-04 22:16:23.915 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Mesa creada exitosamente: I1
+2026-01-04 22:16:23.915 [JavaFX Application Thread] INFO  com.barvip.service.MesaService - Mesa creada: I1 - Interior
+2026-01-04 22:16:23.918 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-04 22:16:44.675 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-04 22:17:14.677 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-04 22:17:44.687 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-04 22:18:14.705 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-04 22:18:44.701 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-04 22:19:14.711 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-04 22:19:44.750 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-04 22:20:14.752 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-04 22:20:44.782 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-04 22:21:14.805 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-04 22:21:44.814 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-04 22:22:14.823 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-04 22:22:44.832 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-04 22:23:14.839 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-04 22:23:44.851 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-04 22:24:14.854 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-04 22:24:44.866 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-04 22:25:14.881 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-04 22:25:26.228 [JavaFX Application Thread] INFO  com.barvip.MainApp - Cerrando aplicación...
+2026-01-04 22:25:26.228 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-01-04 22:25:26.230 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-01-04 22:25:26.230 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - Database connection pool closed
+2026-01-04 22:25:33.398 [JavaFX Application Thread] INFO  c.b.controller.DashboardController - Sesión cerrada
+2026-01-04 22:25:34.676 [JavaFX Application Thread] INFO  com.barvip.MainApp - Cerrando aplicación...
+2026-01-04 22:25:34.676 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-01-04 22:25:34.679 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-01-04 22:25:34.679 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - Database connection pool closed
+2026-01-04 22:32:13.889 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-01-04 22:32:14.085 [JavaFX Application Thread] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@2dcdcce5
+2026-01-04 22:32:14.087 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-01-04 22:32:14.098 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - Database schema created successfully
+2026-01-04 22:32:14.103 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - Initial data inserted successfully
+2026-01-04 22:32:14.109 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - Database initialized successfully
+2026-01-04 22:32:14.510 [JavaFX Application Thread] INFO  com.barvip.MainApp - Aplicación iniciada correctamente
+2026-01-04 22:32:28.089 [JavaFX Application Thread] INFO  com.barvip.MainApp - Cerrando aplicación...
+2026-01-04 22:32:28.090 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-01-04 22:32:28.093 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-01-04 22:32:28.094 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - Database connection pool closed
+2026-01-04 22:32:42.282 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-01-04 22:32:42.584 [JavaFX Application Thread] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@f1a9e37
+2026-01-04 22:32:42.585 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-01-04 22:32:42.595 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - Database schema created successfully
+2026-01-04 22:32:42.598 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - Initial data inserted successfully
+2026-01-04 22:32:42.603 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - Database initialized successfully
+2026-01-04 22:32:42.960 [JavaFX Application Thread] INFO  com.barvip.MainApp - Aplicación iniciada correctamente
+2026-01-04 22:32:54.398 [Thread-3] INFO  c.b.service.AutenticacionService - Usuario autenticado: maalex3331
+2026-01-04 22:32:54.399 [JavaFX Application Thread] INFO  c.barvip.controller.LoginController - Login exitoso para usuario: maalex3331
+2026-01-04 22:33:02.348 [JavaFX Application Thread] INFO  c.b.controller.MembresiasController - Membresías cargadas: 3
+2026-01-04 22:33:02.349 [JavaFX Application Thread] INFO  c.b.controller.DashboardController - Vista cargada: /fxml/membresias.fxml
+2026-01-04 22:33:04.225 [JavaFX Application Thread] INFO  c.b.controller.MembresiasController - Membresía seleccionada: 003 - juan perez
+2026-01-04 22:33:11.625 [JavaFX Application Thread] INFO  com.barvip.service.QRCodeService - QR Code generado para: VIP-717EBD08
+2026-01-04 22:33:15.844 [JavaFX Application Thread] INFO  c.b.controller.MembresiasController - Membresía seleccionada: 001 - mario dominguez
+2026-01-04 22:33:17.771 [JavaFX Application Thread] INFO  com.barvip.service.QRCodeService - QR Code generado para: VIP-9DC630C6
+2026-01-04 22:33:28.589 [JavaFX Application Thread] INFO  c.b.controller.ProductosController - Productos cargados: 1
+2026-01-04 22:33:28.592 [JavaFX Application Thread] INFO  c.b.controller.DashboardController - Vista cargada: /fxml/productos.fxml
+2026-01-04 22:33:33.245 [JavaFX Application Thread] INFO  c.b.controller.MembresiasController - Membresías cargadas: 3
+2026-01-04 22:33:33.247 [JavaFX Application Thread] INFO  c.b.controller.DashboardController - Vista cargada: /fxml/membresias.fxml
+2026-01-04 22:33:35.312 [JavaFX Application Thread] INFO  c.b.controller.ProductosController - Productos cargados: 1
+2026-01-04 22:33:35.313 [JavaFX Application Thread] INFO  c.b.controller.DashboardController - Vista cargada: /fxml/productos.fxml
+2026-01-04 22:33:37.067 [JavaFX Application Thread] INFO  c.b.controller.ProductosController - Producto seleccionado: Cerveza Corona
+2026-01-04 22:33:43.948 [JavaFX Application Thread] INFO  com.barvip.service.BarcodeService - Código de barras generado: PRD17675753270290E16
+2026-01-04 22:33:59.180 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-04 22:33:59.194 [JavaFX Application Thread] INFO  c.b.controller.DashboardController - Vista cargada: /fxml/mesas.fxml
+2026-01-04 22:34:29.200 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-04 22:34:46.458 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Mesa actualizada: I1
+2026-01-04 22:34:46.458 [JavaFX Application Thread] INFO  com.barvip.service.MesaService - Mesa actualizada: I1
+2026-01-04 22:34:46.460 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-04 22:34:59.207 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-04 22:35:03.439 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Estado de mesa 26 cambiado a Reservada
+2026-01-04 22:35:03.439 [JavaFX Application Thread] INFO  com.barvip.service.MesaService - Estado de mesa I1 cambiado de Disponible a Reservada
+2026-01-04 22:35:03.440 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-04 22:35:14.748 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Mesa 26 liberada
+2026-01-04 22:35:14.749 [JavaFX Application Thread] INFO  com.barvip.service.MesaService - Estado de mesa I1 cambiado de Reservada a Disponible
+2026-01-04 22:35:14.750 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-04 22:35:23.879 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Estado de mesa 26 cambiado a En Limpieza
+2026-01-04 22:35:23.879 [JavaFX Application Thread] INFO  com.barvip.service.MesaService - Estado de mesa I1 cambiado de Disponible a En Limpieza
+2026-01-04 22:35:23.880 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-04 22:35:29.202 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-04 22:35:32.373 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Mesa 26 liberada
+2026-01-04 22:35:32.374 [JavaFX Application Thread] INFO  com.barvip.service.MesaService - Estado de mesa I1 cambiado de En Limpieza a Disponible
+2026-01-04 22:35:32.374 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-04 22:35:59.201 [JavaFX Application Thread] INFO  com.barvip.dao.MesaDAO - Listadas 25 mesas
+2026-01-04 22:36:13.577 [JavaFX Application Thread] INFO  c.b.controller.DashboardController - Sesión cerrada
+2026-01-04 22:36:15.394 [JavaFX Application Thread] INFO  com.barvip.MainApp - Cerrando aplicación...
+2026-01-04 22:36:15.395 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-01-04 22:36:15.399 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-01-04 22:36:15.399 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - Database connection pool closed
+2026-01-04 23:49:12.335 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-01-04 23:49:12.535 [JavaFX Application Thread] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@6ac4e324
+2026-01-04 23:49:12.536 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-01-04 23:49:12.563 [JavaFX Application Thread] ERROR com.barvip.config.DatabaseConfig - Error creating database schema
+org.postgresql.util.PSQLException: ERROR: column "destino_preparacion" does not exist
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2713)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2401)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:368)
+	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:498)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:415)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:335)
+	at org.postgresql.jdbc.PgStatement.executeCachedSql(PgStatement.java:321)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:297)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:292)
+	at com.zaxxer.hikari.pool.ProxyStatement.execute(ProxyStatement.java:94)
+	at com.zaxxer.hikari.pool.HikariProxyStatement.execute(HikariProxyStatement.java)
+	at com.barvip.config.DatabaseConfig.createTablesIfNotExist(DatabaseConfig.java:292)
+	at com.barvip.config.DatabaseConfig.initialize(DatabaseConfig.java:41)
+	at com.barvip.MainApp.start(MainApp.java:25)
+	at javafx.graphics@20.0.1/com.sun.javafx.application.LauncherImpl.lambda$launchApplication1$9(LauncherImpl.java:839)
+	at javafx.graphics@20.0.1/com.sun.javafx.application.PlatformImpl.lambda$runAndWait$12(PlatformImpl.java:483)
+	at javafx.graphics@20.0.1/com.sun.javafx.application.PlatformImpl.lambda$runLater$10(PlatformImpl.java:456)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:399)
+	at javafx.graphics@20.0.1/com.sun.javafx.application.PlatformImpl.lambda$runLater$11(PlatformImpl.java:455)
+	at javafx.graphics@20.0.1/com.sun.glass.ui.InvokeLaterDispatcher$Future.run(InvokeLaterDispatcher.java:95)
+	at javafx.graphics@20.0.1/com.sun.glass.ui.win.WinApplication._runLoop(Native Method)
+	at javafx.graphics@20.0.1/com.sun.glass.ui.win.WinApplication.lambda$runLoop$3(WinApplication.java:185)
+	at java.base/java.lang.Thread.run(Thread.java:842)
+2026-01-04 23:49:12.564 [JavaFX Application Thread] ERROR com.barvip.config.DatabaseConfig - Failed to initialize database
+java.lang.RuntimeException: Failed to create database schema
+	at com.barvip.config.DatabaseConfig.createTablesIfNotExist(DatabaseConfig.java:305)
+	at com.barvip.config.DatabaseConfig.initialize(DatabaseConfig.java:41)
+	at com.barvip.MainApp.start(MainApp.java:25)
+	at javafx.graphics@20.0.1/com.sun.javafx.application.LauncherImpl.lambda$launchApplication1$9(LauncherImpl.java:839)
+	at javafx.graphics@20.0.1/com.sun.javafx.application.PlatformImpl.lambda$runAndWait$12(PlatformImpl.java:483)
+	at javafx.graphics@20.0.1/com.sun.javafx.application.PlatformImpl.lambda$runLater$10(PlatformImpl.java:456)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:399)
+	at javafx.graphics@20.0.1/com.sun.javafx.application.PlatformImpl.lambda$runLater$11(PlatformImpl.java:455)
+	at javafx.graphics@20.0.1/com.sun.glass.ui.InvokeLaterDispatcher$Future.run(InvokeLaterDispatcher.java:95)
+	at javafx.graphics@20.0.1/com.sun.glass.ui.win.WinApplication._runLoop(Native Method)
+	at javafx.graphics@20.0.1/com.sun.glass.ui.win.WinApplication.lambda$runLoop$3(WinApplication.java:185)
+	at java.base/java.lang.Thread.run(Thread.java:842)
+Caused by: org.postgresql.util.PSQLException: ERROR: column "destino_preparacion" does not exist
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2713)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2401)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:368)
+	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:498)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:415)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:335)
+	at org.postgresql.jdbc.PgStatement.executeCachedSql(PgStatement.java:321)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:297)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:292)
+	at com.zaxxer.hikari.pool.ProxyStatement.execute(ProxyStatement.java:94)
+	at com.zaxxer.hikari.pool.HikariProxyStatement.execute(HikariProxyStatement.java)
+	at com.barvip.config.DatabaseConfig.createTablesIfNotExist(DatabaseConfig.java:292)
+	... 11 common frames omitted
+2026-01-04 23:49:12.565 [JavaFX Application Thread] ERROR com.barvip.MainApp - Error al iniciar la aplicación
+java.lang.RuntimeException: Database initialization failed
+	at com.barvip.config.DatabaseConfig.initialize(DatabaseConfig.java:46)
+	at com.barvip.MainApp.start(MainApp.java:25)
+	at javafx.graphics@20.0.1/com.sun.javafx.application.LauncherImpl.lambda$launchApplication1$9(LauncherImpl.java:839)
+	at javafx.graphics@20.0.1/com.sun.javafx.application.PlatformImpl.lambda$runAndWait$12(PlatformImpl.java:483)
+	at javafx.graphics@20.0.1/com.sun.javafx.application.PlatformImpl.lambda$runLater$10(PlatformImpl.java:456)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:399)
+	at javafx.graphics@20.0.1/com.sun.javafx.application.PlatformImpl.lambda$runLater$11(PlatformImpl.java:455)
+	at javafx.graphics@20.0.1/com.sun.glass.ui.InvokeLaterDispatcher$Future.run(InvokeLaterDispatcher.java:95)
+	at javafx.graphics@20.0.1/com.sun.glass.ui.win.WinApplication._runLoop(Native Method)
+	at javafx.graphics@20.0.1/com.sun.glass.ui.win.WinApplication.lambda$runLoop$3(WinApplication.java:185)
+	at java.base/java.lang.Thread.run(Thread.java:842)
+Caused by: java.lang.RuntimeException: Failed to create database schema
+	at com.barvip.config.DatabaseConfig.createTablesIfNotExist(DatabaseConfig.java:305)
+	at com.barvip.config.DatabaseConfig.initialize(DatabaseConfig.java:41)
+	... 10 common frames omitted
+Caused by: org.postgresql.util.PSQLException: ERROR: column "destino_preparacion" does not exist
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2713)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2401)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:368)
+	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:498)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:415)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:335)
+	at org.postgresql.jdbc.PgStatement.executeCachedSql(PgStatement.java:321)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:297)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:292)
+	at com.zaxxer.hikari.pool.ProxyStatement.execute(ProxyStatement.java:94)
+	at com.zaxxer.hikari.pool.HikariProxyStatement.execute(HikariProxyStatement.java)
+	at com.barvip.config.DatabaseConfig.createTablesIfNotExist(DatabaseConfig.java:292)
+	... 11 common frames omitted

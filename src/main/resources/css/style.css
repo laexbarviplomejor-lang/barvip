@@ -1,0 +1,171 @@
+/* ========== COLORES PRINCIPALES ========== */
+.root {
+    -fx-primary: #2C3E50;
+    -fx-secondary: #E74C3C;
+    -fx-accent: #3498DB;
+    -fx-background: #ECF0F1;
+    -fx-text: #2C3E50;
+    -fx-success: #27AE60;
+    -fx-warning: #F39C12;
+    -fx-danger: #E74C3C;
+}
+
+/* ========== LOGIN SCREEN ========== */
+.login-container {
+    -fx-background-color: linear-gradient(to bottom right, #2C3E50, #34495E);
+}
+
+.login-title {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.login-subtitle {
+    -fx-text-fill: #BDC3C7;
+}
+
+.login-form {
+    -fx-background-color: white;
+    -fx-background-radius: 10;
+    -fx-padding: 30;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 10, 0, 0, 5);
+}
+
+.login-field {
+    -fx-pref-height: 40;
+    -fx-background-radius: 5;
+    -fx-border-color: #BDC3C7;
+    -fx-border-radius: 5;
+    -fx-padding: 5 10;
+}
+
+.login-field:focused {
+    -fx-border-color: #3498DB;
+    -fx-border-width: 2;
+}
+
+.login-button {
+    -fx-pref-height: 45;
+    -fx-background-color: #E74C3C;
+    -fx-text-fill: white;
+    -fx-background-radius: 5;
+    -fx-cursor: hand;
+}
+
+.login-button:hover {
+    -fx-background-color: #C0392B;
+}
+
+.login-button:pressed {
+    -fx-background-color: #A93226;
+}
+
+.error-label {
+    -fx-text-fill: #E74C3C;
+    -fx-font-weight: bold;
+}
+
+.login-footer {
+    -fx-text-fill: #95A5A6;
+}
+
+/* ========== DASHBOARD ========== */
+.dashboard-container {
+    -fx-background-color: #ECF0F1;
+}
+
+.sidebar {
+    -fx-background-color: #2C3E50;
+    -fx-padding: 0;
+}
+
+.sidebar-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: white;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 15 20;
+    -fx-font-size: 14;
+    -fx-cursor: hand;
+}
+
+.sidebar-button:hover {
+    -fx-background-color: #34495E;
+}
+
+.sidebar-button:pressed {
+    -fx-background-color: #1A252F;
+}
+
+.content-area {
+    -fx-background-color: white;
+    -fx-padding: 20;
+}
+
+/* ========== TABLES ========== */
+.table-view {
+    -fx-background-color: white;
+}
+
+.table-view .column-header {
+    -fx-background-color: #34495E;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.table-row-cell:hover {
+    -fx-background-color: #E8F4F8;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: #3498DB;
+    -fx-text-fill: white;
+}
+
+/* ========== BUTTONS ========== */
+.btn-primary {
+    -fx-background-color: #3498DB;
+    -fx-text-fill: white;
+    -fx-background-radius: 5;
+    -fx-padding: 10 20;
+    -fx-cursor: hand;
+}
+
+.btn-primary:hover {
+    -fx-background-color: #2980B9;
+}
+
+.btn-success {
+    -fx-background-color: #27AE60;
+    -fx-text-fill: white;
+    -fx-background-radius: 5;
+    -fx-padding: 10 20;
+    -fx-cursor: hand;
+}
+
+.btn-success:hover {
+    -fx-background-color: #229954;
+}
+
+.btn-danger {
+    -fx-background-color: #E74C3C;
+    -fx-text-fill: white;
+    -fx-background-radius: 5;
+    -fx-padding: 10 20;
+    -fx-cursor: hand;
+}
+
+.btn-danger:hover {
+    -fx-background-color: #C0392B;
+}
+
+.btn-warning {
+    -fx-background-color: #F39C12;
+    -fx-text-fill: white;
+    -fx-background-radius: 5;
+    -fx-padding: 10 20;
+    -fx-cursor: hand;
+}
+
+.btn-warning:hover {
+    -fx-background-color: #E67E22;
+}

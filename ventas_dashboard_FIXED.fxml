@@ -1,0 +1,284 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.barvip.ventas.dashboard.VentasDashboardController"
+            prefWidth="1400" prefHeight="900"
+            style="-fx-background-color: #ecf0f1;">
+    
+    <!-- HEADER -->
+    <top>
+        <VBox spacing="10" style="-fx-background-color: linear-gradient(to right, #2c3e50, #34495e); -fx-padding: 20;">
+            <HBox alignment="CENTER_LEFT" spacing="20">
+                <Label text="📊 DASHBOARD DE VENTAS" 
+                       style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="lblUsuarioActual" text="Usuario: Admin" 
+                       style="-fx-font-size: 14px; -fx-text-fill: #ecf0f1;"/>
+                <Separator orientation="VERTICAL" style="-fx-background-color: rgba(255,255,255,0.3);"/>
+                <Label fx:id="lblHoraActual" text="00:00:00" 
+                       style="-fx-font-size: 16px; -fx-text-fill: #f1c40f; -fx-font-weight: bold;"/>
+            </HBox>
+        </VBox>
+    </top>
+    
+    <!-- CONTENIDO PRINCIPAL -->
+    <center>
+        <ScrollPane fitToWidth="true" fitToHeight="true" 
+                    style="-fx-background-color: transparent; -fx-background: transparent;">
+            <VBox spacing="20" style="-fx-padding: 25;">
+                
+                <!-- ESTADÍSTICAS PRINCIPALES -->
+                <VBox spacing="15">
+                    <Label text="📈 Estadísticas del Día" 
+                           style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                    
+                    <GridPane hgap="20" vgap="20">
+                        <!-- Ventas del Día -->
+                        <VBox spacing="10" GridPane.columnIndex="0" GridPane.rowIndex="0"
+                              style="-fx-background-color: white; -fx-padding: 25; -fx-background-radius: 12; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 15, 0, 0, 3);">
+                            <Label text="💰 Ventas del Día" 
+                                   style="-fx-font-size: 14px; -fx-text-fill: #7f8c8d; -fx-font-weight: bold;"/>
+                            <Label fx:id="lblVentasHoy" text="\$0.00" 
+                                   style="-fx-font-size: 36px; -fx-text-fill: #27ae60; -fx-font-weight: bold;"/>
+                            <Label text="+0% vs ayer" 
+                                   style="-fx-font-size: 12px; -fx-text-fill: #95a5a6;"/>
+                        </VBox>
+                        
+                        <!-- Órdenes del Día -->
+                        <VBox spacing="10" GridPane.columnIndex="1" GridPane.rowIndex="0"
+                              style="-fx-background-color: white; -fx-padding: 25; -fx-background-radius: 12; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 15, 0, 0, 3);">
+                            <Label text="📋 Órdenes del Día" 
+                                   style="-fx-font-size: 14px; -fx-text-fill: #7f8c8d; -fx-font-weight: bold;"/>
+                            <Label fx:id="lblOrdenesHoy" text="0" 
+                                   style="-fx-font-size: 36px; -fx-text-fill: #3498db; -fx-font-weight: bold;"/>
+                            <Label text="Total procesadas" 
+                                   style="-fx-font-size: 12px; -fx-text-fill: #95a5a6;"/>
+                        </VBox>
+                        
+                        <!-- Promedio por Venta -->
+                        <VBox spacing="10" GridPane.columnIndex="2" GridPane.rowIndex="0"
+                              style="-fx-background-color: white; -fx-padding: 25; -fx-background-radius: 12; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 15, 0, 0, 3);">
+                            <Label text="📊 Promedio por Venta" 
+                                   style="-fx-font-size: 14px; -fx-text-fill: #7f8c8d; -fx-font-weight: bold;"/>
+                            <Label fx:id="lblPromedioVenta" text="\$0.00" 
+                                   style="-fx-font-size: 36px; -fx-text-fill: #f39c12; -fx-font-weight: bold;"/>
+                            <Label text="Ticket promedio" 
+                                   style="-fx-font-size: 12px; -fx-text-fill: #95a5a6;"/>
+                        </VBox>
+                        
+                        <!-- Órdenes Pendientes -->
+                        <VBox spacing="10" GridPane.columnIndex="3" GridPane.rowIndex="0"
+                              style="-fx-background-color: white; -fx-padding: 25; -fx-background-radius: 12; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 15, 0, 0, 3);">
+                            <Label text="⏳ Órdenes Pendientes" 
+                                   style="-fx-font-size: 14px; -fx-text-fill: #7f8c8d; -fx-font-weight: bold;"/>
+                            <Label fx:id="lblOrdenesPendientes" text="0" 
+                                   style="-fx-font-size: 36px; -fx-text-fill: #e74c3c; -fx-font-weight: bold;"/>
+                            <Label text="En preparación" 
+                                   style="-fx-font-size: 12px; -fx-text-fill: #95a5a6;"/>
+                        </VBox>
+                    </GridPane>
+                </VBox>
+                
+                <!-- TERMINALES -->
+                <VBox spacing="15">
+                    <HBox alignment="CENTER_LEFT" spacing="15">
+                        <Label text="🖥️ Terminales de Venta" 
+                               style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Button text="🔄 Actualizar Estados" 
+                                onAction="#actualizarDashboard"
+                                style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-size: 13px; -fx-padding: 8 15;"/>
+                    </HBox>
+                    
+                    <GridPane fx:id="gridTerminales" hgap="20" vgap="20">
+                        
+                        <!-- TERMINAL 1 - BAR PRINCIPAL -->
+                        <VBox spacing="15" GridPane.columnIndex="0" GridPane.rowIndex="0"
+                              style="-fx-background-color: white; -fx-padding: 25; -fx-background-radius: 12; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 15, 0, 0, 3);">
+                            
+                            <HBox alignment="CENTER_LEFT" spacing="15">
+                                <Label text="🍺" style="-fx-font-size: 32px;"/>
+                                <VBox spacing="5">
+                                    <Label text="TERMINAL 1" 
+                                           style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                                    <Label text="Bar Principal" 
+                                           style="-fx-font-size: 13px; -fx-text-fill: #7f8c8d;"/>
+                                </VBox>
+                            </HBox>
+                            
+                            <Separator/>
+                            
+                            <VBox spacing="8">
+                                <HBox spacing="10">
+                                    <Label text="Estado:" 
+                                           style="-fx-font-size: 13px; -fx-text-fill: #7f8c8d; -fx-min-width: 80;"/>
+                                    <Label fx:id="lblTerminal1Estado" text="DISPONIBLE" 
+                                           style="-fx-font-size: 13px; -fx-font-weight: bold;"/>
+                                </HBox>
+                                <HBox spacing="10">
+                                    <Label text="Usuario:" 
+                                           style="-fx-font-size: 13px; -fx-text-fill: #7f8c8d; -fx-min-width: 80;"/>
+                                    <Label fx:id="lblTerminal1Usuario" text="Sin asignar" 
+                                           style="-fx-font-size: 13px;"/>
+                                </HBox>
+                            </VBox>
+                            
+                            <Button fx:id="btnTerminal1" text="Iniciar Terminal 1" 
+                                    maxWidth="Infinity"
+                                    style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-size: 15px; -fx-font-weight: bold; -fx-padding: 15; -fx-background-radius: 8; -fx-cursor: hand;"/>
+                        </VBox>
+                        
+                        <!-- TERMINAL 2 - RESTAURANTE -->
+                        <VBox spacing="15" GridPane.columnIndex="1" GridPane.rowIndex="0"
+                              style="-fx-background-color: white; -fx-padding: 25; -fx-background-radius: 12; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 15, 0, 0, 3);">
+                            
+                            <HBox alignment="CENTER_LEFT" spacing="15">
+                                <Label text="🍽️" style="-fx-font-size: 32px;"/>
+                                <VBox spacing="5">
+                                    <Label text="TERMINAL 2" 
+                                           style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                                    <Label text="Restaurante" 
+                                           style="-fx-font-size: 13px; -fx-text-fill: #7f8c8d;"/>
+                                </VBox>
+                            </HBox>
+                            
+                            <Separator/>
+                            
+                            <VBox spacing="8">
+                                <HBox spacing="10">
+                                    <Label text="Estado:" 
+                                           style="-fx-font-size: 13px; -fx-text-fill: #7f8c8d; -fx-min-width: 80;"/>
+                                    <Label fx:id="lblTerminal2Estado" text="DISPONIBLE" 
+                                           style="-fx-font-size: 13px; -fx-font-weight: bold;"/>
+                                </HBox>
+                                <HBox spacing="10">
+                                    <Label text="Usuario:" 
+                                           style="-fx-font-size: 13px; -fx-text-fill: #7f8c8d; -fx-min-width: 80;"/>
+                                    <Label fx:id="lblTerminal2Usuario" text="Sin asignar" 
+                                           style="-fx-font-size: 13px;"/>
+                                </HBox>
+                            </VBox>
+                            
+                            <Button fx:id="btnTerminal2" text="Iniciar Terminal 2" 
+                                    maxWidth="Infinity"
+                                    style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-size: 15px; -fx-font-weight: bold; -fx-padding: 15; -fx-background-radius: 8; -fx-cursor: hand;"/>
+                        </VBox>
+                        
+                        <!-- TERMINAL 3 - DELIVERY -->
+                        <VBox spacing="15" GridPane.columnIndex="2" GridPane.rowIndex="0"
+                              style="-fx-background-color: white; -fx-padding: 25; -fx-background-radius: 12; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 15, 0, 0, 3);">
+                            
+                            <HBox alignment="CENTER_LEFT" spacing="15">
+                                <Label text="🛵" style="-fx-font-size: 32px;"/>
+                                <VBox spacing="5">
+                                    <Label text="TERMINAL 3" 
+                                           style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                                    <Label text="Delivery" 
+                                           style="-fx-font-size: 13px; -fx-text-fill: #7f8c8d;"/>
+                                </VBox>
+                            </HBox>
+                            
+                            <Separator/>
+                            
+                            <VBox spacing="8">
+                                <HBox spacing="10">
+                                    <Label text="Estado:" 
+                                           style="-fx-font-size: 13px; -fx-text-fill: #7f8c8d; -fx-min-width: 80;"/>
+                                    <Label fx:id="lblTerminal3Estado" text="DISPONIBLE" 
+                                           style="-fx-font-size: 13px; -fx-font-weight: bold;"/>
+                                </HBox>
+                                <HBox spacing="10">
+                                    <Label text="Usuario:" 
+                                           style="-fx-font-size: 13px; -fx-text-fill: #7f8c8d; -fx-min-width: 80;"/>
+                                    <Label fx:id="lblTerminal3Usuario" text="Sin asignar" 
+                                           style="-fx-font-size: 13px;"/>
+                                </HBox>
+                            </VBox>
+                            
+                            <Button fx:id="btnTerminal3" text="Iniciar Terminal 3" 
+                                    maxWidth="Infinity"
+                                    style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-size: 15px; -fx-font-weight: bold; -fx-padding: 15; -fx-background-radius: 8; -fx-cursor: hand;"/>
+                        </VBox>
+                    </GridPane>
+                </VBox>
+                
+                <!-- MÓDULOS ADICIONALES -->
+                <VBox spacing="15">
+                    <Label text="🔧 Módulos Adicionales" 
+                           style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                    
+                    <HBox spacing="20">
+                        <!-- CAJA -->
+                        <VBox spacing="12" HBox.hgrow="ALWAYS"
+                              style="-fx-background-color: white; -fx-padding: 25; -fx-background-radius: 12; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 15, 0, 0, 3);">
+                            <HBox alignment="CENTER_LEFT" spacing="12">
+                                <Label text="💵" style="-fx-font-size: 28px;"/>
+                                <VBox spacing="3">
+                                    <Label text="CAJA" 
+                                           style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                                    <Label text="Arqueo y Cierre de Caja" 
+                                           style="-fx-font-size: 12px; -fx-text-fill: #7f8c8d;"/>
+                                </VBox>
+                            </HBox>
+                            <Button fx:id="btnCaja" text="💰 Abrir Caja" 
+                                    maxWidth="Infinity"
+                                    style="-fx-background-color: #f39c12; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold; -fx-padding: 12; -fx-background-radius: 8;"/>
+                        </VBox>
+                        
+                        <!-- COCINA -->
+                        <VBox spacing="12" HBox.hgrow="ALWAYS"
+                              style="-fx-background-color: white; -fx-padding: 25; -fx-background-radius: 12; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 15, 0, 0, 3);">
+                            <HBox alignment="CENTER_LEFT" spacing="12">
+                                <Label text="👨‍🍳" style="-fx-font-size: 28px;"/>
+                                <VBox spacing="3">
+                                    <Label text="COCINA" 
+                                           style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                                    <Label text="Órdenes en Preparación" 
+                                           style="-fx-font-size: 12px; -fx-text-fill: #7f8c8d;"/>
+                                </VBox>
+                            </HBox>
+                            <Button fx:id="btnCocina" text="🍳 Abrir Cocina" 
+                                    maxWidth="Infinity"
+                                    style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold; -fx-padding: 12; -fx-background-radius: 8;"/>
+                        </VBox>
+                        
+                        <!-- REPORTES -->
+                        <VBox spacing="12" HBox.hgrow="ALWAYS"
+                              style="-fx-background-color: white; -fx-padding: 25; -fx-background-radius: 12; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 15, 0, 0, 3);">
+                            <HBox alignment="CENTER_LEFT" spacing="12">
+                                <Label text="📊" style="-fx-font-size: 28px;"/>
+                                <VBox spacing="3">
+                                    <Label text="REPORTES" 
+                                           style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                                    <Label text="Estadísticas y Análisis" 
+                                           style="-fx-font-size: 12px; -fx-text-fill: #7f8c8d;"/>
+                                </VBox>
+                            </HBox>
+                            <Button text="📈 Ver Reportes" 
+                                    onAction="#verReporteVentas"
+                                    maxWidth="Infinity"
+                                    style="-fx-background-color: #9b59b6; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold; -fx-padding: 12; -fx-background-radius: 8;"/>
+                        </VBox>
+                    </HBox>
+                </VBox>
+            </VBox>
+        </ScrollPane>
+    </center>
+    
+    <!-- FOOTER -->
+    <bottom>
+        <HBox alignment="CENTER" spacing="20" 
+              style="-fx-background-color: #34495e; -fx-padding: 15;">
+            <Label text="💡 Dashboard actualizado automáticamente cada 5 segundos" 
+                   style="-fx-text-fill: #95a5a6; -fx-font-size: 11px;"/>
+            <Separator orientation="VERTICAL" style="-fx-background-color: rgba(255,255,255,0.3);"/>
+            <Label text="BARVIP v2.0 - Sistema de Ventas Multiterminal" 
+                   style="-fx-text-fill: white; -fx-font-size: 12px; -fx-font-weight: bold;"/>
+        </HBox>
+    </bottom>
+</BorderPane>

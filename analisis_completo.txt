@@ -1,0 +1,3903 @@
+﻿====================================================================================================
+ANÁLISIS COMPLETO - BARVIP
+====================================================================================================
+
+
+========== POM.XML ==========
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 
+         http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    
+    <groupId>com.barvip</groupId>
+    <artifactId>bar-vip-desktop</artifactId>
+    <version>1.0.0</version>
+    <packaging>jar</packaging>
+    
+    <name>Bar VIP Desktop</name>
+    
+    <properties>
+        <maven.compiler.source>17</maven.compiler.source>
+        <maven.compiler.target>17</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <javafx.version>20.0.1</javafx.version>
+    </properties>
+    
+    <dependencies>
+        <dependency>
+            <groupId>org.openjfx</groupId>
+            <artifactId>javafx-controls</artifactId>
+            <version>${javafx.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.openjfx</groupId>
+            <artifactId>javafx-fxml</artifactId>
+            <version>${javafx.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.postgresql</groupId>
+            <artifactId>postgresql</artifactId>
+            <version>42.6.0</version>
+        </dependency>
+        <dependency>
+            <groupId>com.zaxxer</groupId>
+            <artifactId>HikariCP</artifactId>
+            <version>5.0.1</version>
+        </dependency>
+        <dependency>
+            <groupId>org.mindrot</groupId>
+            <artifactId>jbcrypt</artifactId>
+            <version>0.4</version>
+        </dependency>
+        <dependency>
+            <groupId>io.jsonwebtoken</groupId>
+            <artifactId>jjwt-api</artifactId>
+            <version>0.11.5</version>
+        </dependency>
+        <dependency>
+            <groupId>io.jsonwebtoken</groupId>
+            <artifactId>jjwt-impl</artifactId>
+            <version>0.11.5</version>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>io.jsonwebtoken</groupId>
+            <artifactId>jjwt-jackson</artifactId>
+            <version>0.11.5</version>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.google.zxing</groupId>
+            <artifactId>core</artifactId>
+            <version>3.5.1</version>
+        </dependency>
+        <dependency>
+            <groupId>com.google.zxing</groupId>
+            <artifactId>javase</artifactId>
+            <version>3.5.1</version>
+        </dependency>
+        <dependency>
+            <groupId>net.sourceforge.barbecue</groupId>
+            <artifactId>barbecue</artifactId>
+            <version>1.5-beta1</version>
+        </dependency>
+        <dependency>
+            <groupId>com.itextpdf</groupId>
+            <artifactId>itextpdf</artifactId>
+            <version>5.5.13.3</version>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.poi</groupId>
+            <artifactId>poi-ooxml</artifactId>
+            <version>5.2.3</version>
+        </dependency>
+        <dependency>
+            <groupId>com.google.code.gson</groupId>
+            <artifactId>gson</artifactId>
+            <version>2.10.1</version>
+        </dependency>
+        <dependency>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-api</artifactId>
+            <version>2.0.7</version>
+        </dependency>
+        <dependency>
+            <groupId>ch.qos.logback</groupId>
+            <artifactId>logback-classic</artifactId>
+            <version>1.4.8</version>
+        </dependency>
+    </dependencies>
+    
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.openjfx</groupId>
+                <artifactId>javafx-maven-plugin</artifactId>
+                <version>0.0.8</version>
+                <configuration>
+                    <mainClass>com.barvip.MainApp</mainClass>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>
+
+
+========== APPLICATION.PROPERTIES ==========
+# ==============================================
+# CONFIGURACION PRODUCCION - BARVIP RESTAURANTE VIP
+# ==============================================
+
+# BASE DE DATOS POSTGRESQL (VARIABLES DE ENTORNO)
+db.url=${DB_URL:jdbc:postgresql://localhost:5432/barvip}
+db.username=${DB_USERNAME:postgres}
+db.password=${DB_PASSWORD:Malt327}
+
+# CONNECTION POOL OPTIMIZADO PARA PRODUCCION
+db.pool.maximum.size=${DB_POOL_MAX:20}
+db.pool.minimum.idle=${DB_POOL_MIN:5}
+db.pool.connection.timeout=30000
+db.pool.idle.timeout=600000
+db.pool.max.lifetime=1800000
+
+# TRANSACCIONES Y CONCURRENCIA
+db.transaction.isolation=READ_COMMITTED
+db.auto.commit=false
+db.prepared.statement.cache.size=250
+db.prepared.statement.cache.sql.limit=2048
+
+# SSL/TLS PARA PRODUCCION (DESACTIVADO PARA DESARROLLO LOCAL)
+db.ssl.mode=${DB_SSL_MODE:disable}
+# db.ssl.factory=org.postgresql.ssl.DefaultJavaSSLFactory
+
+# VALIDACION DE CONEXION
+db.validation.query=SELECT 1
+db.validation.timeout=5000
+
+# ==============================================
+# CONFIGURACION APLICACION
+# ==============================================
+app.name=Bar VIP Management System
+app.version=1.0.0
+tax.rate=16
+
+# SEGURIDAD - JWT (VARIABLE DE ENTORNO)
+jwt.secret=${JWT_SECRET:BarVIP_Secret_Key_2024_Change_This_In_Production}
+jwt.expiration=86400000
+
+# MODO DE OPERACION
+app.mode=PRODUCTION
+app.maintenance=false
+
+# BACKUP AUTOMATICO
+backup.enabled=true
+backup.cron=0 2 * * *
+backup.retention.days=30
+
+
+========== DATABASE CONFIG ==========
+package com.barvip.config;
+
+import com.zaxxer.hikari.HikariConfig;
+import com.zaxxer.hikari.HikariDataSource;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+import java.io.IOException;
+import java.io.InputStream;
+import java.sql.Connection;
+import java.sql.SQLException;
+import java.sql.Statement;
+import java.util.Properties;
+
+public class DatabaseConfig {
+    private static final Logger logger = LoggerFactory.getLogger(DatabaseConfig.class);
+    private static HikariDataSource dataSource;
+    
+    public static void initialize() {
+        try {
+            Properties props = loadProperties();
+            
+            // Resolver variables de entorno con valores por defecto
+            String dbUrl = resolveProperty(props.getProperty("db.url"), 
+                "jdbc:postgresql://localhost:5432/barvip");
+            String dbUsername = resolveProperty(props.getProperty("db.username"), 
+                "postgres");
+            String dbPassword = resolveProperty(props.getProperty("db.password"), 
+                "Malt327");
+            
+            logger.info("===========================================");
+            logger.info("Iniciando conexiÃ³n a base de datos...");
+            logger.info("URL: {}", dbUrl);
+            logger.info("Usuario: {}", dbUsername);
+            logger.info("===========================================");
+            
+            HikariConfig config = new HikariConfig();
+            config.setJdbcUrl(dbUrl);
+            config.setUsername(dbUsername);
+            config.setPassword(dbPassword);
+            config.setDriverClassName("org.postgresql.Driver");
+            
+            // Pool configuration
+            config.setMaximumPoolSize(Integer.parseInt(
+                resolveProperty(props.getProperty("db.pool.maximum.size"), "10")));
+            config.setMinimumIdle(Integer.parseInt(
+                resolveProperty(props.getProperty("db.pool.minimum.idle"), "2")));
+            config.setConnectionTimeout(Long.parseLong(
+                resolveProperty(props.getProperty("db.pool.connection.timeout"), "30000")));
+            config.setIdleTimeout(Long.parseLong(
+                resolveProperty(props.getProperty("db.pool.idle.timeout"), "600000")));
+            config.setMaxLifetime(Long.parseLong(
+                resolveProperty(props.getProperty("db.pool.max.lifetime"), "1800000")));
+            
+            // Performance optimizations
+            config.addDataSourceProperty("cachePrepStmts", "true");
+            config.addDataSourceProperty("prepStmtCacheSize", "250");
+            config.addDataSourceProperty("prepStmtCacheSqlLimit", "2048");
+            
+            // ValidaciÃ³n de conexiÃ³n
+            config.setConnectionTestQuery("SELECT 1");
+            
+            dataSource = new HikariDataSource(config);
+            
+            logger.info("âœ… HikariCP pool initialized successfully");
+            
+            // Verificar conexiÃ³n
+            try (Connection testConn = dataSource.getConnection()) {
+                logger.info("âœ… Database connection test successful");
+            }
+            
+            createTablesIfNotExist();
+            verificarColumnasFaltantes();
+            
+            logger.info("âœ… Database initialized successfully");
+            logger.info("===========================================");
+            
+        } catch (Exception e) {
+            logger.error("âŒ Failed to initialize database", e);
+            throw new RuntimeException("Database initialization failed: " + e.getMessage(), e);
+        }
+    }
+    
+    /**
+     * Resuelve propiedades con formato ${VAR:default} o devuelve el valor directo
+     */
+    private static String resolveProperty(String value, String defaultValue) {
+        if (value == null || value.trim().isEmpty()) {
+            return defaultValue;
+        }
+        
+        String trimmedValue = value.trim();
+        
+        // Si el valor contiene ${VAR:default}, extraer y resolver
+        if (trimmedValue.startsWith("${") && trimmedValue.endsWith("}")) {
+            String content = trimmedValue.substring(2, trimmedValue.length() - 1);
+            
+            // Buscar el separador ':'
+            int colonIndex = content.indexOf(':');
+            if (colonIndex > 0) {
+                String envVarName = content.substring(0, colonIndex);
+                String envDefaultValue = content.substring(colonIndex + 1);
+                
+                // Intentar obtener de variable de entorno
+                String envValue = System.getenv(envVarName);
+                if (envValue != null && !envValue.trim().isEmpty()) {
+                    logger.debug("Using environment variable {} = {}", envVarName, envValue);
+                    return envValue;
+                } else {
+                    logger.debug("Environment variable {} not found, using default: {}", 
+                        envVarName, envDefaultValue);
+                    return envDefaultValue;
+                }
+            }
+        }
+        
+        // Si no tiene formato especial, devolver el valor tal cual
+        return trimmedValue;
+    }
+    
+    private static Properties loadProperties() {
+        Properties props = new Properties();
+        try (InputStream input = DatabaseConfig.class.getClassLoader()
+                .getResourceAsStream("application.properties")) {
+            if (input != null) {
+                props.load(input);
+                logger.info("âœ… Properties file loaded successfully");
+            } else {
+                logger.warn("âš ï¸  application.properties not found, using defaults");
+            }
+        } catch (IOException e) {
+            logger.warn("âš ï¸  Could not load properties file, using defaults: {}", e.getMessage());
+        }
+        return props;
+    }
+    
+    public static Connection getConnection() throws SQLException {
+        if (dataSource == null) {
+            initialize();
+        }
+        return dataSource.getConnection();
+    }
+    
+    public static void shutdown() {
+        if (dataSource != null && !dataSource.isClosed()) {
+            dataSource.close();
+            logger.info("Database connection pool closed");
+        }
+    }
+    
+    private static void createTablesIfNotExist() {
+        try (Connection conn = getConnection();
+             Statement stmt = conn.createStatement()) {
+            
+            logger.info("Creating database schema...");
+            
+            // Crear tipo enum para estado de mesa
+            stmt.execute("""
+                DO $$ BEGIN
+                    CREATE TYPE estado_mesa AS ENUM ('DISPONIBLE', 'OCUPADA', 'RESERVADA', 'LIMPIEZA', 'MANTENIMIENTO');
+                EXCEPTION
+                    WHEN duplicate_object THEN null;
+                END $$;
+            """);
+            
+            // Tabla de usuarios
+            stmt.execute("""
+                CREATE TABLE IF NOT EXISTS usuarios (
+                    id SERIAL PRIMARY KEY,
+                    username VARCHAR(50) UNIQUE NOT NULL,
+                    password_hash VARCHAR(255) NOT NULL,
+                    nombre VARCHAR(100) NOT NULL,
+                    email VARCHAR(100) UNIQUE NOT NULL,
+                    rol VARCHAR(20) NOT NULL,
+                    activo BOOLEAN DEFAULT true,
+                    fecha_creacion TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                    ultimo_acceso TIMESTAMP,
+                    CONSTRAINT chk_rol CHECK (rol IN ('ADMIN', 'GERENTE', 'CAJERO', 'MESERO', 'INVENTARIO'))
+                )
+            """);
+            
+            // Tabla de membresÃ­as
+            stmt.execute("""
+                CREATE TABLE IF NOT EXISTS membresias (
+                    id SERIAL PRIMARY KEY,
+                    codigo_qr VARCHAR(100) UNIQUE NOT NULL,
+                    nombre_completo VARCHAR(150) NOT NULL,
+                    email VARCHAR(100) UNIQUE NOT NULL,
+                    telefono VARCHAR(20),
+                    tipo_membresia VARCHAR(20) NOT NULL,
+                    estado VARCHAR(20) DEFAULT 'ACTIVA',
+                    fecha_inicio DATE NOT NULL,
+                    fecha_vencimiento DATE NOT NULL,
+                    gasto_total DECIMAL(10, 2) DEFAULT 0,
+                    puntos_acumulados INTEGER DEFAULT 0,
+                    descuento_porcentaje INTEGER DEFAULT 0,
+                    notas TEXT,
+                    fecha_creacion TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                    fecha_actualizacion TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                    CONSTRAINT chk_tipo CHECK (tipo_membresia IN ('SILVER', 'GOLD', 'PLATINUM', 'BLACK')),
+                    CONSTRAINT chk_estado CHECK (estado IN ('ACTIVA', 'VENCIDA', 'SUSPENDIDA', 'CANCELADA'))
+                )
+            """);
+            
+            // Tabla de categorÃ­as
+            stmt.execute("""
+                CREATE TABLE IF NOT EXISTS categorias (
+                    id SERIAL PRIMARY KEY,
+                    nombre VARCHAR(50) UNIQUE NOT NULL,
+                    descripcion TEXT,
+                    activo BOOLEAN DEFAULT true
+                )
+            """);
+            
+            // Tabla de productos
+            stmt.execute("""
+                CREATE TABLE IF NOT EXISTS productos (
+                    id SERIAL PRIMARY KEY,
+                    codigo_barras VARCHAR(50) UNIQUE NOT NULL,
+                    nombre VARCHAR(150) NOT NULL,
+                    descripcion TEXT,
+                    categoria_id INTEGER REFERENCES categorias(id),
+                    precio_venta DECIMAL(10, 2) NOT NULL,
+                    precio_costo DECIMAL(10, 2),
+                    stock_actual INTEGER DEFAULT 0,
+                    stock_minimo INTEGER DEFAULT 0,
+                    unidad_medida VARCHAR(20) DEFAULT 'UNIDAD',
+                    activo BOOLEAN DEFAULT true,
+                    imagen_url VARCHAR(255),
+                    fecha_creacion TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                    fecha_actualizacion TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                    CONSTRAINT chk_precio CHECK (precio_venta >= 0),
+                    CONSTRAINT chk_stock CHECK (stock_actual >= 0)
+                )
+            """);
+            
+            // Tabla de mesas
+            stmt.execute("""
+                CREATE TABLE IF NOT EXISTS mesas (
+                    id BIGSERIAL PRIMARY KEY,
+                    numero_mesa VARCHAR(10) NOT NULL UNIQUE,
+                    ubicacion VARCHAR(50) NOT NULL,
+                    capacidad INTEGER NOT NULL CHECK (capacidad > 0),
+                    estado estado_mesa NOT NULL DEFAULT 'DISPONIBLE',
+                    hora_ocupacion TIMESTAMP,
+                    orden_actual_id BIGINT,
+                    nombre_reserva VARCHAR(100),
+                    hora_reserva TIMESTAMP,
+                    notas_reserva TEXT,
+                    fecha_creacion TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+                    fecha_actualizacion TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+                    CONSTRAINT chk_capacidad CHECK (capacidad BETWEEN 1 AND 20)
+                )
+            """);
+            
+            // Tabla de Ã³rdenes
+            stmt.execute("""
+                CREATE TABLE IF NOT EXISTS ordenes (
+                    id BIGSERIAL PRIMARY KEY,
+                    numero_orden VARCHAR(20) UNIQUE NOT NULL,
+                    mesa_id BIGINT REFERENCES mesas(id),
+                    membresia_id INTEGER REFERENCES membresias(id),
+                    usuario_id INTEGER REFERENCES usuarios(id),
+                    estado VARCHAR(20) DEFAULT 'ABIERTA',
+                    tipo_factura VARCHAR(20),
+                    subtotal DECIMAL(10, 2) DEFAULT 0,
+                    descuento DECIMAL(10, 2) DEFAULT 0,
+                    impuesto DECIMAL(10, 2) DEFAULT 0,
+                    total DECIMAL(10, 2) DEFAULT 0,
+                    nombre_cliente VARCHAR(150),
+                    dui_cliente VARCHAR(20),
+                    nit_cliente VARCHAR(20),
+                    direccion_cliente VARCHAR(200),
+                    telefono_cliente VARCHAR(20),
+                    codigo_factura_mh VARCHAR(100),
+                    fecha_facturacion_mh TIMESTAMP,
+                    facturada BOOLEAN DEFAULT false,
+                    fecha_creacion TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                    fecha_actualizacion TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                    fecha_cierre TIMESTAMP,
+                    CONSTRAINT chk_estado_orden CHECK (estado IN (
+                        'ABIERTA', 'PROCESANDO', 'LISTA', 'SERVIDA',
+                        'PENDIENTE_PAGO', 'PAGO_PARCIAL', 'PAGADA',
+                        'STANDBY', 'COMPLETADA', 'CANCELADA'
+                    ))
+                )
+            """);
+            
+            // Tabla de detalles de orden - CON COLUMNA destino_preparacion
+            stmt.execute("""
+                CREATE TABLE IF NOT EXISTS orden_detalles (
+                    id BIGSERIAL PRIMARY KEY,
+                    orden_id BIGINT REFERENCES ordenes(id) ON DELETE CASCADE,
+                    producto_id INTEGER REFERENCES productos(id),
+                    cantidad INTEGER NOT NULL,
+                    precio_unitario DECIMAL(10, 2) NOT NULL,
+                    subtotal DECIMAL(10, 2) NOT NULL,
+                    notas TEXT,
+                    destino_preparacion VARCHAR(20),
+                    preparado BOOLEAN DEFAULT false,
+                    hora_preparacion TIMESTAMP,
+                    creado_en TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+                )
+            """);
+            
+            // Tabla de pagos
+            stmt.execute("""
+                CREATE TABLE IF NOT EXISTS pagos (
+                    id BIGSERIAL PRIMARY KEY,
+                    orden_id BIGINT REFERENCES ordenes(id) ON DELETE CASCADE,
+                    metodo_pago VARCHAR(30) NOT NULL,
+                    monto DECIMAL(10, 2) NOT NULL,
+                    referencia VARCHAR(100),
+                    banco VARCHAR(50),
+                    ultimos_digitos VARCHAR(4),
+                    codigo_autorizacion VARCHAR(50),
+                    monto_recibido DECIMAL(10, 2),
+                    cambio DECIMAL(10, 2),
+                    confirmado BOOLEAN DEFAULT false,
+                    fecha_confirmacion TIMESTAMP,
+                    fecha_creacion TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+                )
+            """);
+            
+            // Tabla de movimientos de inventario
+            stmt.execute("""
+                CREATE TABLE IF NOT EXISTS inventario_movimientos (
+                    id BIGSERIAL PRIMARY KEY,
+                    producto_id INTEGER REFERENCES productos(id),
+                    tipo_movimiento VARCHAR(20) NOT NULL,
+                    cantidad INTEGER NOT NULL,
+                    stock_anterior INTEGER NOT NULL,
+                    stock_nuevo INTEGER NOT NULL,
+                    usuario_id INTEGER REFERENCES usuarios(id),
+                    referencia VARCHAR(100),
+                    notas TEXT,
+                    fecha_movimiento TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                    CONSTRAINT chk_tipo_mov CHECK (tipo_movimiento IN ('ENTRADA', 'SALIDA', 'AJUSTE', 'VENTA', 'DEVOLUCION'))
+                )
+            """);
+            
+            // Tabla de auditorÃ­a
+            stmt.execute("""
+                CREATE TABLE IF NOT EXISTS auditoria (
+                    id BIGSERIAL PRIMARY KEY,
+                    tabla VARCHAR(50) NOT NULL,
+                    operacion VARCHAR(20) NOT NULL,
+                    registro_id INTEGER,
+                    usuario_id INTEGER REFERENCES usuarios(id),
+                    datos_anteriores JSONB,
+                    datos_nuevos JSONB,
+                    ip_address VARCHAR(45),
+                    fecha TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+                )
+            """);
+            
+            logger.info("âœ… Tables created/verified successfully");
+            
+            // Insertar datos iniciales
+            insertarDatosIniciales(stmt);
+            
+        } catch (SQLException e) {
+            logger.error("âŒ Error creating database schema", e);
+            throw new RuntimeException("Failed to create database schema", e);
+        }
+    }
+    
+    private static void verificarColumnasFaltantes() {
+        try (Connection conn = getConnection();
+             Statement stmt = conn.createStatement()) {
+            
+            // Verificar si la columna destino_preparacion existe en orden_detalles
+            try {
+                stmt.executeQuery("SELECT destino_preparacion FROM orden_detalles LIMIT 1");
+                logger.info("âœ… Column 'destino_preparacion' exists in orden_detalles");
+            } catch (SQLException e) {
+                // La columna no existe, agregarla
+                logger.warn("âš ï¸  Column 'destino_preparacion' not found, adding it...");
+                stmt.execute("ALTER TABLE orden_detalles ADD COLUMN IF NOT EXISTS destino_preparacion VARCHAR(20)");
+                logger.info("âœ… Column 'destino_preparacion' added successfully");
+            }
+            
+            // Crear Ã­ndices despuÃ©s de asegurar que las columnas existen
+            crearIndices(stmt);
+            
+        } catch (SQLException e) {
+            logger.error("âŒ Error verifying/adding missing columns", e);
+        }
+    }
+    
+    private static void crearIndices(Statement stmt) throws SQLException {
+        // Ãndices generales
+        stmt.execute("CREATE INDEX IF NOT EXISTS idx_membresias_qr ON membresias(codigo_qr)");
+        stmt.execute("CREATE INDEX IF NOT EXISTS idx_productos_barcode ON productos(codigo_barras)");
+        stmt.execute("CREATE INDEX IF NOT EXISTS idx_ordenes_fecha ON ordenes(fecha_creacion)");
+        stmt.execute("CREATE INDEX IF NOT EXISTS idx_ordenes_estado ON ordenes(estado)");
+        stmt.execute("CREATE INDEX IF NOT EXISTS idx_inventario_fecha ON inventario_movimientos(fecha_movimiento)");
+        stmt.execute("CREATE INDEX IF NOT EXISTS idx_mesas_estado ON mesas(estado)");
+        stmt.execute("CREATE INDEX IF NOT EXISTS idx_mesas_ubicacion ON mesas(ubicacion)");
+        
+        // Ãndices para sistema de ventas
+        stmt.execute("CREATE INDEX IF NOT EXISTS idx_orden_detalles_orden ON orden_detalles(orden_id)");
+        stmt.execute("CREATE INDEX IF NOT EXISTS idx_orden_detalles_destino ON orden_detalles(destino_preparacion)");
+        stmt.execute("CREATE INDEX IF NOT EXISTS idx_orden_detalles_preparado ON orden_detalles(preparado) WHERE preparado = false");
+        stmt.execute("CREATE INDEX IF NOT EXISTS idx_pagos_orden ON pagos(orden_id)");
+        stmt.execute("CREATE INDEX IF NOT EXISTS idx_pagos_fecha ON pagos(fecha_creacion)");
+        stmt.execute("CREATE INDEX IF NOT EXISTS idx_pagos_confirmado ON pagos(confirmado) WHERE confirmado = true");
+        
+        logger.info("âœ… Indexes created/verified successfully");
+    }
+    
+    private static void insertarDatosIniciales(Statement stmt) throws SQLException {
+        // Usuario admin por defecto (password: admin)
+        stmt.execute("""
+            INSERT INTO usuarios (username, password_hash, nombre, email, rol)
+            VALUES ('admin', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 
+                    'Administrador', 'admin@barvip.com', 'ADMIN')
+            ON CONFLICT (username) DO NOTHING
+        """);
+        
+        // CategorÃ­as iniciales
+        stmt.execute("""
+            INSERT INTO categorias (nombre, descripcion) VALUES
+                ('Licores', 'Bebidas alcohÃ³licas destiladas'),
+                ('Vinos', 'Vinos tintos, blancos y rosados'),
+                ('Cervezas', 'Cervezas nacionales e importadas'),
+                ('CÃ³cteles', 'Bebidas preparadas'),
+                ('Bebidas', 'Bebidas sin alcohol'),
+                ('Botanas', 'Snacks y entradas')
+            ON CONFLICT (nombre) DO NOTHING
+        """);
+        
+        // Productos de prueba para ventas
+        stmt.execute("""
+            INSERT INTO productos (codigo_barras, nombre, descripcion, categoria_id, precio_venta, stock_actual) 
+            SELECT 'TEST001', 'Cerveza Nacional', 'Cerveza local 12oz', 
+                   (SELECT id FROM categorias WHERE nombre = 'Cervezas' LIMIT 1),
+                   2.50, 100
+            WHERE NOT EXISTS (SELECT 1 FROM productos WHERE codigo_barras = 'TEST001')
+        """);
+        
+        stmt.execute("""
+            INSERT INTO productos (codigo_barras, nombre, descripcion, categoria_id, precio_venta, stock_actual) 
+            SELECT 'TEST002', 'Hamburguesa ClÃ¡sica', 'Hamburguesa con queso y papas', 
+                   (SELECT id FROM categorias WHERE nombre = 'Botanas' LIMIT 1),
+                   8.99, 50
+            WHERE NOT EXISTS (SELECT 1 FROM productos WHERE codigo_barras = 'TEST002')
+        """);
+        
+        stmt.execute("""
+            INSERT INTO productos (codigo_barras, nombre, descripcion, categoria_id, precio_venta, stock_actual) 
+            SELECT 'TEST003', 'CafÃ© Americano', 'CafÃ© negro americano', 
+                   (SELECT id FROM categorias WHERE nombre = 'Bebidas' LIMIT 1),
+                   1.75, 200
+            WHERE NOT EXISTS (SELECT 1 FROM productos WHERE codigo_barras = 'TEST003')
+        """);
+        
+        // Mesas iniciales
+        stmt.execute("""
+            INSERT INTO mesas (numero_mesa, ubicacion, capacidad, estado) 
+            SELECT * FROM (VALUES
+                ('M1', 'Interior', 4, 'DISPONIBLE'::estado_mesa),
+                ('M2', 'Interior', 4, 'DISPONIBLE'::estado_mesa),
+                ('M3', 'Interior', 2, 'DISPONIBLE'::estado_mesa),
+                ('M4', 'Interior', 2, 'DISPONIBLE'::estado_mesa),
+                ('M5', 'Interior', 6, 'DISPONIBLE'::estado_mesa),
+                ('M6', 'Interior', 6, 'DISPONIBLE'::estado_mesa),
+                ('M7', 'Interior', 8, 'DISPONIBLE'::estado_mesa),
+                ('M8', 'Interior', 8, 'DISPONIBLE'::estado_mesa),
+                ('T1', 'Terraza', 4, 'DISPONIBLE'::estado_mesa),
+                ('T2', 'Terraza', 4, 'DISPONIBLE'::estado_mesa),
+                ('T3', 'Terraza', 2, 'DISPONIBLE'::estado_mesa),
+                ('T4', 'Terraza', 2, 'DISPONIBLE'::estado_mesa),
+                ('T5', 'Terraza', 6, 'DISPONIBLE'::estado_mesa),
+                ('T6', 'Terraza', 6, 'DISPONIBLE'::estado_mesa),
+                ('V1', 'VIP', 4, 'DISPONIBLE'::estado_mesa),
+                ('V2', 'VIP', 6, 'DISPONIBLE'::estado_mesa),
+                ('V3', 'VIP', 8, 'DISPONIBLE'::estado_mesa),
+                ('V4', 'VIP', 10, 'DISPONIBLE'::estado_mesa),
+                ('B1', 'Barra', 1, 'DISPONIBLE'::estado_mesa),
+                ('B2', 'Barra', 1, 'DISPONIBLE'::estado_mesa),
+                ('B3', 'Barra', 1, 'DISPONIBLE'::estado_mesa),
+                ('B4', 'Barra', 1, 'DISPONIBLE'::estado_mesa),
+                ('B5', 'Barra', 1, 'DISPONIBLE'::estado_mesa),
+                ('B6', 'Barra', 1, 'DISPONIBLE'::estado_mesa)
+            ) AS v(numero_mesa, ubicacion, capacidad, estado)
+            WHERE NOT EXISTS (SELECT 1 FROM mesas WHERE mesas.numero_mesa = v.numero_mesa)
+        """);
+        
+        logger.info("âœ… Initial data inserted successfully");
+    }
+}
+
+
+
+========== MODELOS ==========
+
+--- Categoria.java ---
+
+package com.barvip.model;
+
+public class Categoria {
+    private Integer id;
+    private String nombre;
+    private String descripcion;
+    private boolean activo;
+    
+    public Categoria() {
+        this.activo = true;
+    }
+    
+    public Categoria(Integer id, String nombre) {
+        this.id = id;
+        this.nombre = nombre;
+        this.activo = true;
+    }
+    
+    public Integer getId() { return id; }
+    public void setId(Integer id) { this.id = id; }
+    
+    public String getNombre() { return nombre; }
+    public void setNombre(String nombre) { this.nombre = nombre; }
+    
+    public String getDescripcion() { return descripcion; }
+    public void setDescripcion(String descripcion) { this.descripcion = descripcion; }
+    
+    public boolean isActivo() { return activo; }
+    public void setActivo(boolean activo) { this.activo = activo; }
+    
+    @Override
+    public String toString() {
+        return nombre;
+    }
+}
+
+--- EstadoMesa.java ---
+
+package com.barvip.model;
+
+/**
+ * Enum que representa los posibles estados de una mesa en el bar.
+ * 
+ * Estados:
+ * - DISPONIBLE: Mesa libre, lista para ser ocupada
+ * - OCUPADA: Mesa con clientes actualmente
+ * - RESERVADA: Mesa reservada para un horario especÃƒÂ­fico
+ * - LIMPIEZA: Mesa en proceso de limpieza despuÃƒÂ©s de uso
+ * - MANTENIMIENTO: Mesa fuera de servicio por reparaciÃƒÂ³n
+ * 
+ * @author Bar VIP System
+ * @version 1.0
+ */
+public enum EstadoMesa {
+    
+    DISPONIBLE("Disponible", "#2ecc71"),      // Verde
+    OCUPADA("Ocupada", "#e74c3c"),            // Rojo
+    RESERVADA("Reservada", "#f39c12"),        // Amarillo/Naranja
+    LIMPIEZA("En Limpieza", "#95a5a6"),       // Gris
+    MANTENIMIENTO("Mantenimiento", "#34495e"); // Gris oscuro
+    
+    private final String descripcion;
+    private final String colorHex;
+    
+    /**
+     * Constructor del enum
+     * @param descripcion Texto descriptivo del estado
+     * @param colorHex Color en formato hexadecimal para UI
+     */
+    EstadoMesa(String descripcion, String colorHex) {
+        this.descripcion = descripcion;
+        this.colorHex = colorHex;
+    }
+    
+    /**
+     * Obtiene la descripciÃƒÂ³n legible del estado
+     * @return DescripciÃƒÂ³n del estado
+     */
+    public String getDescripcion() {
+        return descripcion;
+    }
+    
+    /**
+     * Obtiene el color asociado al estado para representaciÃƒÂ³n visual
+     * @return Color en formato hexadecimal (#RRGGBB)
+     */
+    public String getColorHex() {
+        return colorHex;
+    }
+    
+    /**
+     * Convierte el color hex a formato CSS para JavaFX
+     * @return String con formato CSS: -fx-background-color: #RRGGBB;
+     */
+    public String getCssStyle() {
+        return "-fx-background-color: " + colorHex + ";";
+    }
+    
+    /**
+     * Verifica si la mesa estÃƒÂ¡ disponible para ser ocupada
+     * @return true si el estado es DISPONIBLE
+     */
+    public boolean isDisponible() {
+        return this == DISPONIBLE;
+    }
+    
+    /**
+     * Verifica si la mesa estÃƒÂ¡ actualmente ocupada
+     * @return true si el estado es OCUPADA
+     */
+    public boolean isOcupada() {
+        return this == OCUPADA;
+    }
+    
+    /**
+     * Verifica si la mesa puede recibir una orden
+     * Solo las mesas DISPONIBLES y RESERVADAS pueden recibir ÃƒÂ³rdenes
+     * @return true si se puede asignar una orden
+     */
+    public boolean puedeRecibirOrden() {
+        return this == DISPONIBLE || this == RESERVADA;
+    }
+    
+    /**
+     * Verifica si la mesa puede ser liberada
+     * Solo las mesas OCUPADAS pueden ser liberadas
+     * @return true si se puede liberar
+     */
+    public boolean puedeLiberarse() {
+        return this == OCUPADA;
+    }
+    
+    /**
+     * Obtiene el estado desde su nombre (case-insensitive)
+     * @param nombre Nombre del estado
+     * @return EstadoMesa correspondiente o null si no existe
+     */
+    public static EstadoMesa fromString(String nombre) {
+        if (nombre == null) {
+            return null;
+        }
+        
+        for (EstadoMesa estado : EstadoMesa.values()) {
+            if (estado.name().equalsIgnoreCase(nombre) || 
+                estado.descripcion.equalsIgnoreCase(nombre)) {
+                return estado;
+            }
+        }
+        
+        return null;
+    }
+    
+    @Override
+    public String toString() {
+        return descripcion;
+    }
+}
+
+--- Membresia.java ---
+
+package com.barvip.model;
+
+import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+
+public class Membresia {
+    private Integer id;
+    private String numeroMembresia;
+    private String codigoQR;
+    private String nombreCompleto;
+    private LocalDate fechaNacimiento;
+    private String direccion;
+    private String telefono;
+    private String duiPasaporte;
+    private String email;
+    private TipoMembresia tipoMembresia;
+    private EstadoMembresia estado;
+    private LocalDate fechaInicio;
+    private LocalDate fechaVencimiento;
+    private BigDecimal gastoTotal;
+    private Integer puntosAcumulados;
+    private Integer descuentoPorcentaje;
+    private String notas;
+    private String fotoUrl;
+    private LocalDateTime fechaCreacion;
+    private LocalDateTime fechaActualizacion;
+    
+    public enum TipoMembresia {
+        SILVER(5, 1000),
+        GOLD(10, 5000),
+        PLATINUM(15, 10000),
+        BLACK(20, 20000);
+        
+        private final int descuento;
+        private final int gastoMinimo;
+        
+        TipoMembresia(int descuento, int gastoMinimo) {
+            this.descuento = descuento;
+            this.gastoMinimo = gastoMinimo;
+        }
+        
+        public int getDescuento() { return descuento; }
+        public int getGastoMinimo() { return gastoMinimo; }
+    }
+    
+    public enum EstadoMembresia {
+        ACTIVA, VENCIDA, SUSPENDIDA, CANCELADA
+    }
+    
+    public Membresia() {
+        this.estado = EstadoMembresia.ACTIVA;
+        this.gastoTotal = BigDecimal.ZERO;
+        this.puntosAcumulados = 0;
+        this.fechaCreacion = LocalDateTime.now();
+        this.fechaActualizacion = LocalDateTime.now();
+    }
+    
+    // Getters y Setters
+    public Integer getId() { return id; }
+    public void setId(Integer id) { this.id = id; }
+    
+    public String getNumeroMembresia() { return numeroMembresia; }
+    public void setNumeroMembresia(String numeroMembresia) { this.numeroMembresia = numeroMembresia; }
+    
+    public String getCodigoQR() { return codigoQR; }
+    public void setCodigoQR(String codigoQR) { this.codigoQR = codigoQR; }
+    
+    public String getNombreCompleto() { return nombreCompleto; }
+    public void setNombreCompleto(String nombreCompleto) { this.nombreCompleto = nombreCompleto; }
+    
+    public LocalDate getFechaNacimiento() { return fechaNacimiento; }
+    public void setFechaNacimiento(LocalDate fechaNacimiento) { this.fechaNacimiento = fechaNacimiento; }
+    
+    public String getDireccion() { return direccion; }
+    public void setDireccion(String direccion) { this.direccion = direccion; }
+    
+    public String getTelefono() { return telefono; }
+    public void setTelefono(String telefono) { this.telefono = telefono; }
+    
+    public String getDuiPasaporte() { return duiPasaporte; }
+    public void setDuiPasaporte(String duiPasaporte) { this.duiPasaporte = duiPasaporte; }
+    
+    public String getEmail() { return email; }
+    public void setEmail(String email) { this.email = email; }
+    
+    public TipoMembresia getTipoMembresia() { return tipoMembresia; }
+    public void setTipoMembresia(TipoMembresia tipoMembresia) { 
+        this.tipoMembresia = tipoMembresia;
+        this.descuentoPorcentaje = tipoMembresia.getDescuento();
+    }
+    
+    public EstadoMembresia getEstado() { return estado; }
+    public void setEstado(EstadoMembresia estado) { this.estado = estado; }
+    
+    public LocalDate getFechaInicio() { return fechaInicio; }
+    public void setFechaInicio(LocalDate fechaInicio) { this.fechaInicio = fechaInicio; }
+    
+    public LocalDate getFechaVencimiento() { return fechaVencimiento; }
+    public void setFechaVencimiento(LocalDate fechaVencimiento) { this.fechaVencimiento = fechaVencimiento; }
+    
+    public BigDecimal getGastoTotal() { return gastoTotal; }
+    public void setGastoTotal(BigDecimal gastoTotal) { this.gastoTotal = gastoTotal; }
+    
+    public Integer getPuntosAcumulados() { return puntosAcumulados; }
+    public void setPuntosAcumulados(Integer puntosAcumulados) { this.puntosAcumulados = puntosAcumulados; }
+    
+    public Integer getDescuentoPorcentaje() { return descuentoPorcentaje; }
+    public void setDescuentoPorcentaje(Integer descuentoPorcentaje) { this.descuentoPorcentaje = descuentoPorcentaje; }
+    
+    public String getNotas() { return notas; }
+    public void setNotas(String notas) { this.notas = notas; }
+    
+    public String getFotoUrl() { return fotoUrl; }
+    public void setFotoUrl(String fotoUrl) { this.fotoUrl = fotoUrl; }
+    
+    public LocalDateTime getFechaCreacion() { return fechaCreacion; }
+    public void setFechaCreacion(LocalDateTime fechaCreacion) { this.fechaCreacion = fechaCreacion; }
+    
+    public LocalDateTime getFechaActualizacion() { return fechaActualizacion; }
+    public void setFechaActualizacion(LocalDateTime fechaActualizacion) { this.fechaActualizacion = fechaActualizacion; }
+    
+    public boolean isVencida() {
+        return LocalDate.now().isAfter(fechaVencimiento);
+    }
+    
+    public boolean isActiva() {
+        return estado == EstadoMembresia.ACTIVA && !isVencida();
+    }
+    
+    public void actualizarGasto(BigDecimal monto) {
+        this.gastoTotal = this.gastoTotal.add(monto);
+        this.puntosAcumulados += monto.intValue() / 10;
+        this.fechaActualizacion = LocalDateTime.now();
+    }
+    
+    public int getEdad() {
+        if (fechaNacimiento == null) return 0;
+        return LocalDate.now().getYear() - fechaNacimiento.getYear();
+    }
+}
+
+--- Mesa.java ---
+
+package com.barvip.model;
+
+import java.time.LocalDateTime;
+
+/**
+ * Modelo que representa una mesa en el bar.
+ * Incluye informaciÃƒÂ³n de ubicaciÃƒÂ³n, capacidad, estado y gestiÃƒÂ³n de ÃƒÂ³rdenes.
+ * 
+ * @author Bar VIP System
+ * @version 1.0
+ */
+public class Mesa {
+    
+    private Long id;
+    private String numeroMesa;           // Ej: "M1", "M2", "B1" (Barra), "T1" (Terraza)
+    private String ubicacion;            // "Interior", "Terraza", "Barra", "VIP"
+    private Integer capacidad;           // NÃƒÂºmero de personas
+    private EstadoMesa estado;
+    private LocalDateTime horaOcupacion; // Cuando fue ocupada
+    private Long ordenActualId;          // ID de la orden actual (si estÃƒÂ¡ ocupada)
+    private String nombreReserva;        // Nombre para reservaciones
+    private LocalDateTime horaReserva;   // Hora de la reserva
+    private String notasReserva;         // Notas adicionales de la reserva
+    private LocalDateTime fechaCreacion;
+    private LocalDateTime fechaActualizacion;
+    
+    // Constructores
+    
+    /**
+     * Constructor vacÃƒÂ­o
+     */
+    public Mesa() {
+        this.estado = EstadoMesa.DISPONIBLE;
+        this.fechaCreacion = LocalDateTime.now();
+        this.fechaActualizacion = LocalDateTime.now();
+    }
+    
+    /**
+     * Constructor con campos principales
+     */
+    public Mesa(String numeroMesa, String ubicacion, Integer capacidad) {
+        this();
+        this.numeroMesa = numeroMesa;
+        this.ubicacion = ubicacion;
+        this.capacidad = capacidad;
+    }
+    
+    /**
+     * Constructor completo para recuperaciÃƒÂ³n de BD
+     */
+    public Mesa(Long id, String numeroMesa, String ubicacion, Integer capacidad,
+                EstadoMesa estado, LocalDateTime horaOcupacion, Long ordenActualId,
+                String nombreReserva, LocalDateTime horaReserva, String notasReserva,
+                LocalDateTime fechaCreacion, LocalDateTime fechaActualizacion) {
+        this.id = id;
+        this.numeroMesa = numeroMesa;
+        this.ubicacion = ubicacion;
+        this.capacidad = capacidad;
+        this.estado = estado;
+        this.horaOcupacion = horaOcupacion;
+        this.ordenActualId = ordenActualId;
+        this.nombreReserva = nombreReserva;
+        this.horaReserva = horaReserva;
+        this.notasReserva = notasReserva;
+        this.fechaCreacion = fechaCreacion;
+        this.fechaActualizacion = fechaActualizacion;
+    }
+    
+    // MÃƒÂ©todos de negocio
+    
+    /**
+     * Verifica si la mesa estÃƒÂ¡ disponible para ser ocupada
+     */
+    public boolean estaDisponible() {
+        return estado != null && estado.isDisponible();
+    }
+    
+    /**
+     * Verifica si la mesa estÃƒÂ¡ ocupada actualmente
+     */
+    public boolean estaOcupada() {
+        return estado != null && estado.isOcupada();
+    }
+    
+    /**
+     * Verifica si la mesa estÃƒÂ¡ reservada
+     */
+    public boolean estaReservada() {
+        return estado == EstadoMesa.RESERVADA;
+    }
+    
+    /**
+     * Verifica si la mesa puede recibir una orden
+     */
+    public boolean puedeRecibirOrden() {
+        return estado != null && estado.puedeRecibirOrden();
+    }
+    /**
+     * Verifica si la mesa puede ser liberada
+     */
+    public boolean puedeLiberarse() {
+        return estado != null && estado.puedeLiberarse();
+    }
+    
+    /**
+     * Verifica si tiene una orden activa
+     */
+    public boolean tieneOrdenActiva() {
+        return ordenActualId != null && estaOcupada();
+    }
+
+    /**
+     * Ocupa la mesa con una orden
+     */
+    public void ocupar(Long ordenId) {
+        this.estado = EstadoMesa.OCUPADA;
+        this.ordenActualId = ordenId;
+        this.horaOcupacion = LocalDateTime.now();
+        this.fechaActualizacion = LocalDateTime.now();
+    }
+    
+    /**
+     * Libera la mesa (la deja disponible)
+     */
+    public void liberar() {
+        this.estado = EstadoMesa.DISPONIBLE;
+        this.ordenActualId = null;
+        this.horaOcupacion = null;
+        this.nombreReserva = null;
+        this.horaReserva = null;
+        this.notasReserva = null;
+        this.fechaActualizacion = LocalDateTime.now();
+    }
+    
+    /**
+     * Reserva la mesa
+     */
+    public void reservar(String nombreCliente, LocalDateTime horaReserva, String notas) {
+        this.estado = EstadoMesa.RESERVADA;
+        this.nombreReserva = nombreCliente;
+        this.horaReserva = horaReserva;
+        this.notasReserva = notas;
+        this.fechaActualizacion = LocalDateTime.now();
+    }
+    
+    /**
+     * Cambia el estado de la mesa
+     */
+    public void cambiarEstado(EstadoMesa nuevoEstado) {
+        this.estado = nuevoEstado;
+        this.fechaActualizacion = LocalDateTime.now();
+        
+        // Si el nuevo estado es DISPONIBLE, limpiar datos de ocupaciÃƒÂ³n
+        if (nuevoEstado == EstadoMesa.DISPONIBLE) {
+            liberar();
+        }
+    }
+    
+    /**
+     * Calcula el tiempo que lleva ocupada la mesa (en minutos)
+     */
+    public long tiempoOcupacionMinutos() {
+        if (horaOcupacion == null) {
+            return 0;
+        }
+        return java.time.Duration.between(horaOcupacion, LocalDateTime.now()).toMinutes();
+    }
+    
+    /**
+     * Obtiene una representaciÃƒÂ³n visual del identificador de la mesa
+     * Ej: "M1 - Interior (4 personas)"
+     */
+    public String getIdentificadorCompleto() {
+        return String.format("%s - %s (%d personas)", 
+            numeroMesa != null ? numeroMesa : "SIN NÃƒÅ¡MERO",
+            ubicacion != null ? ubicacion : "SIN UBICACIÃƒâ€œN",
+            capacidad != null ? capacidad : 0
+        );
+    }
+    
+    // Getters y Setters
+    
+    public Long getId() {
+        return id;
+    }
+    
+    public void setId(Long id) {
+        this.id = id;
+    }
+    
+    public String getNumeroMesa() {
+        return numeroMesa;
+    }
+    
+    public void setNumeroMesa(String numeroMesa) {
+        this.numeroMesa = numeroMesa;
+        this.fechaActualizacion = LocalDateTime.now();
+    }
+    
+    public String getUbicacion() {
+        return ubicacion;
+    }
+    
+    public void setUbicacion(String ubicacion) {
+        this.ubicacion = ubicacion;
+        this.fechaActualizacion = LocalDateTime.now();
+    }
+    
+    public Integer getCapacidad() {
+        return capacidad;
+    }
+    
+    public void setCapacidad(Integer capacidad) {
+        this.capacidad = capacidad;
+        this.fechaActualizacion = LocalDateTime.now();
+    }
+    
+    public EstadoMesa getEstado() {
+        return estado;
+    }
+    
+    public void setEstado(EstadoMesa estado) {
+        this.estado = estado;
+        this.fechaActualizacion = LocalDateTime.now();
+    }
+    
+    public LocalDateTime getHoraOcupacion() {
+        return horaOcupacion;
+    }
+    
+    public void setHoraOcupacion(LocalDateTime horaOcupacion) {
+        this.horaOcupacion = horaOcupacion;
+    }
+    
+    public Long getOrdenActualId() {
+        return ordenActualId;
+    }
+    
+    public void setOrdenActualId(Long ordenActualId) {
+        this.ordenActualId = ordenActualId;
+        this.fechaActualizacion = LocalDateTime.now();
+    }
+    
+    public String getNombreReserva() {
+        return nombreReserva;
+    }
+    
+    public void setNombreReserva(String nombreReserva) {
+        this.nombreReserva = nombreReserva;
+    }
+    
+    public LocalDateTime getHoraReserva() {
+        return horaReserva;
+    }
+    
+    public void setHoraReserva(LocalDateTime horaReserva) {
+        this.horaReserva = horaReserva;
+    }
+    
+    public String getNotasReserva() {
+        return notasReserva;
+    }
+    
+    public void setNotasReserva(String notasReserva) {
+        this.notasReserva = notasReserva;
+    }
+    
+    public LocalDateTime getFechaCreacion() {
+        return fechaCreacion;
+    }
+    
+    public void setFechaCreacion(LocalDateTime fechaCreacion) {
+        this.fechaCreacion = fechaCreacion;
+    }
+    
+    public LocalDateTime getFechaActualizacion() {
+        return fechaActualizacion;
+    }
+    
+    public void setFechaActualizacion(LocalDateTime fechaActualizacion) {
+        this.fechaActualizacion = fechaActualizacion;
+    }
+    
+    @Override
+    public String toString() {
+        return "Mesa{" +
+                "id=" + id +
+                ", numeroMesa='" + numeroMesa + '\'' +
+                ", ubicacion='" + ubicacion + '\'' +
+                ", capacidad=" + capacidad +
+                ", estado=" + estado +
+                ", ordenActualId=" + ordenActualId +
+                '}';
+    }
+    
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        Mesa mesa = (Mesa) o;
+        return id != null && id.equals(mesa.id);
+    }
+    
+    @Override
+    public int hashCode() {
+        return getClass().hashCode();
+    }
+}
+
+--- Producto.java ---
+
+package com.barvip.model;
+
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+
+public class Producto {
+    private Integer id;
+    private String codigoBarras;
+    private String nombre;
+    private String descripcion;
+    private Integer categoriaId;
+    private String categoriaNombre;
+    private BigDecimal precioVenta;
+    private BigDecimal precioCosto;
+    private Integer stockActual;
+    private Integer stockMinimo;
+    private String unidadMedida;
+    private boolean activo;
+    private String imagenUrl;
+    private LocalDateTime fechaCreacion;
+    private LocalDateTime fechaActualizacion;
+    
+    public Producto() {
+        this.activo = true;
+        this.stockActual = 0;
+        this.stockMinimo = 0;
+        this.unidadMedida = "UNIDAD";
+        this.fechaCreacion = LocalDateTime.now();
+        this.fechaActualizacion = LocalDateTime.now();
+    }
+    
+    public Integer getId() { return id; }
+    public void setId(Integer id) { this.id = id; }
+    
+    public String getCodigoBarras() { return codigoBarras; }
+    public void setCodigoBarras(String codigoBarras) { this.codigoBarras = codigoBarras; }
+    
+    public String getNombre() { return nombre; }
+    public void setNombre(String nombre) { this.nombre = nombre; }
+    
+    public String getDescripcion() { return descripcion; }
+    public void setDescripcion(String descripcion) { this.descripcion = descripcion; }
+    
+    public Integer getCategoriaId() { return categoriaId; }
+    public void setCategoriaId(Integer categoriaId) { this.categoriaId = categoriaId; }
+    
+    public String getCategoriaNombre() { return categoriaNombre; }
+    public void setCategoriaNombre(String categoriaNombre) { this.categoriaNombre = categoriaNombre; }
+    
+    public BigDecimal getPrecioVenta() { return precioVenta; }
+    public void setPrecioVenta(BigDecimal precioVenta) { this.precioVenta = precioVenta; }
+    
+    public BigDecimal getPrecioCosto() { return precioCosto; }
+    public void setPrecioCosto(BigDecimal precioCosto) { this.precioCosto = precioCosto; }
+    
+    public Integer getStockActual() { return stockActual; }
+    public void setStockActual(Integer stockActual) { this.stockActual = stockActual; }
+    
+    public Integer getStockMinimo() { return stockMinimo; }
+    public void setStockMinimo(Integer stockMinimo) { this.stockMinimo = stockMinimo; }
+    
+    public String getUnidadMedida() { return unidadMedida; }
+    public void setUnidadMedida(String unidadMedida) { this.unidadMedida = unidadMedida; }
+    
+    public boolean isActivo() { return activo; }
+    public void setActivo(boolean activo) { this.activo = activo; }
+    
+    public String getImagenUrl() { return imagenUrl; }
+    public void setImagenUrl(String imagenUrl) { this.imagenUrl = imagenUrl; }
+    
+    public LocalDateTime getFechaCreacion() { return fechaCreacion; }
+    public void setFechaCreacion(LocalDateTime fechaCreacion) { this.fechaCreacion = fechaCreacion; }
+    
+    public LocalDateTime getFechaActualizacion() { return fechaActualizacion; }
+    public void setFechaActualizacion(LocalDateTime fechaActualizacion) { this.fechaActualizacion = fechaActualizacion; }
+    
+    public boolean necesitaReabastecimiento() {
+        return stockActual <= stockMinimo;
+    }
+    
+    public boolean hayStock(int cantidad) {
+        return stockActual >= cantidad;
+    }
+    
+    public BigDecimal getMargenGanancia() {
+        if (precioCosto == null || precioCosto.compareTo(BigDecimal.ZERO) == 0) {
+            return BigDecimal.ZERO;
+        }
+        return precioVenta.subtract(precioCosto)
+                .divide(precioCosto, 4, BigDecimal.ROUND_HALF_UP)
+                .multiply(new BigDecimal("100"));
+    }
+    
+    public BigDecimal getValorInventario() {
+        if (precioCosto == null) {
+            return BigDecimal.ZERO;
+        }
+        return precioCosto.multiply(new BigDecimal(stockActual));
+    }
+}
+
+--- Usuario.java ---
+
+package com.barvip.model;
+
+import java.time.LocalDateTime;
+
+public class Usuario {
+    // ID como Integer (coincide con BD PostgreSQL con SERIAL)
+    private Integer id;
+    private String email;
+    private String passwordHash;
+    private String fullName;
+    private Rol rol;
+    private Boolean activo;
+    private LocalDateTime fechaCreacion;
+    private LocalDateTime ultimoAcceso;
+
+    public enum Rol {
+        ADMIN("Administrador del sistema"),
+        MESERO("Mesero - toma pedidos"),
+        CAJERO("Cajero - procesa pagos"),
+        COCINERO("Cocinero - prepara comida"),
+        BARTENDER("Bartender - prepara bebidas"),
+        GERENTE("Gerente - supervision general");
+
+        private final String descripcion;
+
+        Rol(String descripcion) {
+            this.descripcion = descripcion;
+        }
+
+        public String getDescripcion() {
+            return descripcion;
+        }
+
+        public boolean tienePermiso(String permiso) {
+            if (this == ADMIN || this == GERENTE) {
+                return true;
+            }
+
+            switch (this) {
+                case CAJERO:
+                    return permiso.contains("PAGO") || permiso.contains("VENTA");
+                case MESERO:
+                    return permiso.contains("ORDEN") || permiso.contains("MESA");
+                case COCINERO:
+                    return permiso.contains("COCINA") || permiso.contains("PREPARACION");
+                case BARTENDER:
+                    return permiso.contains("BAR") || permiso.contains("BEBIDA");
+                default:
+                    return false;
+            }
+        }
+    }
+
+    public Usuario() {}
+
+    public Usuario(String email, String fullName, Rol rol) {
+        this.email = email;
+        this.fullName = fullName;
+        this.rol = rol;
+        this.activo = true;
+        this.fechaCreacion = LocalDateTime.now();
+    }
+
+    // GETTERS Y SETTERS
+    public Integer getId() {
+        return id;
+    }
+
+    public void setId(Integer id) {
+        this.id = id;
+    }
+
+    // Metodos de compatibilidad para transicion
+    public Long getIdAsLong() {
+        return id != null ? id.longValue() : null;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    // Metodos de compatibilidad (username -> email)
+    public String getUsername() {
+        return email;
+    }
+
+    public void setUsername(String username) {
+        this.email = username;
+    }
+
+    public String getPasswordHash() {
+        return passwordHash;
+    }
+
+    public void setPasswordHash(String passwordHash) {
+        this.passwordHash = passwordHash;
+    }
+
+    public String getFullName() {
+        return fullName;
+    }
+
+    public void setFullName(String fullName) {
+        this.fullName = fullName;
+    }
+
+    // Metodo de compatibilidad (nombre -> fullName)
+    public String getNombre() {
+        return fullName;
+    }
+
+    public void setNombre(String nombre) {
+        this.fullName = nombre;
+    }
+
+    public Rol getRol() {
+        return rol;
+    }
+
+    public void setRol(Rol rol) {
+        this.rol = rol;
+    }
+
+    public Boolean getActivo() {
+        return activo;
+    }
+
+    // Metodo de compatibilidad para codigo existente
+    public Boolean isActivo() {
+        return activo;
+    }
+
+    public void setActivo(Boolean activo) {
+        this.activo = activo;
+    }
+
+    public LocalDateTime getFechaCreacion() {
+        return fechaCreacion;
+    }
+
+    public void setFechaCreacion(LocalDateTime fechaCreacion) {
+        this.fechaCreacion = fechaCreacion;
+    }
+
+    public LocalDateTime getUltimoAcceso() {
+        return ultimoAcceso;
+    }
+
+    public void setUltimoAcceso(LocalDateTime ultimoAcceso) {
+        this.ultimoAcceso = ultimoAcceso;
+    }
+
+    @Override
+    public String toString() {
+        return "Usuario{id=" + id + ", email='" + email + "', nombre='" + fullName + "', rol=" + rol + "}";
+    }
+}
+
+--- Orden.java ---
+
+package com.barvip.model.venta;
+
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * MODELO DE ORDEN - Representa una orden de venta en el sistema
+ * Conectado 100% a PostgreSQL tabla 'ordenes'
+ */
+public class Orden {
+    // CONSTANTES DE ESTADO
+    public static final String ESTADO_PENDIENTE = "PENDIENTE";
+    public static final String ESTADO_EN_PROCESO = "EN_PROCESO";
+    public static final String ESTADO_COMPLETADA = "COMPLETADA";
+    public static final String ESTADO_CANCELADA = "CANCELADA";
+    public static final String ESTADO_PAGADA = "PAGADA";
+    public static final String ESTADO_ABIERTA = "PENDIENTE";  // Alias para PENDIENTE
+    
+    // Campos de la base de datos
+    private Long id;
+    private String numeroOrden;
+    private Long mesaId;
+    private Long usuarioId;
+    private String estado;
+    private BigDecimal total;
+    private BigDecimal subtotal;
+    private BigDecimal iva;
+    private BigDecimal propina;
+    private BigDecimal descuento;
+    private BigDecimal totalPagado;
+    private String metodoPago;
+    private String notas;
+    private LocalDateTime fechaCreacion;
+    private LocalDateTime fechaActualizacion;
+    private LocalDateTime fechaCierre;
+    
+    // Campos adicionales para la UI (no estÃ¡n en BD)
+    private String nombreCliente;
+    private String duiCliente;
+    private String telefonoCliente;
+    private String emailCliente;
+    private String observaciones;
+    private Long membresiaId;
+    private BigDecimal descuentoMembresia;
+    private String codigoFacturaMH;
+    private String nitCliente;
+    private String direccionCliente;
+    
+    // Relaciones
+    private List<OrdenDetalle> detalles;
+    
+    // Constructores
+    public Orden() {
+        this.estado = ESTADO_PENDIENTE;
+        this.subtotal = BigDecimal.ZERO;
+        this.iva = BigDecimal.ZERO;
+        this.total = BigDecimal.ZERO;
+        this.propina = BigDecimal.ZERO;
+        this.descuento = BigDecimal.ZERO;
+        this.totalPagado = BigDecimal.ZERO;
+        this.detalles = new ArrayList<>();
+        this.fechaCreacion = LocalDateTime.now();
+    }
+    
+    public Orden(Long id, String numeroOrden, Long mesaId, Long usuarioId, String estado) {
+        this();
+        this.id = id;
+        this.numeroOrden = numeroOrden;
+        this.mesaId = mesaId;
+        this.usuarioId = usuarioId;
+        this.estado = estado;
+    }
+    
+    // MÃ©todos de negocio
+    
+    /**
+     * Calcular totales a partir de los detalles
+     */
+    public void calcularTotales() {
+        if (detalles == null || detalles.isEmpty()) {
+            this.subtotal = BigDecimal.ZERO;
+            this.iva = BigDecimal.ZERO;
+            this.total = BigDecimal.ZERO;
+            return;
+        }
+        
+        // Sumar subtotales de todos los detalles
+        this.subtotal = detalles.stream()
+            .map(OrdenDetalle::getSubtotal)
+            .reduce(BigDecimal.ZERO, BigDecimal::add);
+        
+        // Calcular IVA (13% en El Salvador)
+        this.iva = subtotal.multiply(new BigDecimal("0.13"));
+        
+        // Calcular total
+        this.total = subtotal.add(iva).add(propina).subtract(descuento);
+    }
+    
+    /**
+     * Agregar detalle a la orden
+     */
+    public void agregarDetalle(OrdenDetalle detalle) {
+        if (this.detalles == null) {
+            this.detalles = new ArrayList<>();
+        }
+        this.detalles.add(detalle);
+        calcularTotales();
+    }
+    
+    /**
+     * Verificar si la orden estÃ¡ abierta/activa
+     */
+    public boolean estaAbierta() {
+        return ESTADO_PENDIENTE.equals(estado) || ESTADO_EN_PROCESO.equals(estado);
+    }
+    
+    /**
+     * Verificar si la orden estÃ¡ pagada
+     */
+    public boolean estaPagada() {
+        return ESTADO_PAGADA.equals(estado) || ESTADO_COMPLETADA.equals(estado);
+    }
+    
+    /**
+     * Verificar si estÃ¡ completamente pagada
+     */
+    public boolean estaTotalmentePagada() {
+        if (total == null || totalPagado == null) {
+            return false;
+        }
+        return totalPagado.compareTo(total) >= 0;
+    }
+    
+    /**
+     * Obtener saldo pendiente
+     */
+    public BigDecimal getSaldoPendiente() {
+        if (total == null) return BigDecimal.ZERO;
+        if (totalPagado == null) return total;
+        
+        BigDecimal saldo = total.subtract(totalPagado);
+        return saldo.compareTo(BigDecimal.ZERO) > 0 ? saldo : BigDecimal.ZERO;
+    }
+    
+    /**
+     * Marcar como pagada
+     */
+    public void marcarComoPagada() {
+        this.estado = ESTADO_PAGADA;
+        this.fechaCierre = LocalDateTime.now();
+    }
+    
+    /**
+     * Marcar como cancelada
+     */
+    public void marcarComoCancelada() {
+        this.estado = ESTADO_CANCELADA;
+        this.fechaCierre = LocalDateTime.now();
+    }
+    
+    // Getters y Setters
+    
+    public Long getId() {
+        return id;
+    }
+    
+    public void setId(Long id) {
+        this.id = id;
+    }
+    
+    public String getNumeroOrden() {
+        return numeroOrden;
+    }
+    
+    public void setNumeroOrden(String numeroOrden) {
+        this.numeroOrden = numeroOrden;
+    }
+    
+    public Long getMesaId() {
+        return mesaId;
+    }
+    
+    public void setMesaId(Long mesaId) {
+        this.mesaId = mesaId;
+    }
+    
+    public Long getUsuarioId() {
+        return usuarioId;
+    }
+    
+    public void setUsuarioId(Long usuarioId) {
+        this.usuarioId = usuarioId;
+    }
+    
+    public String getEstado() {
+        return estado;
+    }
+    
+    public void setEstado(String estado) {
+        this.estado = estado;
+    }
+    
+    public BigDecimal getTotal() {
+        return total;
+    }
+    
+    public void setTotal(BigDecimal total) {
+        this.total = total;
+    }
+    
+    public BigDecimal getSubtotal() {
+        return subtotal;
+    }
+    
+    public void setSubtotal(BigDecimal subtotal) {
+        this.subtotal = subtotal;
+    }
+    
+    public BigDecimal getIva() {
+        return iva;
+    }
+    
+    public void setIva(BigDecimal iva) {
+        this.iva = iva;
+    }
+    
+    public BigDecimal getPropina() {
+        return propina != null ? propina : BigDecimal.ZERO;
+    }
+    
+    public void setPropina(BigDecimal propina) {
+        this.propina = propina;
+        calcularTotales();
+    }
+    
+    public BigDecimal getDescuento() {
+        return descuento != null ? descuento : BigDecimal.ZERO;
+    }
+    
+    public void setDescuento(BigDecimal descuento) {
+        this.descuento = descuento;
+        calcularTotales();
+    }
+    
+    public BigDecimal getTotalPagado() {
+        return totalPagado != null ? totalPagado : BigDecimal.ZERO;
+    }
+    
+    public void setTotalPagado(BigDecimal totalPagado) {
+        this.totalPagado = totalPagado;
+    }
+    
+    public String getMetodoPago() {
+        return metodoPago;
+    }
+    
+    public void setMetodoPago(String metodoPago) {
+        this.metodoPago = metodoPago;
+    }
+    
+    public String getNotas() {
+        return notas;
+    }
+    
+    public void setNotas(String notas) {
+        this.notas = notas;
+    }
+    
+    public LocalDateTime getFechaCreacion() {
+        return fechaCreacion;
+    }
+    
+    public void setFechaCreacion(LocalDateTime fechaCreacion) {
+        this.fechaCreacion = fechaCreacion;
+    }
+    
+    public LocalDateTime getFechaActualizacion() {
+        return fechaActualizacion;
+    }
+    
+    public void setFechaActualizacion(LocalDateTime fechaActualizacion) {
+        this.fechaActualizacion = fechaActualizacion;
+    }
+    
+    public LocalDateTime getFechaCierre() {
+        return fechaCierre;
+    }
+    
+    public void setFechaCierre(LocalDateTime fechaCierre) {
+        this.fechaCierre = fechaCierre;
+    }
+    
+    public String getNombreCliente() {
+        return nombreCliente;
+    }
+    
+    public void setNombreCliente(String nombreCliente) {
+        this.nombreCliente = nombreCliente;
+    }
+    
+    public String getDuiCliente() {
+        return duiCliente;
+    }
+    
+    public void setDuiCliente(String duiCliente) {
+        this.duiCliente = duiCliente;
+    }
+    
+    public String getTelefonoCliente() {
+        return telefonoCliente;
+    }
+    
+    public void setTelefonoCliente(String telefonoCliente) {
+        this.telefonoCliente = telefonoCliente;
+    }
+    
+    public String getEmailCliente() {
+        return emailCliente;
+    }
+    
+    public void setEmailCliente(String emailCliente) {
+        this.emailCliente = emailCliente;
+    }
+    
+    public String getObservaciones() {
+        return observaciones;
+    }
+    
+    public void setObservaciones(String observaciones) {
+        this.observaciones = observaciones;
+    }
+    
+    public Long getMembresiaId() {
+        return membresiaId;
+    }
+    
+    public void setMembresiaId(Long membresiaId) {
+        this.membresiaId = membresiaId;
+    }
+    
+    public BigDecimal getDescuentoMembresia() {
+        return descuentoMembresia != null ? descuentoMembresia : BigDecimal.ZERO;
+    }
+    
+    public void setDescuentoMembresia(BigDecimal descuentoMembresia) {
+        this.descuentoMembresia = descuentoMembresia;
+    }
+    
+    public String getCodigoFacturaMH() {
+        return codigoFacturaMH;
+    }
+    
+    public void setCodigoFacturaMH(String codigoFacturaMH) {
+        this.codigoFacturaMH = codigoFacturaMH;
+    }
+    
+    public String getNitCliente() {
+        return nitCliente;
+    }
+    
+    public void setNitCliente(String nitCliente) {
+        this.nitCliente = nitCliente;
+    }
+    
+    public String getDireccionCliente() {
+        return direccionCliente;
+    }
+    
+    public void setDireccionCliente(String direccionCliente) {
+        this.direccionCliente = direccionCliente;
+    }
+    
+    public List<OrdenDetalle> getDetalles() {
+        return detalles;
+    }
+    
+    public void setDetalles(List<OrdenDetalle> detalles) {
+        this.detalles = detalles;
+        calcularTotales();
+    }
+    
+    @Override
+    public String toString() {
+        return String.format("Orden{id=%d, numero='%s', mesa=%d, estado='%s', total=$%.2f}", 
+            id, numeroOrden, mesaId, estado, total);
+    }
+}
+
+
+--- OrdenDetalle.java ---
+
+package com.barvip.model.venta;
+
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+
+/**
+ * MODELO DE DETALLE DE ORDEN
+ * Representa un item/producto dentro de una orden
+ * Conectado 100% a PostgreSQL tabla 'orden_detalles'
+ */
+public class OrdenDetalle {
+    // CONSTANTES DE ESTADO
+    public static final String ESTADO_PENDIENTE = "PENDIENTE";
+    public static final String ESTADO_PREPARACION = "PREPARACION";
+    public static final String ESTADO_LISTO = "LISTO";
+    public static final String ESTADO_ENTREGADO = "ENTREGADO";
+    public static final String ESTADO_CANCELADO = "CANCELADO";
+    
+    // Campos de la base de datos
+    private Long id;
+    private Long ordenId;
+    private Long productoId;
+    private BigDecimal cantidad;
+    private BigDecimal precioUnitario;
+    private BigDecimal subtotal;
+    private BigDecimal iva;
+    private BigDecimal total;
+    private String estado;
+    private String notas;
+    private LocalDateTime fechaCreacion;
+    
+    // Campos adicionales (no en BD directamente)
+    private String nombreProducto;
+    private String codigoBarras;
+    private String categoria;
+    
+    // Constructores
+    
+    public OrdenDetalle() {
+        this.estado = ESTADO_PENDIENTE;
+        this.cantidad = BigDecimal.ONE;
+        this.subtotal = BigDecimal.ZERO;
+        this.iva = BigDecimal.ZERO;
+        this.total = BigDecimal.ZERO;
+        this.fechaCreacion = LocalDateTime.now();
+    }
+    
+    public OrdenDetalle(Long productoId, String nombreProducto, BigDecimal precioUnitario, Integer cantidad) {
+        this();
+        this.productoId = productoId;
+        this.nombreProducto = nombreProducto;
+        this.precioUnitario = precioUnitario;
+        this.cantidad = new BigDecimal(cantidad);
+        calcularSubtotal();
+    }
+    
+    public OrdenDetalle(Long productoId, BigDecimal cantidad, BigDecimal precioUnitario) {
+        this();
+        this.productoId = productoId;
+        this.cantidad = cantidad;
+        this.precioUnitario = precioUnitario;
+        calcularSubtotal();
+    }
+    
+    // MÃ©todos de negocio
+    
+    /**
+     * Calcular subtotal, IVA y total del detalle
+     */
+    public void calcularSubtotal() {
+        if (cantidad == null || precioUnitario == null) {
+            this.subtotal = BigDecimal.ZERO;
+            this.iva = BigDecimal.ZERO;
+            this.total = BigDecimal.ZERO;
+            return;
+        }
+        
+        // Calcular subtotal
+        this.subtotal = precioUnitario.multiply(cantidad);
+        
+        // Calcular IVA (13%)
+        this.iva = subtotal.multiply(new BigDecimal("0.13"));
+        
+        // Calcular total
+        this.total = subtotal.add(iva);
+    }
+    
+    /**
+     * Verificar si estÃ¡ pendiente de preparar
+     */
+    public boolean estaPendiente() {
+        return ESTADO_PENDIENTE.equals(estado);
+    }
+    
+    /**
+     * Verificar si estÃ¡ en preparaciÃ³n
+     */
+    public boolean estaEnPreparacion() {
+        return ESTADO_PREPARACION.equals(estado);
+    }
+    
+    /**
+     * Verificar si estÃ¡ listo
+     */
+    public boolean estaListo() {
+        return ESTADO_LISTO.equals(estado);
+    }
+    
+    /**
+     * Marcar como en preparaciÃ³n
+     */
+    public void marcarEnPreparacion() {
+        this.estado = ESTADO_PREPARACION;
+    }
+    
+    /**
+     * Marcar como listo
+     */
+    public void marcarComoListo() {
+        this.estado = ESTADO_LISTO;
+    }
+    
+    /**
+     * Marcar como entregado
+     */
+    public void marcarComoEntregado() {
+        this.estado = ESTADO_ENTREGADO;
+    }
+    
+    /**
+     * Cancelar item
+     */
+    public void cancelar() {
+        this.estado = ESTADO_CANCELADO;
+    }
+    
+    // Getters y Setters
+    
+    public Long getId() {
+        return id;
+    }
+    
+    public void setId(Long id) {
+        this.id = id;
+    }
+    
+    public Long getOrdenId() {
+        return ordenId;
+    }
+    
+    public void setOrdenId(Long ordenId) {
+        this.ordenId = ordenId;
+    }
+    
+    public Long getProductoId() {
+        return productoId;
+    }
+    
+    public void setProductoId(Long productoId) {
+        this.productoId = productoId;
+    }
+    
+    public BigDecimal getCantidad() {
+        return cantidad;
+    }
+    
+    public void setCantidad(BigDecimal cantidad) {
+        this.cantidad = cantidad;
+        calcularSubtotal();
+    }
+    
+    public BigDecimal getPrecioUnitario() {
+        return precioUnitario;
+    }
+    
+    public void setPrecioUnitario(BigDecimal precioUnitario) {
+        this.precioUnitario = precioUnitario;
+        calcularSubtotal();
+    }
+    
+    public BigDecimal getSubtotal() {
+        return subtotal;
+    }
+    
+    public void setSubtotal(BigDecimal subtotal) {
+        this.subtotal = subtotal;
+    }
+    
+    public BigDecimal getIva() {
+        return iva;
+    }
+    
+    public void setIva(BigDecimal iva) {
+        this.iva = iva;
+    }
+    
+    public BigDecimal getTotal() {
+        return total;
+    }
+    
+    public void setTotal(BigDecimal total) {
+        this.total = total;
+    }
+    
+    public String getEstado() {
+        return estado;
+    }
+    
+    public void setEstado(String estado) {
+        this.estado = estado;
+    }
+    
+    public String getNotas() {
+        return notas;
+    }
+    
+    public void setNotas(String notas) {
+        this.notas = notas;
+    }
+    
+    public LocalDateTime getFechaCreacion() {
+        return fechaCreacion;
+    }
+    
+    public void setFechaCreacion(LocalDateTime fechaCreacion) {
+        this.fechaCreacion = fechaCreacion;
+    }
+    
+    public String getNombreProducto() {
+        return nombreProducto;
+    }
+    
+    public void setNombreProducto(String nombreProducto) {
+        this.nombreProducto = nombreProducto;
+    }
+    
+    public String getCodigoBarras() {
+        return codigoBarras;
+    }
+    
+    public void setCodigoBarras(String codigoBarras) {
+        this.codigoBarras = codigoBarras;
+    }
+    
+    public String getCategoria() {
+        return categoria;
+    }
+    
+    public void setCategoria(String categoria) {
+        this.categoria = categoria;
+    }
+    
+    @Override
+    public String toString() {
+        return String.format("OrdenDetalle{id=%d, producto=%d (%s), cantidad=%.2f, precio=$%.2f, subtotal=$%.2f}", 
+            id, productoId, nombreProducto, cantidad, precioUnitario, subtotal);
+    }
+}
+
+
+--- Pago.java ---
+
+package com.barvip.model.venta;
+
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+
+/**
+ * Modelo de Pago - Representa un pago realizado sobre una orden
+ */
+public class Pago {
+    private Integer id;
+    private Integer ordenId;
+    private String metodoPago;
+    private BigDecimal monto;
+    private String referencia;
+    private String autorizacion;
+    private LocalDateTime fechaPago;
+    private String usuarioRegistro;
+
+    // Constructor vacÃ­o
+    public Pago() {
+    }
+
+    // Constructor completo
+    public Pago(Integer id, Integer ordenId, String metodoPago, BigDecimal monto, 
+                String referencia, String autorizacion, LocalDateTime fechaPago, String usuarioRegistro) {
+        this.id = id;
+        this.ordenId = ordenId;
+        this.metodoPago = metodoPago;
+        this.monto = monto;
+        this.referencia = referencia;
+        this.autorizacion = autorizacion;
+        this.fechaPago = fechaPago;
+        this.usuarioRegistro = usuarioRegistro;
+    }
+
+    // Getters y Setters
+    public Integer getId() {
+        return id;
+    }
+
+    public void setId(Integer id) {
+        this.id = id;
+    }
+
+    public Integer getOrdenId() {
+        return ordenId;
+    }
+
+    public void setOrdenId(Integer ordenId) {
+        this.ordenId = ordenId;
+    }
+
+    public String getMetodoPago() {
+        return metodoPago;
+    }
+
+    public void setMetodoPago(String metodoPago) {
+        this.metodoPago = metodoPago;
+    }
+
+    public BigDecimal getMonto() {
+        return monto;
+    }
+
+    public void setMonto(BigDecimal monto) {
+        this.monto = monto;
+    }
+
+    public String getReferencia() {
+        return referencia;
+    }
+
+    public void setReferencia(String referencia) {
+        this.referencia = referencia;
+    }
+
+    public String getAutorizacion() {
+        return autorizacion;
+    }
+
+    public void setAutorizacion(String autorizacion) {
+        this.autorizacion = autorizacion;
+    }
+
+    public LocalDateTime getFechaPago() {
+        return fechaPago;
+    }
+
+    public void setFechaPago(LocalDateTime fechaPago) {
+        this.fechaPago = fechaPago;
+    }
+
+    public String getUsuarioRegistro() {
+        return usuarioRegistro;
+    }
+
+    public void setUsuarioRegistro(String usuarioRegistro) {
+        this.usuarioRegistro = usuarioRegistro;
+    }
+
+    @Override
+    public String toString() {
+        return "Pago{" +
+                "id=" + id +
+                ", ordenId=" + ordenId +
+                ", metodoPago='" + metodoPago + '\'' +
+                ", monto=" + monto +
+                ", referencia='" + referencia + '\'' +
+                ", autorizacion='" + autorizacion + '\'' +
+                ", fechaPago=" + fechaPago +
+                ", usuarioRegistro='" + usuarioRegistro + '\'' +
+                '}';
+    }
+}
+
+
+
+========== DAOs ==========
+
+--- CategoriaDAO.java ---
+
+package com.barvip.dao;
+
+import com.barvip.config.DatabaseConfig;
+import com.barvip.model.Categoria;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+
+public class CategoriaDAO {
+    private static final Logger logger = LoggerFactory.getLogger(CategoriaDAO.class);
+    
+    public Categoria crear(Categoria categoria) throws SQLException {
+        String sql = "INSERT INTO categorias (nombre, descripcion, activo) VALUES (?, ?, ?) RETURNING id";
+        
+        try (Connection conn = DatabaseConfig.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+            
+            stmt.setString(1, categoria.getNombre());
+            stmt.setString(2, categoria.getDescripcion());
+            stmt.setBoolean(3, categoria.isActivo());
+            
+            ResultSet rs = stmt.executeQuery();
+            if (rs.next()) {
+                categoria.setId(rs.getInt("id"));
+                logger.info("CategorÃƒÂ­a creada: {}", categoria.getNombre());
+                return categoria;
+            }
+            throw new SQLException("No se pudo crear la categorÃƒÂ­a");
+        }
+    }
+    
+    public Categoria actualizar(Categoria categoria) throws SQLException {
+        String sql = "UPDATE categorias SET nombre = ?, descripcion = ?, activo = ? WHERE id = ?";
+        
+        try (Connection conn = DatabaseConfig.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+            
+            stmt.setString(1, categoria.getNombre());
+            stmt.setString(2, categoria.getDescripcion());
+            stmt.setBoolean(3, categoria.isActivo());
+            stmt.setInt(4, categoria.getId());
+            
+            int affected = stmt.executeUpdate();
+            if (affected > 0) {
+                logger.info("CategorÃƒÂ­a actualizada: {}", categoria.getId());
+                return categoria;
+            }
+            throw new SQLException("No se pudo actualizar la categorÃƒÂ­a");
+        }
+    }
+    
+    public Optional<Categoria> buscarPorId(Integer id) throws SQLException {
+        String sql = "SELECT * FROM categorias WHERE id = ?";
+        
+        try (Connection conn = DatabaseConfig.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+            
+            stmt.setInt(1, id);
+            ResultSet rs = stmt.executeQuery();
+            
+            if (rs.next()) {
+                return Optional.of(mapearCategoria(rs));
+            }
+            return Optional.empty();
+        }
+    }
+    
+    public List<Categoria> listarTodas() throws SQLException {
+        String sql = "SELECT * FROM categorias WHERE activo = true ORDER BY nombre";
+        List<Categoria> categorias = new ArrayList<>();
+        
+        try (Connection conn = DatabaseConfig.getConnection();
+             Statement stmt = conn.createStatement();
+             ResultSet rs = stmt.executeQuery(sql)) {
+            
+            while (rs.next()) {
+                categorias.add(mapearCategoria(rs));
+            }
+        }
+        
+        return categorias;
+    }
+    
+    public void eliminar(Integer id) throws SQLException {
+        String sql = "UPDATE categorias SET activo = false WHERE id = ?";
+        
+        try (Connection conn = DatabaseConfig.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+            
+            stmt.setInt(1, id);
+            stmt.executeUpdate();
+            logger.info("CategorÃƒÂ­a desactivada: {}", id);
+        }
+    }
+    
+    private Categoria mapearCategoria(ResultSet rs) throws SQLException {
+        Categoria c = new Categoria();
+        c.setId(rs.getInt("id"));
+        c.setNombre(rs.getString("nombre"));
+        c.setDescripcion(rs.getString("descripcion"));
+        c.setActivo(rs.getBoolean("activo"));
+        return c;
+    }
+}
+
+--- ConfiguracionDAO.java ---
+
+package com.barvip.dao;
+
+import com.barvip.config.DatabaseConfig;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+import java.sql.*;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Optional;
+
+public class ConfiguracionDAO {
+    private static final Logger logger = LoggerFactory.getLogger(ConfiguracionDAO.class);
+    
+    public Optional<String> obtenerValor(String clave) throws SQLException {
+        String sql = "SELECT valor FROM configuracion WHERE clave = ?";
+        
+        try (Connection conn = DatabaseConfig.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+            
+            stmt.setString(1, clave);
+            ResultSet rs = stmt.executeQuery();
+            
+            if (rs.next()) {
+                return Optional.of(rs.getString("valor"));
+            }
+            return Optional.empty();
+        }
+    }
+    
+    public void actualizarValor(String clave, String valor) throws SQLException {
+        String sql = """
+            UPDATE configuracion 
+            SET valor = ?, fecha_actualizacion = CURRENT_TIMESTAMP 
+            WHERE clave = ?
+        """;
+        
+        try (Connection conn = DatabaseConfig.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+            
+            stmt.setString(1, valor);
+            stmt.setString(2, clave);
+            stmt.executeUpdate();
+            logger.info("ConfiguraciÃƒÂ³n actualizada: {} = {}", clave, valor);
+        }
+    }
+    
+    public Map<String, String> obtenerTodas() throws SQLException {
+        String sql = "SELECT clave, valor FROM configuracion";
+        Map<String, String> config = new HashMap<>();
+        
+        try (Connection conn = DatabaseConfig.getConnection();
+             Statement stmt = conn.createStatement();
+             ResultSet rs = stmt.executeQuery(sql)) {
+            
+            while (rs.next()) {
+                config.put(rs.getString("clave"), rs.getString("valor"));
+            }
+        }
+        
+        return config;
+    }
+    
+    public int obtenerEntero(String clave, int valorPorDefecto) {
+        try {
+            Optional<String> valor = obtenerValor(clave);
+            return valor.map(Integer::parseInt).orElse(valorPorDefecto);
+        } catch (Exception e) {
+            logger.warn("Error obteniendo configuraciÃƒÂ³n entera: {}", clave);
+            return valorPorDefecto;
+        }
+    }
+}
+
+--- MembresiaDAO.java ---
+
+package com.barvip.dao;
+
+import com.barvip.config.DatabaseConfig;
+import com.barvip.model.Membresia;
+import com.barvip.model.Membresia.EstadoMembresia;
+import com.barvip.model.Membresia.TipoMembresia;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+
+public class MembresiaDAO {
+    private static final Logger logger = LoggerFactory.getLogger(MembresiaDAO.class);
+    
+    public Membresia crear(Membresia membresia) throws SQLException {
+        String sql = """
+            INSERT INTO membresias (numero_membresia, codigo_qr, nombre_completo, fecha_nacimiento,
+                                   direccion, telefono, dui_pasaporte, email, tipo_membresia, 
+                                   estado, fecha_inicio, fecha_vencimiento, descuento_porcentaje, 
+                                   notas, foto_url)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?::varchar, ?::varchar, ?, ?, ?, ?, ?)
+            RETURNING id
+        """;
+        
+        try (Connection conn = DatabaseConfig.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+            
+            stmt.setString(1, membresia.getNumeroMembresia());
+            stmt.setString(2, membresia.getCodigoQR());
+            stmt.setString(3, membresia.getNombreCompleto());
+            stmt.setDate(4, Date.valueOf(membresia.getFechaNacimiento()));
+            stmt.setString(5, membresia.getDireccion());
+            stmt.setString(6, membresia.getTelefono());
+            stmt.setString(7, membresia.getDuiPasaporte());
+            stmt.setString(8, membresia.getEmail());
+            stmt.setString(9, membresia.getTipoMembresia().name());
+            stmt.setString(10, membresia.getEstado().name());
+            stmt.setDate(11, Date.valueOf(membresia.getFechaInicio()));
+            stmt.setDate(12, Date.valueOf(membresia.getFechaVencimiento()));
+            stmt.setInt(13, membresia.getDescuentoPorcentaje());
+            stmt.setString(14, membresia.getNotas());
+            stmt.setString(15, membresia.getFotoUrl());
+            
+            ResultSet rs = stmt.executeQuery();
+            if (rs.next()) {
+                membresia.setId(rs.getInt("id"));
+                logger.info("MembresÃƒÂ­a creada: {} - {}", membresia.getNumeroMembresia(), membresia.getNombreCompleto());
+                return membresia;
+            }
+            throw new SQLException("No se pudo crear la membresÃƒÂ­a");
+        }
+    }
+    
+    public Membresia actualizar(Membresia membresia) throws SQLException {
+        String sql = """
+            UPDATE membresias 
+            SET nombre_completo = ?, fecha_nacimiento = ?, direccion = ?, telefono = ?, 
+                dui_pasaporte = ?, email = ?, tipo_membresia = ?::varchar, estado = ?::varchar, 
+                fecha_vencimiento = ?, descuento_porcentaje = ?, gasto_total = ?, 
+                puntos_acumulados = ?, notas = ?, foto_url = ?,
+                fecha_actualizacion = CURRENT_TIMESTAMP
+            WHERE id = ?
+        """;
+        
+        try (Connection conn = DatabaseConfig.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+            
+            stmt.setString(1, membresia.getNombreCompleto());
+            stmt.setDate(2, Date.valueOf(membresia.getFechaNacimiento()));
+            stmt.setString(3, membresia.getDireccion());
+            stmt.setString(4, membresia.getTelefono());
+            stmt.setString(5, membresia.getDuiPasaporte());
+            stmt.setString(6, membresia.getEmail());
+            stmt.setString(7, membresia.getTipoMembresia().name());
+            stmt.setString(8, membresia.getEstado().name());
+            stmt.setDate(9, Date.valueOf(membresia.getFechaVencimiento()));
+            stmt.setInt(10, membresia.getDescuentoPorcentaje());
+            stmt.setBigDecimal(11, membresia.getGastoTotal());
+            stmt.setInt(12, membresia.getPuntosAcumulados());
+            stmt.setString(13, membresia.getNotas());
+            stmt.setString(14, membresia.getFotoUrl());
+            stmt.setInt(15, membresia.getId());
+            
+            int affected = stmt.executeUpdate();
+            if (affected > 0) {
+                logger.info("MembresÃƒÂ­a actualizada: {}", membresia.getId());
+                return membresia;
+            }
+            throw new SQLException("No se pudo actualizar la membresÃƒÂ­a");
+        }
+    }
+    
+    public Optional<Membresia> buscarPorId(Integer id) throws SQLException {
+        String sql = "SELECT * FROM membresias WHERE id = ?";
+        
+        try (Connection conn = DatabaseConfig.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+            
+            stmt.setInt(1, id);
+            ResultSet rs = stmt.executeQuery();
+            
+            if (rs.next()) {
+                return Optional.of(mapearMembresia(rs));
+            }
+            return Optional.empty();
+        }
+    }
+    
+    public Optional<Membresia> buscarPorNumero(String numeroMembresia) throws SQLException {
+        String sql = "SELECT * FROM membresias WHERE numero_membresia = ?";
+        
+        try (Connection conn = DatabaseConfig.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+            
+            stmt.setString(1, numeroMembresia);
+            ResultSet rs = stmt.executeQuery();
+            
+            if (rs.next()) {
+                return Optional.of(mapearMembresia(rs));
+            }
+            return Optional.empty();
+        }
+    }
+    
+    public Optional<Membresia> buscarPorQR(String codigoQR) throws SQLException {
+        String sql = "SELECT * FROM membresias WHERE codigo_qr = ?";
+        
+        try (Connection conn = DatabaseConfig.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+            
+            stmt.setString(1, codigoQR);
+            ResultSet rs = stmt.executeQuery();
+            
+            if (rs.next()) {
+                return Optional.of(mapearMembresia(rs));
+            }
+            return Optional.empty();
+        }
+    }
+    
+    public Optional<Membresia> buscarPorDUI(String duiPasaporte) throws SQLException {
+        String sql = "SELECT * FROM membresias WHERE dui_pasaporte = ?";
+        
+        try (Connection conn = DatabaseConfig.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+            
+            stmt.setString(1, duiPasaporte);
+            ResultSet rs = stmt.executeQuery();
+            
+            if (rs.next()) {
+                return Optional.of(mapearMembresia(rs));
+            }
+            return Optional.empty();
+        }
+    }
+    
+    public Optional<Membresia> buscarPorTelefono(String telefono) throws SQLException {
+        String sql = "SELECT * FROM membresias WHERE telefono = ?";
+        
+        try (Connection conn = DatabaseConfig.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+            
+            stmt.setString(1, telefono);
+            ResultSet rs = stmt.executeQuery();
+            
+            if (rs.next()) {
+                return Optional.of(mapearMembresia(rs));
+            }
+            return Optional.empty();
+        }
+    }
+    
+    public boolean existeDUI(String duiPasaporte, Integer excluirId) throws SQLException {
+        String sql = excluirId == null 
+            ? "SELECT COUNT(*) FROM membresias WHERE dui_pasaporte = ?"
+            : "SELECT COUNT(*) FROM membresias WHERE dui_pasaporte = ? AND id != ?";
+        
+        try (Connection conn = DatabaseConfig.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+            
+            stmt.setString(1, duiPasaporte);
+            if (excluirId != null) {
+                stmt.setInt(2, excluirId);
+            }
+            
+            ResultSet rs = stmt.executeQuery();
+            if (rs.next()) {
+                return rs.getInt(1) > 0;
+            }
+            return false;
+        }
+    }
+    
+    public boolean existeTelefono(String telefono, Integer excluirId) throws SQLException {
+        String sql = excluirId == null 
+            ? "SELECT COUNT(*) FROM membresias WHERE telefono = ?"
+            : "SELECT COUNT(*) FROM membresias WHERE telefono = ? AND id != ?";
+        
+        try (Connection conn = DatabaseConfig.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+            
+            stmt.setString(1, telefono);
+            if (excluirId != null) {
+                stmt.setInt(2, excluirId);
+            }
+            
+            ResultSet rs = stmt.executeQuery();
+            if (rs.next()) {
+                return rs.getInt(1) > 0;
+            }
+            return false;
+        }
+    }
+    
+    public String obtenerUltimoNumeroMembresia() throws SQLException {
+        String sql = """
+            SELECT numero_membresia 
+            FROM membresias 
+            WHERE numero_membresia ~ '^[0-9]+$'
+            ORDER BY CAST(numero_membresia AS INTEGER) DESC 
+            LIMIT 1
+        """;
+        
+        try (Connection conn = DatabaseConfig.getConnection();
+             Statement stmt = conn.createStatement();
+             ResultSet rs = stmt.executeQuery(sql)) {
+            
+            if (rs.next()) {
+                return rs.getString("numero_membresia");
+            }
+            return "000";
+        }
+    }
+    
+    public List<Membresia> listarTodas() throws SQLException {
+        String sql = "SELECT * FROM membresias ORDER BY fecha_creacion DESC";
+        List<Membresia> membresias = new ArrayList<>();
+        
+        try (Connection conn = DatabaseConfig.getConnection();
+             Statement stmt = conn.createStatement();
+             ResultSet rs = stmt.executeQuery(sql)) {
+            
+            while (rs.next()) {
+                membresias.add(mapearMembresia(rs));
+            }
+        }
+        
+        return membresias;
+    }
+    
+    public List<Membresia> listarActivas() throws SQLException {
+        String sql = """
+            SELECT * FROM membresias 
+            WHERE estado = 'ACTIVA'::varchar 
+            AND fecha_vencimiento >= CURRENT_DATE
+            ORDER BY numero_membresia
+        """;
+        
+        List<Membresia> membresias = new ArrayList<>();
+        
+        try (Connection conn = DatabaseConfig.getConnection();
+             Statement stmt = conn.createStatement();
+             ResultSet rs = stmt.executeQuery(sql)) {
+            
+            while (rs.next()) {
+                membresias.add(mapearMembresia(rs));
+            }
+        }
+        
+        return membresias;
+    }
+    
+    public List<Membresia> buscar(String criterio) throws SQLException {
+        String sql = """
+            SELECT * FROM membresias 
+            WHERE LOWER(nombre_completo) LIKE ? 
+               OR LOWER(email) LIKE ? 
+               OR codigo_qr LIKE ?
+               OR numero_membresia LIKE ?
+               OR dui_pasaporte LIKE ?
+               OR telefono LIKE ?
+            ORDER BY nombre_completo
+        """;
+        
+        List<Membresia> membresias = new ArrayList<>();
+        String pattern = "%" + criterio.toLowerCase() + "%";
+        
+        try (Connection conn = DatabaseConfig.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+            
+            for (int i = 1; i <= 6; i++) {
+                stmt.setString(i, pattern);
+            }
+            
+            ResultSet rs = stmt.executeQuery();
+            while (rs.next()) {
+                membresias.add(mapearMembresia(rs));
+            }
+        }
+        
+        return membresias;
+    }
+    
+    public void eliminar(Integer id) throws SQLException {
+        String sql = "UPDATE membresias SET estado = 'CANCELADA'::varchar WHERE id = ?";
+        
+        try (Connection conn = DatabaseConfig.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+            
+            stmt.setInt(1, id);
+            int affected = stmt.executeUpdate();
+            
+            if (affected > 0) {
+                logger.info("MembresÃƒÂ­a cancelada: {}", id);
+            }
+        }
+    }
+    
+    public void actualizarEstadosVencidos() throws SQLException {
+        String sql = """
+            UPDATE membresias 
+            SET estado = 'VENCIDA'::varchar 
+            WHERE fecha_vencimiento < CURRENT_DATE 
+              AND estado = 'ACTIVA'::varchar
+        """;
+        
+        try (Connection conn = DatabaseConfig.getConnection();
+             Statement stmt = conn.createStatement()) {
+            
+            int affected = stmt.executeUpdate(sql);
+            if (affected > 0) {
+                logger.info("Actualizadas {} membresÃƒÂ­as vencidas", affected);
+            }
+        }
+    }
+    
+    private Membresia mapearMembresia(ResultSet rs) throws SQLException {
+        Membresia m = new Membresia();
+        m.setId(rs.getInt("id"));
+        m.setNumeroMembresia(rs.getString("numero_membresia"));
+        m.setCodigoQR(rs.getString("codigo_qr"));
+        m.setNombreCompleto(rs.getString("nombre_completo"));
+        
+        Date fechaNac = rs.getDate("fecha_nacimiento");
+        if (fechaNac != null) {
+            m.setFechaNacimiento(fechaNac.toLocalDate());
+        }
+        
+        m.setDireccion(rs.getString("direccion"));
+        m.setTelefono(rs.getString("telefono"));
+        m.setDuiPasaporte(rs.getString("dui_pasaporte"));
+        m.setEmail(rs.getString("email"));
+        m.setTipoMembresia(TipoMembresia.valueOf(rs.getString("tipo_membresia")));
+        m.setEstado(EstadoMembresia.valueOf(rs.getString("estado")));
+        m.setFechaInicio(rs.getDate("fecha_inicio").toLocalDate());
+        m.setFechaVencimiento(rs.getDate("fecha_vencimiento").toLocalDate());
+        m.setGastoTotal(rs.getBigDecimal("gasto_total"));
+        m.setPuntosAcumulados(rs.getInt("puntos_acumulados"));
+        m.setDescuentoPorcentaje(rs.getInt("descuento_porcentaje"));
+        m.setNotas(rs.getString("notas"));
+        m.setFotoUrl(rs.getString("foto_url"));
+        m.setFechaCreacion(rs.getTimestamp("fecha_creacion").toLocalDateTime());
+        m.setFechaActualizacion(rs.getTimestamp("fecha_actualizacion").toLocalDateTime());
+        return m;
+    }
+/**
+     /**
+     * Busca una membresÃƒÂ­a por cÃƒÂ³digo QR
+     */
+    public Optional<Membresia> buscarPorCodigoQR(String codigoQR) throws SQLException {
+        String sql = "SELECT * FROM membresias WHERE codigo_qr = ?";
+        
+        try (Connection conn = DatabaseConfig.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+            
+            stmt.setString(1, codigoQR);
+            ResultSet rs = stmt.executeQuery();
+            
+            if (rs.next()) {
+                Membresia membresia = new Membresia();
+                membresia.setId(rs.getInt("id"));
+                membresia.setCodigoQR(rs.getString("codigo_qr"));
+                membresia.setNombreCompleto(rs.getString("nombre_completo"));
+                membresia.setEmail(rs.getString("email"));
+                membresia.setTelefono(rs.getString("telefono"));
+                membresia.setTipoMembresia(Membresia.TipoMembresia.valueOf(rs.getString("tipo_membresia")));
+                membresia.setEstado(Membresia.EstadoMembresia.valueOf(rs.getString("estado")));
+                membresia.setFechaInicio(rs.getDate("fecha_inicio").toLocalDate());
+                membresia.setFechaVencimiento(rs.getDate("fecha_vencimiento").toLocalDate());
+                membresia.setGastoTotal(rs.getBigDecimal("gasto_total"));
+                membresia.setPuntosAcumulados(rs.getInt("puntos_acumulados"));
+                membresia.setDescuentoPorcentaje(rs.getInt("descuento_porcentaje"));
+                membresia.setNotas(rs.getString("notas"));
+                membresia.setFechaCreacion(rs.getTimestamp("fecha_creacion").toLocalDateTime());
+                membresia.setFechaActualizacion(rs.getTimestamp("fecha_actualizacion").toLocalDateTime());
+                
+                logger.info("MembresÃƒÂ­a encontrada por QR: {}", codigoQR);
+                return Optional.of(membresia);
+            }
+            
+            return Optional.empty();
+        }
+    }
+}  // Ã¢â€ Â ESTA LLAVE DEBE ESTAR AL FINAL DEL ARCHIVO
+
+
+========== VENTA SERVICE ==========
+package com.barvip.service.venta;
+
+import com.barvip.config.DatabaseConfig;
+import com.barvip.model.venta.Orden;
+import com.barvip.model.venta.OrdenDetalle;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+import java.math.BigDecimal;
+import java.sql.*;
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+
+/**
+ * SERVICIO COMPLETO DE VENTAS - 100% CONECTADO A POSTGRESQL
+ * Maneja todas las operaciones de Ã³rdenes de venta
+ */
+public class VentaService {
+    private static final Logger logger = LoggerFactory.getLogger(VentaService.class);
+    
+    private static final String SQL_CREAR_ORDEN = 
+        "INSERT INTO ordenes (numero_orden, mesa_id, usuario_id, estado, subtotal, iva, total, " +
+        "fecha_creacion) VALUES (?, ?, ?, ?, ?, ?, ?, CURRENT_TIMESTAMP) RETURNING id";
+    
+    private static final String SQL_CREAR_DETALLE = 
+        "INSERT INTO orden_detalles (orden_id, producto_id, cantidad, precio_unitario, subtotal) " +
+        "VALUES (?, ?, ?, ?, ?)";
+    
+    private static final String SQL_OBTENER_ORDENES_ABIERTAS = 
+        "SELECT * FROM ordenes WHERE estado IN ('PENDIENTE', 'EN_PROCESO') " +
+        "ORDER BY fecha_creacion DESC";
+    
+    private static final String SQL_OBTENER_ORDEN_POR_ID = 
+        "SELECT * FROM ordenes WHERE id = ?";
+    
+    private static final String SQL_OBTENER_DETALLES_ORDEN = 
+        "SELECT od.*, p.nombre as nombre_producto, p.codigo_barras, c.nombre as categoria " +
+        "FROM orden_detalles od " +
+        "JOIN productos p ON od.producto_id = p.id " +
+        "LEFT JOIN categorias c ON p.categoria_id = c.id " +
+        "WHERE od.orden_id = ? ORDER BY od.id";
+    
+    private static final String SQL_ACTUALIZAR_ESTADO = 
+        "UPDATE ordenes SET estado = ?, fecha_actualizacion = CURRENT_TIMESTAMP WHERE id = ?";
+    
+    private static final String SQL_CANCELAR_ORDEN = 
+        "UPDATE ordenes SET estado = 'CANCELADA', fecha_cierre = CURRENT_TIMESTAMP WHERE id = ?";
+    
+    private static final String SQL_OBTENER_POR_ESTADO = 
+        "SELECT * FROM ordenes WHERE estado = ? ORDER BY fecha_creacion DESC";
+    
+    private static final String SQL_GENERAR_NUMERO_ORDEN = 
+        "SELECT 'ORD-' || TO_CHAR(CURRENT_DATE, 'YYYYMMDD') || '-' || " +
+        "LPAD(NEXTVAL('seq_numero_orden')::TEXT, 4, '0')";
+    
+    public VentaService() {
+        logger.info("âœ… VentaService inicializado - Conectado a PostgreSQL");
+        verificarSequence();
+    }
+    
+    /**
+     * Verificar y crear sequence para nÃºmeros de orden
+     */
+    private void verificarSequence() {
+        String sql = "CREATE SEQUENCE IF NOT EXISTS seq_numero_orden START WITH 1";
+        try (Connection conn = DatabaseConfig.getConnection();
+             Statement stmt = conn.createStatement()) {
+            stmt.execute(sql);
+            logger.debug("Sequence seq_numero_orden verificada");
+        } catch (SQLException e) {
+            logger.warn("Error verificando sequence: {}", e.getMessage());
+        }
+    }
+    
+    /**
+     * Crear orden completa con detalles - TRANSACCIÃ“N REAL
+     */
+    public Orden crearOrdenCompleta(Orden orden, List<OrdenDetalle> detalles, Long usuarioId) 
+            throws SQLException {
+        
+        logger.info("ðŸ”„ Creando orden REAL en PostgreSQL...");
+        
+        Connection conn = null;
+        PreparedStatement pstmtOrden = null;
+        PreparedStatement pstmtDetalle = null;
+        ResultSet rs = null;
+        
+        try {
+            conn = DatabaseConfig.getConnection();
+            conn.setAutoCommit(false); // Iniciar transacciÃ³n
+            
+            // 1. Generar nÃºmero de orden Ãºnico
+            String numeroOrden = generarNumeroOrden(conn);
+            orden.setNumeroOrden(numeroOrden);
+            
+            // 2. Calcular totales desde los detalles
+            BigDecimal subtotal = BigDecimal.ZERO;
+            for (OrdenDetalle detalle : detalles) {
+                subtotal = subtotal.add(detalle.getSubtotal());
+            }
+            BigDecimal iva = subtotal.multiply(new BigDecimal("0.13"));
+            BigDecimal total = subtotal.add(iva);
+            
+            orden.setSubtotal(subtotal);
+            orden.setIva(iva);
+            orden.setTotal(total);
+            
+            // 3. Insertar orden
+            pstmtOrden = conn.prepareStatement(SQL_CREAR_ORDEN);
+            pstmtOrden.setString(1, numeroOrden);
+            pstmtOrden.setObject(2, orden.getMesaId());
+            pstmtOrden.setLong(3, usuarioId);
+            pstmtOrden.setString(4, Orden.ESTADO_PENDIENTE);
+            pstmtOrden.setBigDecimal(5, subtotal);
+            pstmtOrden.setBigDecimal(6, iva);
+            pstmtOrden.setBigDecimal(7, total);
+            
+            rs = pstmtOrden.executeQuery();
+            Long ordenId = null;
+            
+            if (rs.next()) {
+                ordenId = rs.getLong("id");
+                orden.setId(ordenId);
+                logger.debug("âœ… Orden insertada con ID: {}", ordenId);
+            }
+            
+            // 4. Insertar detalles
+            pstmtDetalle = conn.prepareStatement(SQL_CREAR_DETALLE);
+            
+            for (OrdenDetalle detalle : detalles) {
+                pstmtDetalle.setLong(1, ordenId);
+                pstmtDetalle.setLong(2, detalle.getProductoId());
+                pstmtDetalle.setBigDecimal(3, detalle.getCantidad());
+                pstmtDetalle.setBigDecimal(4, detalle.getPrecioUnitario());
+                pstmtDetalle.setBigDecimal(5, detalle.getSubtotal());
+                pstmtDetalle.addBatch();
+            }
+            
+            int[] resultados = pstmtDetalle.executeBatch();
+            logger.debug("âœ… {} detalles insertados", resultados.length);
+            
+            // 5. COMMIT de la transacciÃ³n
+            conn.commit();
+            
+            logger.info("âœ… Orden REAL creada: {} - Total: ${} - {} items", 
+                numeroOrden, total, detalles.size());
+            
+            return orden;
+            
+        } catch (SQLException e) {
+            // ROLLBACK en caso de error
+            if (conn != null) {
+                try {
+                    conn.rollback();
+                    logger.error("âŒ ROLLBACK ejecutado debido a error");
+                } catch (SQLException ex) {
+                    logger.error("Error en rollback: {}", ex.getMessage());
+                }
+            }
+            logger.error("âŒ Error creando orden REAL: {}", e.getMessage(), e);
+            throw e;
+            
+        } finally {
+            // Cerrar recursos
+            if (rs != null) try { rs.close(); } catch (SQLException e) { }
+            if (pstmtOrden != null) try { pstmtOrden.close(); } catch (SQLException e) { }
+            if (pstmtDetalle != null) try { pstmtDetalle.close(); } catch (SQLException e) { }
+            if (conn != null) {
+                try {
+                    conn.setAutoCommit(true);
+                    conn.close();
+                } catch (SQLException e) { }
+            }
+        }
+    }
+    
+    /**
+     * Generar nÃºmero de orden Ãºnico
+     */
+    private String generarNumeroOrden(Connection conn) throws SQLException {
+        try (Statement stmt = conn.createStatement();
+             ResultSet rs = stmt.executeQuery(SQL_GENERAR_NUMERO_ORDEN)) {
+            
+            if (rs.next()) {
+                return rs.getString(1);
+            }
+        }
+        
+        // Fallback si falla la generaciÃ³n
+        return "ORD-" + System.currentTimeMillis();
+    }
+    
+    /**
+     * Obtener todas las Ã³rdenes abiertas REALES
+     */
+    public List<Orden> obtenerOrdenesAbiertas() throws SQLException {
+        List<Orden> ordenes = new ArrayList<>();
+        
+        try (Connection conn = DatabaseConfig.getConnection();
+             PreparedStatement pstmt = conn.prepareStatement(SQL_OBTENER_ORDENES_ABIERTAS);
+             ResultSet rs = pstmt.executeQuery()) {
+            
+            while (rs.next()) {
+                ordenes.add(mapearOrden(rs));
+            }
+            
+            logger.debug("ðŸ“‹ {} Ã³rdenes abiertas encontradas", ordenes.size());
+        }
+        
+        return ordenes;
+    }
+    
+    /**
+     * Obtener orden por ID
+     */
+    public Optional<Orden> obtenerOrdenPorId(Long ordenId) throws SQLException {
+        try (Connection conn = DatabaseConfig.getConnection();
+             PreparedStatement pstmt = conn.prepareStatement(SQL_OBTENER_ORDEN_POR_ID)) {
+            
+            pstmt.setLong(1, ordenId);
+            
+            try (ResultSet rs = pstmt.executeQuery()) {
+                if (rs.next()) {
+                    return Optional.of(mapearOrden(rs));
+                }
+            }
+        }
+        
+        return Optional.empty();
+    }
+    
+    /**
+     * Obtener detalles de una orden REAL
+     */
+    public List<OrdenDetalle> obtenerDetallesOrden(Long ordenId) throws SQLException {
+        List<OrdenDetalle> detalles = new ArrayList<>();
+        
+        try (Connection conn = DatabaseConfig.getConnection();
+             PreparedStatement pstmt = conn.prepareStatement(SQL_OBTENER_DETALLES_ORDEN)) {
+            
+            pstmt.setLong(1, ordenId);
+            
+            try (ResultSet rs = pstmt.executeQuery()) {
+                while (rs.next()) {
+                    OrdenDetalle detalle = new OrdenDetalle();
+                    detalle.setId(rs.getLong("id"));
+                    detalle.setOrdenId(rs.getLong("orden_id"));
+                    detalle.setProductoId(rs.getLong("producto_id"));
+                    detalle.setNombreProducto(rs.getString("nombre_producto"));
+                    detalle.setCodigoBarras(rs.getString("codigo_barras"));
+                    detalle.setCategoria(rs.getString("categoria"));
+                    detalle.setCantidad(rs.getBigDecimal("cantidad"));
+                    detalle.setPrecioUnitario(rs.getBigDecimal("precio_unitario"));
+                    detalle.setSubtotal(rs.getBigDecimal("subtotal"));
+                    
+                    detalles.add(detalle);
+                }
+            }
+            
+            logger.debug("ðŸ“¦ {} detalles encontrados para orden {}", detalles.size(), ordenId);
+        }
+        
+        return detalles;
+    }
+    
+    /**
+     * Obtener Ã³rdenes por estado
+     */
+    public List<Orden> obtenerOrdenesPorEstado(String estado) throws SQLException {
+        List<Orden> ordenes = new ArrayList<>();
+        
+        try (Connection conn = DatabaseConfig.getConnection();
+             PreparedStatement pstmt = conn.prepareStatement(SQL_OBTENER_POR_ESTADO)) {
+            
+            pstmt.setString(1, estado);
+            
+            try (ResultSet rs = pstmt.executeQuery()) {
+                while (rs.next()) {
+                    ordenes.add(mapearOrden(rs));
+                }
+            }
+            
+            logger.debug("ðŸ“‹ {} Ã³rdenes con estado '{}' encontradas", ordenes.size(), estado);
+        }
+        
+        return ordenes;
+    }
+    
+    /**
+     * Actualizar estado de orden
+     */
+    public boolean actualizarEstado(Long ordenId, String nuevoEstado) throws SQLException {
+        try (Connection conn = DatabaseConfig.getConnection();
+             PreparedStatement pstmt = conn.prepareStatement(SQL_ACTUALIZAR_ESTADO)) {
+            
+            pstmt.setString(1, nuevoEstado);
+            pstmt.setLong(2, ordenId);
+            
+            int filas = pstmt.executeUpdate();
+            
+            if (filas > 0) {
+                logger.info("âœ… Orden {} actualizada a estado '{}'", ordenId, nuevoEstado);
+                return true;
+            }
+        }
+        
+        return false;
+    }
+    
+    /**
+     * Cancelar orden con motivo
+     */
+    public boolean cancelarOrdenConMotivo(Long ordenId, String motivo) throws SQLException {
+        Connection conn = null;
+        PreparedStatement pstmt = null;
+        
+        try {
+            conn = DatabaseConfig.getConnection();
+            conn.setAutoCommit(false);
+            
+            // Cancelar orden
+            pstmt = conn.prepareStatement(SQL_CANCELAR_ORDEN);
+            pstmt.setLong(1, ordenId);
+            int filas = pstmt.executeUpdate();
+            
+            if (filas > 0) {
+                // Registrar motivo en auditorÃ­a si existe
+                logger.info("ðŸš« Orden {} cancelada. Motivo: {}", ordenId, motivo);
+                
+                conn.commit();
+                return true;
+            }
+            
+            conn.rollback();
+            return false;
+            
+        } catch (SQLException e) {
+            if (conn != null) conn.rollback();
+            throw e;
+        } finally {
+            if (pstmt != null) pstmt.close();
+            if (conn != null) {
+                conn.setAutoCommit(true);
+                conn.close();
+            }
+        }
+    }
+    
+    /**
+     * Mapear ResultSet a objeto Orden
+     */
+    private Orden mapearOrden(ResultSet rs) throws SQLException {
+        Orden orden = new Orden();
+        orden.setId(rs.getLong("id"));
+        orden.setNumeroOrden(rs.getString("numero_orden"));
+        
+        Long mesaId = (Long) rs.getObject("mesa_id");
+        orden.setMesaId(mesaId);
+        
+        orden.setUsuarioId(rs.getLong("usuario_id"));
+        orden.setEstado(rs.getString("estado"));
+        orden.setSubtotal(rs.getBigDecimal("subtotal"));
+        orden.setIva(rs.getBigDecimal("iva"));
+        orden.setTotal(rs.getBigDecimal("total"));
+        
+        BigDecimal propina = rs.getBigDecimal("propina");
+        orden.setPropina(propina != null ? propina : BigDecimal.ZERO);
+        
+        BigDecimal descuento = rs.getBigDecimal("descuento");
+        orden.setDescuento(descuento != null ? descuento : BigDecimal.ZERO);
+        
+        Timestamp fechaCreacion = rs.getTimestamp("fecha_creacion");
+        if (fechaCreacion != null) {
+            orden.setFechaCreacion(fechaCreacion.toLocalDateTime());
+        }
+        
+        Timestamp fechaActualizacion = rs.getTimestamp("fecha_actualizacion");
+        if (fechaActualizacion != null) {
+            orden.setFechaActualizacion(fechaActualizacion.toLocalDateTime());
+        }
+        
+        Timestamp fechaCierre = rs.getTimestamp("fecha_cierre");
+        if (fechaCierre != null) {
+            orden.setFechaCierre(fechaCierre.toLocalDateTime());
+        }
+        
+        return orden;
+    }
+}
+
+
+
+========== MAIN APP ==========
+package com.barvip;
+
+import com.barvip.config.DatabaseConfig;
+import javafx.application.Application;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Scene;
+import javafx.stage.Stage;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+public class MainApp extends Application {
+    private static final Logger logger = LoggerFactory.getLogger(MainApp.class);
+    private static Stage primaryStage;
+    
+    public static void main(String[] args) {
+        launch(args);
+    }
+    
+    @Override
+    public void start(Stage stage) {
+        try {
+            primaryStage = stage;
+            
+            DatabaseConfig.initialize();
+            
+            mostrarLogin();
+            
+            primaryStage.setTitle("Bar VIP - Sistema de GestiÃ³n");
+            primaryStage.setOnCloseRequest(event -> cerrarAplicacion());
+            primaryStage.show();
+            
+            logger.info("AplicaciÃ³n iniciada correctamente");
+            
+        } catch (Exception e) {
+            logger.error("Error al iniciar la aplicaciÃ³n", e);
+            System.exit(1);
+        }
+    }
+    
+    public static void mostrarLogin() {
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                MainApp.class.getResource("/fxml/login.fxml"));
+            Scene scene = new Scene(loader.load(), 400, 500);
+            scene.getStylesheets().add(
+                MainApp.class.getResource("/css/style.css").toExternalForm());
+            
+            primaryStage.setScene(scene);
+            primaryStage.setTitle("Bar VIP - Iniciar SesiÃ³n");
+            primaryStage.setResizable(false);
+            primaryStage.centerOnScreen();
+            
+            logger.info("Pantalla de login mostrada");
+            
+        } catch (Exception e) {
+            logger.error("Error al mostrar pantalla de login", e);
+            e.printStackTrace();
+        }
+    }
+    
+    public static void mostrarDashboard() {
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                MainApp.class.getResource("/fxml/dashboard.fxml"));
+            Scene scene = new Scene(loader.load(), 1200, 800);
+            scene.getStylesheets().add(
+                MainApp.class.getResource("/css/style.css").toExternalForm());
+            
+            primaryStage.setScene(scene);
+            primaryStage.setTitle("Bar VIP - Sistema de GestiÃ³n");
+            primaryStage.setMaximized(true);
+            primaryStage.setResizable(true);
+            primaryStage.centerOnScreen();
+            
+            logger.info("Dashboard mostrado correctamente");
+            
+        } catch (Exception e) {
+            logger.error("Error al mostrar dashboard", e);
+            e.printStackTrace();
+        }
+    }
+    
+    public static Stage getPrimaryStage() {
+        return primaryStage;
+    }
+    
+    private void cerrarAplicacion() {
+        logger.info("Cerrando aplicaciÃ³n...");
+        DatabaseConfig.shutdown();
+        System.exit(0);
+    }
+}
+
+
+========== ESQUEMA SQL ==========
+-- ============================================
+-- ESQUEMA COMPLETO BARVIP - PRODUCCIÓN
+-- ============================================
+-- Versión: 1.0.0
+-- Fecha: $(Get-Date -Format 'yyyy-MM-dd')
+-- ============================================
+
+-- Configurar encoding y extensiones
+SET client_encoding = 'UTF8';
+CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
+
+-- ============================================
+-- SECCIÓN 1: TABLAS PRINCIPALES
+-- ============================================
+
+-- Tabla de usuarios del sistema
+CREATE TABLE IF NOT EXISTS usuarios (
+    id SERIAL PRIMARY KEY,
+    username VARCHAR(50) UNIQUE NOT NULL,
+    email VARCHAR(100) UNIQUE NOT NULL,
+    password_hash VARCHAR(255) NOT NULL,
+    nombre VARCHAR(100) NOT NULL,
+    rol VARCHAR(20) NOT NULL CHECK (rol IN ('ADMIN', 'GERENTE', 'CAJERO', 'MESERO', 'COCINERO', 'BARTENDER')),
+    activo BOOLEAN DEFAULT true,
+    fecha_creacion TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    ultimo_acceso TIMESTAMP,
+    telefono VARCHAR(20),
+    direccion TEXT
+);
+
+-- Tabla de productos (inventario)
+CREATE TABLE IF NOT EXISTS productos (
+    id SERIAL PRIMARY KEY,
+    codigo VARCHAR(50) UNIQUE NOT NULL,
+    nombre VARCHAR(100) NOT NULL,
+    descripcion TEXT,
+    categoria VARCHAR(50) NOT NULL CHECK (categoria IN ('BEBIDA', 'COMIDA', 'POSTRE', 'EXTRAS')),
+    subcategoria VARCHAR(50),
+    precio DECIMAL(10,2) NOT NULL CHECK (precio >= 0),
+    costo DECIMAL(10,2) NOT NULL CHECK (costo >= 0),
+    stock DECIMAL(10,2) DEFAULT 0 CHECK (stock >= 0),
+    stock_minimo DECIMAL(10,2) DEFAULT 5,
+    unidad_medida VARCHAR(20) DEFAULT 'UNIDAD',
+    iva DECIMAL(5,2) DEFAULT 16.00,
+    activo BOOLEAN DEFAULT true,
+    imagen_url TEXT,
+    fecha_creacion TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    fecha_actualizacion TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Tabla de mesas
+CREATE TABLE IF NOT EXISTS mesas (
+    id SERIAL PRIMARY KEY,
+    numero VARCHAR(10) UNIQUE NOT NULL,
+    nombre VARCHAR(50),
+    capacidad INTEGER NOT NULL CHECK (capacidad > 0),
+    zona VARCHAR(50) CHECK (zona IN ('SALÓN', 'TERRAZA', 'VIP', 'BARRA')),
+    estado VARCHAR(20) DEFAULT 'DISPONIBLE' CHECK (estado IN ('DISPONIBLE', 'OCUPADA', 'RESERVADA', 'MANTENIMIENTO')),
+    posicion_x INTEGER,
+    posicion_y INTEGER,
+    activa BOOLEAN DEFAULT true,
+    notas TEXT
+);
+
+-- ============================================
+-- SECCIÓN 2: TABLAS DE VENTAS Y TRANSACCIONES
+-- ============================================
+
+-- Tabla de órdenes
+CREATE TABLE IF NOT EXISTS ordenes (
+    id SERIAL PRIMARY KEY,
+    numero_orden VARCHAR(20) UNIQUE NOT NULL,
+    mesa_id INTEGER REFERENCES mesas(id),
+    usuario_id INTEGER REFERENCES usuarios(id) NOT NULL,
+    estado VARCHAR(20) DEFAULT 'PENDIENTE' CHECK (estado IN ('PENDIENTE', 'EN_PROCESO', 'COMPLETADA', 'CANCELADA', 'PAGADA')),
+    total DECIMAL(10,2) DEFAULT 0 CHECK (total >= 0),
+    subtotal DECIMAL(10,2) DEFAULT 0,
+    iva DECIMAL(10,2) DEFAULT 0,
+    propina DECIMAL(10,2) DEFAULT 0,
+    descuento DECIMAL(10,2) DEFAULT 0,
+    total_pagado DECIMAL(10,2) DEFAULT 0,
+    metodo_pago VARCHAR(50),
+    notas TEXT,
+    fecha_creacion TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    fecha_actualizacion TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    fecha_cierre TIMESTAMP
+);
+
+-- Tabla de detalles de orden
+CREATE TABLE IF NOT EXISTS orden_detalles (
+    id SERIAL PRIMARY KEY,
+    orden_id INTEGER REFERENCES ordenes(id) ON DELETE CASCADE NOT NULL,
+    producto_id INTEGER REFERENCES productos(id) NOT NULL,
+    cantidad DECIMAL(10,2) NOT NULL CHECK (cantidad > 0),
+    precio_unitario DECIMAL(10,2) NOT NULL CHECK (precio_unitario >= 0),
+    subtotal DECIMAL(10,2) NOT NULL CHECK (subtotal >= 0),
+    iva DECIMAL(10,2) DEFAULT 0,
+    total DECIMAL(10,2) NOT NULL CHECK (total >= 0),
+    estado VARCHAR(20) DEFAULT 'PENDIENTE' CHECK (estado IN ('PENDIENTE', 'PREPARACION', 'LISTO', 'ENTREGADO', 'CANCELADO')),
+    notas TEXT,
+    fecha_creacion TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Tabla de pagos
+CREATE TABLE IF NOT EXISTS pagos (
+    id SERIAL PRIMARY KEY,
+    orden_id INTEGER REFERENCES ordenes(id) NOT NULL,
+    metodo VARCHAR(30) NOT NULL CHECK (metodo IN ('EFECTIVO', 'TARJETA_CREDITO', 'TARJETA_DEBITO', 'TRANSFERENCIA', 'APP')),
+    monto DECIMAL(10,2) NOT NULL CHECK (monto > 0),
+    referencia VARCHAR(100),
+    estado VARCHAR(20) DEFAULT 'COMPLETADO' CHECK (estado IN ('PENDIENTE', 'COMPLETADO', 'RECHAZADO', 'REEMBOLSADO')),
+    fecha_pago TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    notas TEXT,
+    INDEX idx_orden_pago (orden_id)
+);
+
+-- ============================================
+-- SECCIÓN 3: TABLAS DE AUDITORÍA Y LOGS
+-- ============================================
+
+-- Tabla de logs de auditoría
+CREATE TABLE IF NOT EXISTS auditoria_logs (
+    id SERIAL PRIMARY KEY,
+    usuario_id INTEGER REFERENCES usuarios(id),
+    accion VARCHAR(50) NOT NULL,
+    entidad VARCHAR(50) NOT NULL,
+    entidad_id INTEGER,
+    detalles JSONB,
+    ip_address INET,
+    user_agent TEXT,
+    fecha TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    INDEX idx_auditoria_fecha (fecha),
+    INDEX idx_auditoria_usuario (usuario_id)
+);
+
+-- Tabla de inventario histórico (movimientos)
+CREATE TABLE IF NOT EXISTS inventario_movimientos (
+    id SERIAL PRIMARY KEY,
+    producto_id INTEGER REFERENCES productos(id) NOT NULL,
+    tipo VARCHAR(20) NOT NULL CHECK (tipo IN ('ENTRADA', 'SALIDA', 'AJUSTE', 'VENTA', 'DEVOLUCION')),
+    cantidad DECIMAL(10,2) NOT NULL,
+    stock_anterior DECIMAL(10,2) NOT NULL,
+    stock_nuevo DECIMAL(10,2) NOT NULL,
+    referencia_id INTEGER, -- Puede ser orden_id, compra_id, etc.
+    referencia_tipo VARCHAR(50),
+    usuario_id INTEGER REFERENCES usuarios(id),
+    motivo TEXT,
+    fecha TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    INDEX idx_inventario_producto (producto_id),
+    INDEX idx_inventario_fecha (fecha)
+);
+
+
+-- ============================================
+-- ÍNDICES PARA PERFORMANCE (creados después de tablas)
+-- ============================================
+
+-- Índices para consultas frecuentes
+CREATE INDEX IF NOT EXISTS idx_usuarios_username ON usuarios(username);
+CREATE INDEX IF NOT EXISTS idx_usuarios_email ON usuarios(email);
+CREATE INDEX IF NOT EXISTS idx_usuarios_activo ON usuarios(activo) WHERE activo = true;
+
+CREATE INDEX IF NOT EXISTS idx_productos_codigo ON productos(codigo);
+CREATE INDEX IF NOT EXISTS idx_productos_categoria ON productos(categoria);
+CREATE INDEX IF NOT EXISTS idx_productos_activo ON productos(activo) WHERE activo = true;
+CREATE INDEX IF NOT EXISTS idx_productos_stock ON productos(stock) WHERE stock < stock_minimo;
+
+CREATE INDEX IF NOT EXISTS idx_mesas_estado ON mesas(estado);
+CREATE INDEX IF NOT EXISTS idx_mesas_zona ON mesas(zona);
+CREATE INDEX IF NOT EXISTS idx_mesas_activa ON mesas(activa) WHERE activa = true;
+
+CREATE INDEX IF NOT EXISTS idx_ordenes_numero ON ordenes(numero_orden);
+CREATE INDEX IF NOT EXISTS idx_ordenes_estado ON ordenes(estado);
+CREATE INDEX IF NOT EXISTS idx_ordenes_fecha ON ordenes(fecha_creacion);
+CREATE INDEX IF NOT EXISTS idx_ordenes_mesa ON ordenes(mesa_id);
+CREATE INDEX IF NOT EXISTS idx_ordenes_usuario ON ordenes(usuario_id);
+
+CREATE INDEX IF NOT EXISTS idx_orden_detalles_estado ON orden_detalles(estado);
+CREATE INDEX IF NOT EXISTS idx_orden_detalles_producto ON orden_detalles(producto_id);
+CREATE INDEX IF NOT EXISTS idx_orden_producto ON orden_detalles(orden_id, producto_id);
+
+CREATE INDEX IF NOT EXISTS idx_pagos_orden ON pagos(orden_id);
+CREATE INDEX IF NOT EXISTS idx_auditoria_fecha ON auditoria_logs(fecha);
+CREATE INDEX IF NOT EXISTS idx_inventario_producto ON inventario_movimientos(producto_id);
+
+-- Índices para consultas frecuentes
+CREATE INDEX IF NOT EXISTS idx_usuarios_username ON usuarios(username);
+CREATE INDEX IF NOT EXISTS idx_usuarios_email ON usuarios(email);
+CREATE INDEX IF NOT EXISTS idx_usuarios_activo ON usuarios(activo) WHERE activo = true;
+
+CREATE INDEX IF NOT EXISTS idx_productos_codigo ON productos(codigo);
+CREATE INDEX IF NOT EXISTS idx_productos_categoria ON productos(categoria);
+CREATE INDEX IF NOT EXISTS idx_productos_activo ON productos(activo) WHERE activo = true;
+CREATE INDEX IF NOT EXISTS idx_productos_stock ON productos(stock) WHERE stock < stock_minimo;
+
+CREATE INDEX IF NOT EXISTS idx_mesas_estado ON mesas(estado);
+CREATE INDEX IF NOT EXISTS idx_mesas_zona ON mesas(zona);
+CREATE INDEX IF NOT EXISTS idx_mesas_activa ON mesas(activa) WHERE activa = true;
+
+CREATE INDEX IF NOT EXISTS idx_ordenes_numero ON ordenes(numero_orden);
+CREATE INDEX IF NOT EXISTS idx_ordenes_estado ON ordenes(estado);
+CREATE INDEX IF NOT EXISTS idx_ordenes_fecha ON ordenes(fecha_creacion);
+CREATE INDEX IF NOT EXISTS idx_ordenes_mesa ON ordenes(mesa_id);
+CREATE INDEX IF NOT EXISTS idx_ordenes_usuario ON ordenes(usuario_id);
+
+CREATE INDEX IF NOT EXISTS idx_orden_detalles_estado ON orden_detalles(estado);
+CREATE INDEX IF NOT EXISTS idx_orden_detalles_producto ON orden_detalles(producto_id);
+
+-- ============================================
+-- SECCIÓN 5: TRIGGERS Y FUNCIONES
+-- ============================================
+
+-- Trigger para actualizar fecha_actualizacion en productos
+CREATE OR REPLACE FUNCTION actualizar_fecha_producto()
+RETURNS TRIGGER AS $$
+BEGIN
+    NEW.fecha_actualizacion = CURRENT_TIMESTAMP;
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+DROP TRIGGER IF EXISTS trigger_actualizar_producto ON productos;
+CREATE TRIGGER trigger_actualizar_producto
+    BEFORE UPDATE ON productos
+    FOR EACH ROW
+    EXECUTE FUNCTION actualizar_fecha_producto();
+
+-- Trigger para actualizar fecha_actualizacion en ordenes
+CREATE OR REPLACE FUNCTION actualizar_fecha_orden()
+RETURNS TRIGGER AS $$
+BEGIN
+    NEW.fecha_actualizacion = CURRENT_TIMESTAMP;
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+DROP TRIGGER IF EXISTS trigger_actualizar_orden ON ordenes;
+CREATE TRIGGER trigger_actualizar_orden
+    BEFORE UPDATE ON ordenes
+    FOR EACH ROW
+    EXECUTE FUNCTION actualizar_fecha_orden();
+
+-- Función para generar número de orden automático
+CREATE OR REPLACE FUNCTION generar_numero_orden()
+RETURNS TRIGGER AS $$
+DECLARE
+    prefijo VARCHAR(3) := 'ORD';
+    anio VARCHAR(4) := TO_CHAR(CURRENT_DATE, 'YY');
+    mes VARCHAR(2) := LPAD(TO_CHAR(CURRENT_DATE, 'MM'), 2, '0');
+    secuencia INTEGER;
+    numero_orden VARCHAR(20);
+BEGIN
+    -- Obtener siguiente secuencia del día
+    SELECT COALESCE(MAX(SUBSTRING(numero_orden FROM 10)::INTEGER), 0) + 1
+    INTO secuencia
+    FROM ordenes
+    WHERE DATE(fecha_creacion) = CURRENT_DATE;
+    
+    -- Formato: ORD-YYMM-000001
+    numero_orden := prefijo || '-' || anio || mes || '-' || LPAD(secuencia::TEXT, 6, '0');
+    
+    NEW.numero_orden := numero_orden;
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+DROP TRIGGER IF EXISTS trigger_generar_numero_orden ON ordenes;
+CREATE TRIGGER trigger_generar_numero_orden
+    BEFORE INSERT ON ordenes
+    FOR EACH ROW
+    WHEN (NEW.numero_orden IS NULL)
+    EXECUTE FUNCTION generar_numero_orden();
+
+-- Función para registrar movimiento de inventario
+CREATE OR REPLACE FUNCTION registrar_movimiento_inventario()
+RETURNS TRIGGER AS $$
+BEGIN
+    IF TG_OP = 'INSERT' THEN
+        INSERT INTO inventario_movimientos (
+            producto_id, tipo, cantidad, stock_anterior, stock_nuevo,
+            referencia_id, referencia_tipo, usuario_id, motivo
+        ) VALUES (
+            NEW.producto_id, 'SALIDA', NEW.cantidad,
+            (SELECT stock FROM productos WHERE id = NEW.producto_id),
+            (SELECT stock - NEW.cantidad FROM productos WHERE id = NEW.producto_id),
+            NEW.orden_id, 'ORDEN', NEW.id, 'VENTA'
+        );
+    ELSIF TG_OP = 'UPDATE' AND OLD.cantidad != NEW.cantidad THEN
+        INSERT INTO inventario_movimientos (
+            producto_id, tipo, cantidad, stock_anterior, stock_nuevo,
+            referencia_id, referencia_tipo, usuario_id, motivo
+        ) VALUES (
+            NEW.producto_id, 'AJUSTE', NEW.cantidad - OLD.cantidad,
+            (SELECT stock FROM productos WHERE id = NEW.producto_id),
+            (SELECT stock - (NEW.cantidad - OLD.cantidad) FROM productos WHERE id = NEW.producto_id),
+            NEW.orden_id, 'ORDEN', NEW.id, 'AJUSTE CANTIDAD'
+        );
+    END IF;
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+DROP TRIGGER IF EXISTS trigger_movimiento_inventario ON orden_detalles;
+CREATE TRIGGER trigger_movimiento_inventario
+    AFTER INSERT OR UPDATE OF cantidad ON orden_detalles
+    FOR EACH ROW
+    EXECUTE FUNCTION registrar_movimiento_inventario();
+
+-- ============================================
+-- SECCIÓN 6: DATOS INICIALES (SEED DATA)
+-- ============================================
+
+-- Insertar usuario administrador por defecto (password: admin123)
+INSERT INTO usuarios (username, email, password_hash, nombre, rol, activo) 
+VALUES (
+    'admin', 
+    'admin@barvip.com', 
+    '$2a$12$Y4CpB7u6c8b5p5N5p5N5p.5p5N5p5N5p5N5p5N5p5N5p5N5p5N5p5N5', -- bcrypt hash de 'admin123'
+    'Administrador Principal', 
+    'ADMIN', 
+    true
+) ON CONFLICT (username) DO NOTHING;
+
+-- Insertar roles de usuario adicionales
+INSERT INTO usuarios (username, email, password_hash, nombre, rol, activo) 
+VALUES 
+    ('gerente', 'gerente@barvip.com', '$2a$12$Y4CpB7u6c8b5p5N5p5N5p.5p5N5p5N5p5N5p5N5p5N5p5N5p5N5p5N5', 'Gerente General', 'GERENTE', true),
+    ('cajero1', 'cajero1@barvip.com', '$2a$12$Y4CpB7u6c8b5p5N5p5N5p.5p5N5p5N5p5N5p5N5p5N5p5N5p5N5p5N5', 'Cajero Principal', 'CAJERO', true),
+    ('mesero1', 'mesero1@barvip.com', '$2a$12$Y4CpB7u6c8b5p5N5p5N5p.5p5N5p5N5p5N5p5N5p5N5p5N5p5N5p5N5', 'Mesero 1', 'MESERO', true),
+    ('cocinero1', 'cocinero1@barvip.com', '$2a$12$Y4CpB7u6c8b5p5N5p5N5p.5p5N5p5N5p5N5p5N5p5N5p5N5p5N5p5N5', 'Cocinero Principal', 'COCINERO', true),
+    ('bartender1', 'bartender1@barvip.com', '$2a$12$Y4CpB7u6c8b5p5N5p5N5p.5p5N5p5N5p5N5p5N5p5N5p5N5p5N5p5N5', 'Bartender 1', 'BARTENDER', true)
+ON CONFLICT (username) DO NOTHING;
+
+-- Insertar categorías de productos básicos
+INSERT INTO productos (codigo, nombre, descripcion, categoria, subcategoria, precio, costo, stock, stock_minimo, unidad_medida, iva, activo) 
+VALUES 
+    -- BEBIDAS
+    ('BEB-001', 'Coca-Cola', 'Refresco de cola 500ml', 'BEBIDA', 'REFRESCO', 25.00, 12.50, 100, 20, 'UNIDAD', 16.00, true),
+    ('BEB-002', 'Cerveza Corona', 'Cerveza clara 355ml', 'BEBIDA', 'CERVEZA', 45.00, 22.50, 80, 15, 'UNIDAD', 16.00, true),
+    ('BEB-003', 'Margarita', 'Cóctel de tequila con limón', 'BEBIDA', 'COCTEL', 85.00, 30.00, 50, 10, 'UNIDAD', 16.00, true),
+    ('BEB-004', 'Agua Mineral', 'Agua sin gas 500ml', 'BEBIDA', 'AGUA', 20.00, 8.00, 120, 30, 'UNIDAD', 16.00, true),
+    
+    -- COMIDAS
+    ('COM-001', 'Hamburguesa Clásica', 'Carne, queso, lechuga, tomate', 'COMIDA', 'HAMBURGUESA', 120.00, 45.00, 40, 10, 'UNIDAD', 16.00, true),
+    ('COM-002', 'Ensalada César', 'Pollo, lechuga, crutones, aderezo', 'COMIDA', 'ENSALADA', 95.00, 35.00, 30, 8, 'UNIDAD', 16.00, true),
+    ('COM-003', 'Alitas BBQ', '8 piezas con salsa BBQ', 'COMIDA', 'BOTANA', 110.00, 40.00, 25, 6, 'UNIDAD', 16.00, true),
+    ('COM-004', 'Pizza Pepperoni', 'Pizza mediana de pepperoni', 'COMIDA', 'PIZZA', 150.00, 60.00, 20, 5, 'UNIDAD', 16.00, true),
+    
+    -- POSTRES
+    ('POS-001', 'Pastel de Chocolate', 'Rebanada de pastel de chocolate', 'POSTRE', 'PASTEL', 65.00, 25.00, 15, 5, 'UNIDAD', 16.00, true),
+    ('POS-002', 'Flan Napolitano', 'Flan casero con caramelo', 'POSTRE', 'FLAN', 55.00, 20.00, 12, 4, 'UNIDAD', 16.00, true),
+    
+    -- EXTRAS
+    ('EXT-001', 'Papas Fritas', 'Porción individual', 'EXTRAS', 'ACOMPAÑAMIENTO', 35.00, 12.00, 60, 15, 'UNIDAD', 16.00, true),
+    ('EXT-002', 'Salsa Extra', 'Salsa de la casa', 'EXTRAS', 'SAZONADOR', 15.00, 5.00, 100, 25, 'UNIDAD', 16.00, true)
+ON CONFLICT (codigo) DO NOTHING;
+
+-- Insertar mesas
+INSERT INTO mesas (numero, nombre, capacidad, zona, estado, activa) 
+VALUES 
+    ('M01', 'Mesa 1 - Ventana', 4, 'SALÓN', 'DISPONIBLE', true),
+    ('M02', 'Mesa 2 - Centro', 6, 'SALÓN', 'DISPONIBLE', true),
+    ('M03', 'Mesa 3 - Esquina', 2, 'SALÓN', 'DISPONIBLE', true),
+    ('M04', 'Mesa VIP 1', 8, 'VIP', 'DISPONIBLE', true),
+    ('M05', 'Mesa VIP 2', 10, 'VIP', 'DISPONIBLE', true),
+    ('T01', 'Terraza 1', 4, 'TERRAZA', 'DISPONIBLE', true),
+    ('T02', 'Terraza 2', 4, 'TERRAZA', 'DISPONIBLE', true),
+    ('B01', 'Barra 1', 1, 'BARRA', 'DISPONIBLE', true),
+    ('B02', 'Barra 2', 1, 'BARRA', 'DISPONIBLE', true),
+    ('B03', 'Barra 3', 1, 'BARRA', 'DISPONIBLE', true)
+ON CONFLICT (numero) DO NOTHING;
+
+-- ============================================
+-- SECCIÓN 7: VISTAS PARA REPORTES
+-- ============================================
+
+-- Vista para reporte de ventas diarias
+CREATE OR REPLACE VIEW ventas_diarias AS
+SELECT 
+    DATE(o.fecha_creacion) AS fecha,
+    COUNT(DISTINCT o.id) AS total_ordenes,
+    SUM(o.total) AS total_ventas,
+    SUM(o.total_pagado) AS total_pagado,
+    AVG(o.total) AS promedio_venta,
+    MIN(o.total) AS venta_minima,
+    MAX(o.total) AS venta_maxima
+FROM ordenes o
+WHERE o.estado IN ('COMPLETADA', 'PAGADA')
+GROUP BY DATE(o.fecha_creacion)
+ORDER BY fecha DESC;
+
+-- Vista para productos más vendidos
+CREATE OR REPLACE VIEW productos_mas_vendidos AS
+SELECT 
+    p.codigo,
+    p.nombre,
+    p.categoria,
+    SUM(od.cantidad) AS total_vendido,
+    SUM(od.total) AS total_ingresos,
+    COUNT(DISTINCT od.orden_id) AS veces_vendido
+FROM productos p
+JOIN orden_detalles od ON p.id = od.producto_id
+JOIN ordenes o ON od.orden_id = o.id
+WHERE o.estado IN ('COMPLETADA', 'PAGADA')
+GROUP BY p.id, p.codigo, p.nombre, p.categoria
+ORDER BY total_vendido DESC;
+
+-- Vista para mesas más utilizadas
+CREATE OR REPLACE VIEW mesas_utilizacion AS
+SELECT 
+    m.numero,
+    m.nombre,
+    m.zona,
+    COUNT(o.id) AS total_ordenes,
+    SUM(o.total) AS total_ventas,
+    AVG(o.total) AS promedio_venta,
+    MIN(o.fecha_creacion) AS primera_uso,
+    MAX(o.fecha_creacion) AS ultimo_uso
+FROM mesas m
+LEFT JOIN ordenes o ON m.id = o.mesa_id
+WHERE o.estado IN ('COMPLETADA', 'PAGADA')
+GROUP BY m.id, m.numero, m.nombre, m.zona
+ORDER BY total_ventas DESC;
+
+-- ============================================
+-- SECCIÓN 8: PERMISOS Y SEGURIDAD
+-- ============================================
+
+-- Crear usuario de aplicación (si no existe)
+DO $$
+BEGIN
+    IF NOT EXISTS (SELECT FROM pg_catalog.pg_roles WHERE rolname = 'barvip_app') THEN
+        CREATE USER barvip_app WITH PASSWORD '${DB_PASSWORD}';
+    END IF;
+END
+$$;
+
+-- Otorgar permisos
+GRANT CONNECT ON DATABASE barvip TO barvip_app;
+GRANT USAGE ON SCHEMA public TO barvip_app;
+
+-- Permisos de lectura/escritura en tablas
+GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO barvip_app;
+GRANT USAGE ON ALL SEQUENCES IN SCHEMA public TO barvip_app;
+
+-- Permisos para vistas
+GRANT SELECT ON ventas_diarias TO barvip_app;
+GRANT SELECT ON productos_mas_vendidos TO barvip_app;
+GRANT SELECT ON mesas_utilizacion TO barvip_app;
+
+-- ============================================
+-- SECCIÓN 9: VERIFICACIÓN FINAL
+-- ============================================
+
+-- Mostrar resumen de la instalación
+SELECT 'ESQUEMA CREADO EXITOSAMENTE' AS mensaje;
+
+SELECT 
+    'TABLAS CREADAS: ' || COUNT(*) AS resumen
+FROM information_schema.tables 
+WHERE table_schema = 'public' AND table_type = 'BASE TABLE';
+
+SELECT 
+    'USUARIOS CREADOS: ' || COUNT(*) AS usuarios
+FROM usuarios;
+
+SELECT 
+    'PRODUCTOS CREADOS: ' || COUNT(*) AS productos
+FROM productos;
+
+SELECT 
+    'MESAS CREADAS: ' || COUNT(*) AS mesas
+FROM mesas;
+
+-- ============================================
+-- FIN DEL SCRIPT DE ESQUEMA
+-- ============================================
+
+

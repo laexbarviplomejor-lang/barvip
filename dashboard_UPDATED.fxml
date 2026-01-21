@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<BorderPane fx:id="mainPane"
+            xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.barvip.controller.DashboardController"
+            styleClass="dashboard-container">
+
+    <!-- BARRA SUPERIOR -->
+    <top>
+        <HBox styleClass="top-bar"
+              spacing="20"
+              alignment="CENTER_LEFT"
+              style="-fx-background-color: #2C3E50; -fx-padding: 15;">
+            <Label text="BAR VIP" style="-fx-text-fill: white; -fx-font-size: 20px; -fx-font-weight: bold;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <VBox alignment="CENTER_RIGHT">
+                <Label fx:id="welcomeLabel" style="-fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold;"/>
+                <Label fx:id="roleLabel" style="-fx-text-fill: #BDC3C7; -fx-font-size: 12px;"/>
+            </VBox>
+        </HBox>
+    </top>
+
+    <!-- SIDEBAR IZQUIERDO -->
+    <left>
+        <VBox styleClass="sidebar" spacing="0" prefWidth="220">
+            <padding>
+                <Insets top="20" right="0" bottom="20" left="0"/>
+            </padding>
+
+            <Label text="MENÚ PRINCIPAL"
+                   style="-fx-text-fill: #BDC3C7; -fx-font-size: 12px; -fx-font-weight: bold; -fx-padding: 10 20;">
+            </Label>
+
+            <Button fx:id="btnMembresias"
+                    text="👥 Membresías"
+                    onAction="#handleMembresias"
+                    styleClass="sidebar-button"
+                    maxWidth="Infinity">
+                <font><Font size="14"/></font>
+            </Button>
+
+            <Button fx:id="btnProductos"
+                    text="📦 Productos"
+                    onAction="#handleProductos"
+                    styleClass="sidebar-button"
+                    maxWidth="Infinity">
+                <font><Font size="14"/></font>
+            </Button>
+
+            <Button fx:id="btnVentas"
+                    text="💰 Ventas"
+                    onAction="#handleVentas"
+                    styleClass="sidebar-button"
+                    maxWidth="Infinity">
+                <font><Font size="14"/></font>
+            </Button>
+
+            <!-- NUEVO: BOTÓN DE PAGOS -->
+            <Button fx:id="btnPagos"
+                    text="💳 Pagos"
+                    onAction="#handlePagos"
+                    styleClass="sidebar-button"
+                    maxWidth="Infinity"
+                    style="-fx-background-color: #27ae60;">
+                <font><Font size="14"/></font>
+            </Button>
+
+            <Button fx:id="btnMesas"
+                    text="🪑 Mesas"
+                    onAction="#handleMesas"
+                    styleClass="sidebar-button"
+                    maxWidth="Infinity">
+                <font><Font size="14"/></font>
+            </Button>
+
+            <Button fx:id="btnInventario"
+                    text="📊 Inventario"
+                    onAction="#handleInventario"
+                    styleClass="sidebar-button"
+                    maxWidth="Infinity">
+                <font><Font size="14"/></font>
+            </Button>
+
+            <Button fx:id="btnReportes"
+                    text="📈 Reportes"
+                    onAction="#handleReportes"
+                    styleClass="sidebar-button"
+                    maxWidth="Infinity">
+                <font><Font size="14"/></font>
+            </Button>
+
+            <Button fx:id="btnUsuarios"
+                    text="👤 Usuarios"
+                    onAction="#handleUsuarios"
+                    styleClass="sidebar-button"
+                    maxWidth="Infinity">
+                <font><Font size="14"/></font>
+            </Button>
+
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <Separator style="-fx-background-color: #34495E;"/>
+
+            <Button fx:id="btnCerrarSesion"
+                    text="🚪 Cerrar Sesión"
+                    onAction="#handleCerrarSesion"
+                    styleClass="sidebar-button"
+                    maxWidth="Infinity"
+                    style="-fx-text-fill: #E74C3C;">
+                <font><Font size="14"/></font>
+            </Button>
+        </VBox>
+    </left>
+
+    <!-- ÁREA DE CONTENIDO -->
+    <center>
+        <StackPane fx:id="contentArea" styleClass="content-area">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+        </StackPane>
+    </center>
+</BorderPane>

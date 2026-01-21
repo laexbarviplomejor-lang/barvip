@@ -1,0 +1,181 @@
+ PRIORIDAD 1: INTEGRAR BÚSQUEDA DE PRODUCTOS
+Necesitamos que el controller busque productos reales de la base de datos, no simulaciones.
+
+📝 MODIFICAR VentasController.java
+notepad "src/main/java/com/barvip/controller/venta/VentasController.java"
+BUSCA la línea 11 (imports) y AGREGA:
+import com.barvip.model.Producto;
+import com.barvip.service.ProductoService;
+import com.barvip.service.MesaService;
+import com.barvip.service.MembresiaService;
+import com.barvip.model.Mesa;
+import com.barvip.model.Membresia;
+BUSCA la línea ~37 (constructor) y AGREGA:
+private final VentaService ventaService = new VentaService();
+private final ProductoService productoService = new ProductoService();  // ← AGREGAR
+private final MesaService mesaService = new MesaService();              // ← AGREGAR
+private final MembresiaService membresiaService = new MembresiaService(); // ← AGREGAR
+BUSCA el método cargarDatosIniciales() (línea ~107) y REEMPLAZA:
+private void cargarDatosIniciales() {
+    try {
+        // Cargar mesas disponibles
+        cargarMesasDisponibles();
+        
+        // Cargar membresías activas
+        cargarMembresiasActivas();
+        
+        // Actualizar totales
+        actualizarTotales();
+        
+    } catch (Exception e) {
+        logger.error("Error cargando datos iniciales", e);
+        mostrarError("Error de inicialización", e.getMessage());
+    }
+}
+
+private void cargarMesasDisponibles() {
+    try {
+        List<Mesa> mesas = mesaService.listarDisponibles();
+        cbMesa.getItems().clear();
+        cbMesa.getItems().add("Para llevar");
+        
+        for (Mesa mesa : mesas) {
+            cbMesa.getItems().add(mesa.getNumeroMesa() + " - " + 
+                                 mesa.getUbicacion() + 
+                                 " (" + mesa.getCapacidad() + " personas)");
+        }
+        
+        logger.info("Cargadas {} mesas disponibles", mesas.size());
+        
+    } catch (SQLException e) {
+        logger.error("Error cargando mesas", e);
+    }
+}
+
+private void cargarMembresiasActivas() {
+    try {
+        List<Membresia> membresias = membresiaService.listarTodas();
+        cbMembresia.getItems().clear();
+        cbMembresia.getItems().add("Sin membresía");
+        
+        for (Membresia m : membresias) {
+            if ("ACTIVA".equals(m.getEstado())) {
+                cbMembresia.getItems().add(m.getCodigoQR() + " - " + 
+                                          m.getNombreCompleto() + 
+                                          " (" + m.getTipoMembresia() + ")");
+            }
+        }
+        
+        logger.info("Cargadas {} membresías activas", membresias.size());
+        
+    } catch (SQLException e) {
+        logger.error("Error cargando membresías", e);
+    }
+}
+BUSCA buscarPorCodigoBarras() (línea ~120) y REEMPLAZA:
+@FXML
+private void buscarPorCodigoBarras() {
+    String codigo = txtCodigoBarras.getText().trim();
+    if (codigo.isEmpty()) return;
+    
+    try {
+        // Buscar producto REAL por código de barras
+        Optional<Producto> productoOpt = productoService.buscarPorCodigoBarras(codigo);
+        
+        if (productoOpt.isEmpty()) {
+            mostrarError("Producto no encontrado", "Código: " + codigo);
+            txtCodigoBarras.clear();
+            txtCodigoBarras.requestFocus();
+            return;
+        }
+        
+        Producto producto = productoOpt.get();
+        
+        // Verificar stock
+        if (producto.getStockActual() <= 0) {
+            mostrarError("Sin stock", "El producto " + producto.getNombre() + " no tiene stock disponible");
+            txtCodigoBarras.clear();
+            txtCodigoBarras.requestFocus();
+            return;
+        }
+        
+        // Crear detalle de orden
+        OrdenDetalle detalle = new OrdenDetalle();
+        detalle.setProductoId(producto.getId().longValue());
+        detalle.setNombreProducto(producto.getNombre());
+        detalle.setCodigoBarras(producto.getCodigoBarras());
+        detalle.setPrecioUnitario(producto.getPrecioVenta());
+        detalle.setCantidad(1);
+        
+        // Determinar categoría para distribución
+        if (producto.getCategoriaNombre() != null) {
+            detalle.setCategoria(producto.getCategoriaNombre().toUpperCase());
+        }
+        
+        detalle.calcularSubtotal();
+        
+        agregarAlCarrito(detalle);
+        
+        txtCodigoBarras.clear();
+        txtCodigoBarras.requestFocus();
+        
+        logger.info("Producto agregado: {} - ${}", producto.getNombre(), producto.getPrecioVenta());
+        
+    } catch (SQLException e) {
+        mostrarError("Error de base de datos", e.getMessage());
+        logger.error("Error buscando producto", e);
+    } catch (Exception e) {
+        mostrarError("Error", e.getMessage());
+        logger.error("Error inesperado", e);
+    }
+}
+BUSCA buscarProductos() (línea ~148) y REEMPLAZA:
+private void buscarProductos(String busqueda) {
+    try {
+        List<Producto> productos = productoService.buscarPorNombre(busqueda);
+        
+        if (productos.isEmpty()) {
+            logger.info("No se encontraron productos con: {}", busqueda);
+            return;
+        }
+        
+        // Mostrar resultados en un diálogo de selección
+        ChoiceDialog<Producto> dialog = new ChoiceDialog<>(productos.get(0), productos);
+        dialog.setTitle("Seleccionar Producto");
+        dialog.setHeaderText("Se encontraron " + productos.size() + " productos");
+        dialog.setContentText("Seleccione un producto:");
+        
+        Optional<Producto> resultado = dialog.showAndWait();
+        resultado.ifPresent(producto -> {
+            txtCodigoBarras.setText(producto.getCodigoBarras());
+            buscarPorCodigoBarras();
+        });
+        
+    } catch (SQLException e) {
+        logger.error("Error buscando productos", e);
+    }
+}
+⚠️ NECESITAS AGREGAR MÉTODO EN ProductoService.java
+notepad "src/main/java/com/barvip/service/ProductoService.java"
+BUSCA el final de la clase y AGREGA:
+/**
+ * Busca un producto por código de barras
+ */
+public Optional<Producto> buscarPorCodigoBarras(String codigoBarras) throws SQLException {
+    return productoDAO.buscarPorCodigoBarras(codigoBarras);
+}
+
+/**
+ * Busca productos por nombre (búsqueda parcial)
+ */
+public List<Producto> buscarPorNombre(String nombre) throws SQLException {
+    return productoDAO.buscarPorNombre(nombre);
+}
+✅ GUARDAR Y COMPILAR
+mvn clean compile
+🎯 SIGUIENTE PASO
+Una vez que compile, necesitamos:
+
+✅ Actualizar stock automáticamente al crear orden
+✅ Integrar ocupación de mesas automática
+✅ Aplicar descuentos de membresías

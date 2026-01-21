@@ -1,0 +1,365 @@
+2026-01-03 18:12:56.840 [com.barvip.TestAutenticacion.main()] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-01-03 18:12:57.935 [com.barvip.TestAutenticacion.main()] ERROR com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Exception during pool initialization.
+org.postgresql.util.PSQLException: FATAL: password authentication failed for user "postgres"
+	at org.postgresql.core.v3.ConnectionFactoryImpl.doAuthentication(ConnectionFactoryImpl.java:693)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.tryConnect(ConnectionFactoryImpl.java:203)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:258)
+	at org.postgresql.core.ConnectionFactory.openConnection(ConnectionFactory.java:54)
+	at org.postgresql.jdbc.PgConnection.<init>(PgConnection.java:263)
+	at org.postgresql.Driver.makeConnection(Driver.java:443)
+	at org.postgresql.Driver.connect(Driver.java:297)
+	at com.zaxxer.hikari.util.DriverDataSource.getConnection(DriverDataSource.java:138)
+	at com.zaxxer.hikari.pool.PoolBase.newConnection(PoolBase.java:359)
+	at com.zaxxer.hikari.pool.PoolBase.newPoolEntry(PoolBase.java:201)
+	at com.zaxxer.hikari.pool.HikariPool.createPoolEntry(HikariPool.java:470)
+	at com.zaxxer.hikari.pool.HikariPool.checkFailFast(HikariPool.java:561)
+	at com.zaxxer.hikari.pool.HikariPool.<init>(HikariPool.java:100)
+	at com.zaxxer.hikari.HikariDataSource.<init>(HikariDataSource.java:81)
+	at com.barvip.config.DatabaseConfig.initialize(DatabaseConfig.java:39)
+	at com.barvip.TestAutenticacion.main(TestAutenticacion.java:18)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568)
+	at org.codehaus.mojo.exec.AbstractExecJavaBase.executeMainMethod(AbstractExecJavaBase.java:402)
+	at org.codehaus.mojo.exec.ExecJavaMojo.executeMainMethod(ExecJavaMojo.java:142)
+	at org.codehaus.mojo.exec.AbstractExecJavaBase.doExecClassLoader(AbstractExecJavaBase.java:377)
+	at org.codehaus.mojo.exec.AbstractExecJavaBase.lambda$execute$0(AbstractExecJavaBase.java:287)
+	at java.base/java.lang.Thread.run(Thread.java:842)
+2026-01-03 18:12:57.939 [com.barvip.TestAutenticacion.main()] ERROR com.barvip.config.DatabaseConfig - Failed to initialize database
+com.zaxxer.hikari.pool.HikariPool$PoolInitializationException: Failed to initialize pool: FATAL: password authentication failed for user "postgres"
+	at com.zaxxer.hikari.pool.HikariPool.throwPoolInitializationException(HikariPool.java:596)
+	at com.zaxxer.hikari.pool.HikariPool.checkFailFast(HikariPool.java:582)
+	at com.zaxxer.hikari.pool.HikariPool.<init>(HikariPool.java:100)
+	at com.zaxxer.hikari.HikariDataSource.<init>(HikariDataSource.java:81)
+	at com.barvip.config.DatabaseConfig.initialize(DatabaseConfig.java:39)
+	at com.barvip.TestAutenticacion.main(TestAutenticacion.java:18)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568)
+	at org.codehaus.mojo.exec.AbstractExecJavaBase.executeMainMethod(AbstractExecJavaBase.java:402)
+	at org.codehaus.mojo.exec.ExecJavaMojo.executeMainMethod(ExecJavaMojo.java:142)
+	at org.codehaus.mojo.exec.AbstractExecJavaBase.doExecClassLoader(AbstractExecJavaBase.java:377)
+	at org.codehaus.mojo.exec.AbstractExecJavaBase.lambda$execute$0(AbstractExecJavaBase.java:287)
+	at java.base/java.lang.Thread.run(Thread.java:842)
+Caused by: org.postgresql.util.PSQLException: FATAL: password authentication failed for user "postgres"
+	at org.postgresql.core.v3.ConnectionFactoryImpl.doAuthentication(ConnectionFactoryImpl.java:693)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.tryConnect(ConnectionFactoryImpl.java:203)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:258)
+	at org.postgresql.core.ConnectionFactory.openConnection(ConnectionFactory.java:54)
+	at org.postgresql.jdbc.PgConnection.<init>(PgConnection.java:263)
+	at org.postgresql.Driver.makeConnection(Driver.java:443)
+	at org.postgresql.Driver.connect(Driver.java:297)
+	at com.zaxxer.hikari.util.DriverDataSource.getConnection(DriverDataSource.java:138)
+	at com.zaxxer.hikari.pool.PoolBase.newConnection(PoolBase.java:359)
+	at com.zaxxer.hikari.pool.PoolBase.newPoolEntry(PoolBase.java:201)
+	at com.zaxxer.hikari.pool.HikariPool.createPoolEntry(HikariPool.java:470)
+	at com.zaxxer.hikari.pool.HikariPool.checkFailFast(HikariPool.java:561)
+	... 13 common frames omitted
+2026-01-03 18:14:37.927 [com.barvip.TestAutenticacion.main()] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-01-03 18:14:39.072 [com.barvip.TestAutenticacion.main()] ERROR com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Exception during pool initialization.
+org.postgresql.util.PSQLException: FATAL: password authentication failed for user "postgres"
+	at org.postgresql.core.v3.ConnectionFactoryImpl.doAuthentication(ConnectionFactoryImpl.java:693)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.tryConnect(ConnectionFactoryImpl.java:203)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:258)
+	at org.postgresql.core.ConnectionFactory.openConnection(ConnectionFactory.java:54)
+	at org.postgresql.jdbc.PgConnection.<init>(PgConnection.java:263)
+	at org.postgresql.Driver.makeConnection(Driver.java:443)
+	at org.postgresql.Driver.connect(Driver.java:297)
+	at com.zaxxer.hikari.util.DriverDataSource.getConnection(DriverDataSource.java:138)
+	at com.zaxxer.hikari.pool.PoolBase.newConnection(PoolBase.java:359)
+	at com.zaxxer.hikari.pool.PoolBase.newPoolEntry(PoolBase.java:201)
+	at com.zaxxer.hikari.pool.HikariPool.createPoolEntry(HikariPool.java:470)
+	at com.zaxxer.hikari.pool.HikariPool.checkFailFast(HikariPool.java:561)
+	at com.zaxxer.hikari.pool.HikariPool.<init>(HikariPool.java:100)
+	at com.zaxxer.hikari.HikariDataSource.<init>(HikariDataSource.java:81)
+	at com.barvip.config.DatabaseConfig.initialize(DatabaseConfig.java:39)
+	at com.barvip.TestAutenticacion.main(TestAutenticacion.java:18)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568)
+	at org.codehaus.mojo.exec.AbstractExecJavaBase.executeMainMethod(AbstractExecJavaBase.java:402)
+	at org.codehaus.mojo.exec.ExecJavaMojo.executeMainMethod(ExecJavaMojo.java:142)
+	at org.codehaus.mojo.exec.AbstractExecJavaBase.doExecClassLoader(AbstractExecJavaBase.java:377)
+	at org.codehaus.mojo.exec.AbstractExecJavaBase.lambda$execute$0(AbstractExecJavaBase.java:287)
+	at java.base/java.lang.Thread.run(Thread.java:842)
+2026-01-03 18:14:39.080 [com.barvip.TestAutenticacion.main()] ERROR com.barvip.config.DatabaseConfig - Failed to initialize database
+com.zaxxer.hikari.pool.HikariPool$PoolInitializationException: Failed to initialize pool: FATAL: password authentication failed for user "postgres"
+	at com.zaxxer.hikari.pool.HikariPool.throwPoolInitializationException(HikariPool.java:596)
+	at com.zaxxer.hikari.pool.HikariPool.checkFailFast(HikariPool.java:582)
+	at com.zaxxer.hikari.pool.HikariPool.<init>(HikariPool.java:100)
+	at com.zaxxer.hikari.HikariDataSource.<init>(HikariDataSource.java:81)
+	at com.barvip.config.DatabaseConfig.initialize(DatabaseConfig.java:39)
+	at com.barvip.TestAutenticacion.main(TestAutenticacion.java:18)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568)
+	at org.codehaus.mojo.exec.AbstractExecJavaBase.executeMainMethod(AbstractExecJavaBase.java:402)
+	at org.codehaus.mojo.exec.ExecJavaMojo.executeMainMethod(ExecJavaMojo.java:142)
+	at org.codehaus.mojo.exec.AbstractExecJavaBase.doExecClassLoader(AbstractExecJavaBase.java:377)
+	at org.codehaus.mojo.exec.AbstractExecJavaBase.lambda$execute$0(AbstractExecJavaBase.java:287)
+	at java.base/java.lang.Thread.run(Thread.java:842)
+Caused by: org.postgresql.util.PSQLException: FATAL: password authentication failed for user "postgres"
+	at org.postgresql.core.v3.ConnectionFactoryImpl.doAuthentication(ConnectionFactoryImpl.java:693)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.tryConnect(ConnectionFactoryImpl.java:203)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:258)
+	at org.postgresql.core.ConnectionFactory.openConnection(ConnectionFactory.java:54)
+	at org.postgresql.jdbc.PgConnection.<init>(PgConnection.java:263)
+	at org.postgresql.Driver.makeConnection(Driver.java:443)
+	at org.postgresql.Driver.connect(Driver.java:297)
+	at com.zaxxer.hikari.util.DriverDataSource.getConnection(DriverDataSource.java:138)
+	at com.zaxxer.hikari.pool.PoolBase.newConnection(PoolBase.java:359)
+	at com.zaxxer.hikari.pool.PoolBase.newPoolEntry(PoolBase.java:201)
+	at com.zaxxer.hikari.pool.HikariPool.createPoolEntry(HikariPool.java:470)
+	at com.zaxxer.hikari.pool.HikariPool.checkFailFast(HikariPool.java:561)
+	... 13 common frames omitted
+2026-01-03 18:17:04.149 [com.barvip.TestAutenticacion.main()] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-01-03 18:17:05.309 [com.barvip.TestAutenticacion.main()] ERROR com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Exception during pool initialization.
+org.postgresql.util.PSQLException: FATAL: password authentication failed for user "postgres"
+	at org.postgresql.core.v3.ConnectionFactoryImpl.doAuthentication(ConnectionFactoryImpl.java:693)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.tryConnect(ConnectionFactoryImpl.java:203)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:258)
+	at org.postgresql.core.ConnectionFactory.openConnection(ConnectionFactory.java:54)
+	at org.postgresql.jdbc.PgConnection.<init>(PgConnection.java:263)
+	at org.postgresql.Driver.makeConnection(Driver.java:443)
+	at org.postgresql.Driver.connect(Driver.java:297)
+	at com.zaxxer.hikari.util.DriverDataSource.getConnection(DriverDataSource.java:138)
+	at com.zaxxer.hikari.pool.PoolBase.newConnection(PoolBase.java:359)
+	at com.zaxxer.hikari.pool.PoolBase.newPoolEntry(PoolBase.java:201)
+	at com.zaxxer.hikari.pool.HikariPool.createPoolEntry(HikariPool.java:470)
+	at com.zaxxer.hikari.pool.HikariPool.checkFailFast(HikariPool.java:561)
+	at com.zaxxer.hikari.pool.HikariPool.<init>(HikariPool.java:100)
+	at com.zaxxer.hikari.HikariDataSource.<init>(HikariDataSource.java:81)
+	at com.barvip.config.DatabaseConfig.initialize(DatabaseConfig.java:39)
+	at com.barvip.TestAutenticacion.main(TestAutenticacion.java:18)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568)
+	at org.codehaus.mojo.exec.AbstractExecJavaBase.executeMainMethod(AbstractExecJavaBase.java:402)
+	at org.codehaus.mojo.exec.ExecJavaMojo.executeMainMethod(ExecJavaMojo.java:142)
+	at org.codehaus.mojo.exec.AbstractExecJavaBase.doExecClassLoader(AbstractExecJavaBase.java:377)
+	at org.codehaus.mojo.exec.AbstractExecJavaBase.lambda$execute$0(AbstractExecJavaBase.java:287)
+	at java.base/java.lang.Thread.run(Thread.java:842)
+2026-01-03 18:17:05.315 [com.barvip.TestAutenticacion.main()] ERROR com.barvip.config.DatabaseConfig - Failed to initialize database
+com.zaxxer.hikari.pool.HikariPool$PoolInitializationException: Failed to initialize pool: FATAL: password authentication failed for user "postgres"
+	at com.zaxxer.hikari.pool.HikariPool.throwPoolInitializationException(HikariPool.java:596)
+	at com.zaxxer.hikari.pool.HikariPool.checkFailFast(HikariPool.java:582)
+	at com.zaxxer.hikari.pool.HikariPool.<init>(HikariPool.java:100)
+	at com.zaxxer.hikari.HikariDataSource.<init>(HikariDataSource.java:81)
+	at com.barvip.config.DatabaseConfig.initialize(DatabaseConfig.java:39)
+	at com.barvip.TestAutenticacion.main(TestAutenticacion.java:18)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568)
+	at org.codehaus.mojo.exec.AbstractExecJavaBase.executeMainMethod(AbstractExecJavaBase.java:402)
+	at org.codehaus.mojo.exec.ExecJavaMojo.executeMainMethod(ExecJavaMojo.java:142)
+	at org.codehaus.mojo.exec.AbstractExecJavaBase.doExecClassLoader(AbstractExecJavaBase.java:377)
+	at org.codehaus.mojo.exec.AbstractExecJavaBase.lambda$execute$0(AbstractExecJavaBase.java:287)
+	at java.base/java.lang.Thread.run(Thread.java:842)
+Caused by: org.postgresql.util.PSQLException: FATAL: password authentication failed for user "postgres"
+	at org.postgresql.core.v3.ConnectionFactoryImpl.doAuthentication(ConnectionFactoryImpl.java:693)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.tryConnect(ConnectionFactoryImpl.java:203)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:258)
+	at org.postgresql.core.ConnectionFactory.openConnection(ConnectionFactory.java:54)
+	at org.postgresql.jdbc.PgConnection.<init>(PgConnection.java:263)
+	at org.postgresql.Driver.makeConnection(Driver.java:443)
+	at org.postgresql.Driver.connect(Driver.java:297)
+	at com.zaxxer.hikari.util.DriverDataSource.getConnection(DriverDataSource.java:138)
+	at com.zaxxer.hikari.pool.PoolBase.newConnection(PoolBase.java:359)
+	at com.zaxxer.hikari.pool.PoolBase.newPoolEntry(PoolBase.java:201)
+	at com.zaxxer.hikari.pool.HikariPool.createPoolEntry(HikariPool.java:470)
+	at com.zaxxer.hikari.pool.HikariPool.checkFailFast(HikariPool.java:561)
+	... 13 common frames omitted
+2026-01-03 18:21:04.656 [com.barvip.TestAutenticacion.main()] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-01-03 18:21:05.802 [com.barvip.TestAutenticacion.main()] ERROR com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Exception during pool initialization.
+org.postgresql.util.PSQLException: FATAL: password authentication failed for user "postgres"
+	at org.postgresql.core.v3.ConnectionFactoryImpl.doAuthentication(ConnectionFactoryImpl.java:693)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.tryConnect(ConnectionFactoryImpl.java:203)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:258)
+	at org.postgresql.core.ConnectionFactory.openConnection(ConnectionFactory.java:54)
+	at org.postgresql.jdbc.PgConnection.<init>(PgConnection.java:263)
+	at org.postgresql.Driver.makeConnection(Driver.java:443)
+	at org.postgresql.Driver.connect(Driver.java:297)
+	at com.zaxxer.hikari.util.DriverDataSource.getConnection(DriverDataSource.java:138)
+	at com.zaxxer.hikari.pool.PoolBase.newConnection(PoolBase.java:359)
+	at com.zaxxer.hikari.pool.PoolBase.newPoolEntry(PoolBase.java:201)
+	at com.zaxxer.hikari.pool.HikariPool.createPoolEntry(HikariPool.java:470)
+	at com.zaxxer.hikari.pool.HikariPool.checkFailFast(HikariPool.java:561)
+	at com.zaxxer.hikari.pool.HikariPool.<init>(HikariPool.java:100)
+	at com.zaxxer.hikari.HikariDataSource.<init>(HikariDataSource.java:81)
+	at com.barvip.config.DatabaseConfig.initialize(DatabaseConfig.java:39)
+	at com.barvip.TestAutenticacion.main(TestAutenticacion.java:18)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568)
+	at org.codehaus.mojo.exec.AbstractExecJavaBase.executeMainMethod(AbstractExecJavaBase.java:402)
+	at org.codehaus.mojo.exec.ExecJavaMojo.executeMainMethod(ExecJavaMojo.java:142)
+	at org.codehaus.mojo.exec.AbstractExecJavaBase.doExecClassLoader(AbstractExecJavaBase.java:377)
+	at org.codehaus.mojo.exec.AbstractExecJavaBase.lambda$execute$0(AbstractExecJavaBase.java:287)
+	at java.base/java.lang.Thread.run(Thread.java:842)
+2026-01-03 18:21:05.809 [com.barvip.TestAutenticacion.main()] ERROR com.barvip.config.DatabaseConfig - Failed to initialize database
+com.zaxxer.hikari.pool.HikariPool$PoolInitializationException: Failed to initialize pool: FATAL: password authentication failed for user "postgres"
+	at com.zaxxer.hikari.pool.HikariPool.throwPoolInitializationException(HikariPool.java:596)
+	at com.zaxxer.hikari.pool.HikariPool.checkFailFast(HikariPool.java:582)
+	at com.zaxxer.hikari.pool.HikariPool.<init>(HikariPool.java:100)
+	at com.zaxxer.hikari.HikariDataSource.<init>(HikariDataSource.java:81)
+	at com.barvip.config.DatabaseConfig.initialize(DatabaseConfig.java:39)
+	at com.barvip.TestAutenticacion.main(TestAutenticacion.java:18)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568)
+	at org.codehaus.mojo.exec.AbstractExecJavaBase.executeMainMethod(AbstractExecJavaBase.java:402)
+	at org.codehaus.mojo.exec.ExecJavaMojo.executeMainMethod(ExecJavaMojo.java:142)
+	at org.codehaus.mojo.exec.AbstractExecJavaBase.doExecClassLoader(AbstractExecJavaBase.java:377)
+	at org.codehaus.mojo.exec.AbstractExecJavaBase.lambda$execute$0(AbstractExecJavaBase.java:287)
+	at java.base/java.lang.Thread.run(Thread.java:842)
+Caused by: org.postgresql.util.PSQLException: FATAL: password authentication failed for user "postgres"
+	at org.postgresql.core.v3.ConnectionFactoryImpl.doAuthentication(ConnectionFactoryImpl.java:693)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.tryConnect(ConnectionFactoryImpl.java:203)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:258)
+	at org.postgresql.core.ConnectionFactory.openConnection(ConnectionFactory.java:54)
+	at org.postgresql.jdbc.PgConnection.<init>(PgConnection.java:263)
+	at org.postgresql.Driver.makeConnection(Driver.java:443)
+	at org.postgresql.Driver.connect(Driver.java:297)
+	at com.zaxxer.hikari.util.DriverDataSource.getConnection(DriverDataSource.java:138)
+	at com.zaxxer.hikari.pool.PoolBase.newConnection(PoolBase.java:359)
+	at com.zaxxer.hikari.pool.PoolBase.newPoolEntry(PoolBase.java:201)
+	at com.zaxxer.hikari.pool.HikariPool.createPoolEntry(HikariPool.java:470)
+	at com.zaxxer.hikari.pool.HikariPool.checkFailFast(HikariPool.java:561)
+	... 13 common frames omitted
+2026-01-03 18:22:48.719 [com.barvip.TestAutenticacion.main()] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-01-03 18:22:48.893 [com.barvip.TestAutenticacion.main()] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@37653b48
+2026-01-03 18:22:48.895 [com.barvip.TestAutenticacion.main()] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-01-03 18:22:48.945 [com.barvip.TestAutenticacion.main()] INFO  com.barvip.config.DatabaseConfig - Database schema created successfully
+2026-01-03 18:22:48.949 [com.barvip.TestAutenticacion.main()] INFO  com.barvip.config.DatabaseConfig - Database initialized successfully
+2026-01-03 18:22:49.027 [com.barvip.TestAutenticacion.main()] WARN  c.b.service.AutenticacionService - Password incorrecto para usuario: admin
+2026-01-03 18:24:29.014 [com.barvip.TestAutenticacion.main()] INFO  com.barvip.dao.UsuarioDAO - Usuario creado: maalex3331
+2026-01-03 18:24:29.020 [com.barvip.TestAutenticacion.main()] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-01-03 18:24:29.022 [com.barvip.TestAutenticacion.main()] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-01-03 18:24:29.022 [com.barvip.TestAutenticacion.main()] INFO  com.barvip.config.DatabaseConfig - Database connection pool closed
+2026-01-03 18:25:16.701 [com.barvip.TestAutenticacion.main()] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-01-03 18:25:16.866 [com.barvip.TestAutenticacion.main()] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@218e5a80
+2026-01-03 18:25:16.868 [com.barvip.TestAutenticacion.main()] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-01-03 18:25:16.875 [com.barvip.TestAutenticacion.main()] INFO  com.barvip.config.DatabaseConfig - Database schema created successfully
+2026-01-03 18:25:16.880 [com.barvip.TestAutenticacion.main()] INFO  com.barvip.config.DatabaseConfig - Database initialized successfully
+2026-01-03 18:25:16.945 [com.barvip.TestAutenticacion.main()] WARN  c.b.service.AutenticacionService - Password incorrecto para usuario: admin
+2026-01-03 18:25:37.791 [com.barvip.TestAutenticacion.main()] INFO  c.b.service.AutenticacionService - Usuario autenticado: maalex3331
+2026-01-03 18:25:37.792 [com.barvip.TestAutenticacion.main()] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-01-03 18:25:37.794 [com.barvip.TestAutenticacion.main()] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-01-03 18:25:37.794 [com.barvip.TestAutenticacion.main()] INFO  com.barvip.config.DatabaseConfig - Database connection pool closed
+2026-01-03 18:29:09.290 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-01-03 18:29:09.497 [JavaFX Application Thread] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@6026fc3e
+2026-01-03 18:29:09.498 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-01-03 18:29:09.507 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - Database schema created successfully
+2026-01-03 18:29:09.513 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - Database initialized successfully
+2026-01-03 18:29:09.936 [JavaFX Application Thread] INFO  com.barvip.MainApp - Aplicación iniciada correctamente
+2026-01-03 18:29:53.526 [Thread-3] INFO  c.b.service.AutenticacionService - Usuario autenticado: maalex3331
+2026-01-03 18:29:53.529 [JavaFX Application Thread] INFO  c.barvip.controller.LoginController - Login exitoso para usuario: maalex3331
+2026-01-03 18:29:53.530 [JavaFX Application Thread] ERROR com.barvip.MainApp - Error al mostrar dashboard
+java.lang.IllegalStateException: Location is not set.
+	at javafx.fxml@20.0.1/javafx.fxml.FXMLLoader.loadImpl(FXMLLoader.java:2556)
+	at javafx.fxml@20.0.1/javafx.fxml.FXMLLoader.load(FXMLLoader.java:2531)
+	at com.barvip.MainApp.mostrarDashboard(MainApp.java:63)
+	at com.barvip.controller.LoginController.lambda$handleLogin$0(LoginController.java:65)
+	at javafx.graphics@20.0.1/com.sun.javafx.application.PlatformImpl.lambda$runLater$10(PlatformImpl.java:456)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:399)
+	at javafx.graphics@20.0.1/com.sun.javafx.application.PlatformImpl.lambda$runLater$11(PlatformImpl.java:455)
+	at javafx.graphics@20.0.1/com.sun.glass.ui.InvokeLaterDispatcher$Future.run(InvokeLaterDispatcher.java:95)
+	at javafx.graphics@20.0.1/com.sun.glass.ui.win.WinApplication._runLoop(Native Method)
+	at javafx.graphics@20.0.1/com.sun.glass.ui.win.WinApplication.lambda$runLoop$3(WinApplication.java:185)
+	at java.base/java.lang.Thread.run(Thread.java:842)
+2026-01-03 18:30:20.523 [Thread-4] INFO  c.b.service.AutenticacionService - Usuario autenticado: maalex3331
+2026-01-03 18:30:20.523 [JavaFX Application Thread] INFO  c.barvip.controller.LoginController - Login exitoso para usuario: maalex3331
+2026-01-03 18:30:20.523 [JavaFX Application Thread] ERROR com.barvip.MainApp - Error al mostrar dashboard
+java.lang.IllegalStateException: Location is not set.
+	at javafx.fxml@20.0.1/javafx.fxml.FXMLLoader.loadImpl(FXMLLoader.java:2556)
+	at javafx.fxml@20.0.1/javafx.fxml.FXMLLoader.load(FXMLLoader.java:2531)
+	at com.barvip.MainApp.mostrarDashboard(MainApp.java:63)
+	at com.barvip.controller.LoginController.lambda$handleLogin$0(LoginController.java:65)
+	at javafx.graphics@20.0.1/com.sun.javafx.application.PlatformImpl.lambda$runLater$10(PlatformImpl.java:456)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:399)
+	at javafx.graphics@20.0.1/com.sun.javafx.application.PlatformImpl.lambda$runLater$11(PlatformImpl.java:455)
+	at javafx.graphics@20.0.1/com.sun.glass.ui.InvokeLaterDispatcher$Future.run(InvokeLaterDispatcher.java:95)
+	at javafx.graphics@20.0.1/com.sun.glass.ui.win.WinApplication._runLoop(Native Method)
+	at javafx.graphics@20.0.1/com.sun.glass.ui.win.WinApplication.lambda$runLoop$3(WinApplication.java:185)
+	at java.base/java.lang.Thread.run(Thread.java:842)
+2026-01-03 18:30:26.030 [JavaFX Application Thread] INFO  com.barvip.MainApp - Cerrando aplicación...
+2026-01-03 18:30:26.030 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-01-03 18:30:26.034 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-01-03 18:30:26.034 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - Database connection pool closed
+2026-01-03 18:32:04.118 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-01-03 18:32:04.303 [JavaFX Application Thread] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@41226f8e
+2026-01-03 18:32:04.305 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-01-03 18:32:04.315 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - Database schema created successfully
+2026-01-03 18:32:04.321 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - Database initialized successfully
+2026-01-03 18:32:04.693 [JavaFX Application Thread] INFO  com.barvip.MainApp - Aplicación iniciada correctamente
+2026-01-03 18:32:25.432 [Thread-3] INFO  c.b.service.AutenticacionService - Usuario autenticado: maalex3331
+2026-01-03 18:32:25.435 [JavaFX Application Thread] INFO  c.barvip.controller.LoginController - Login exitoso para usuario: maalex3331
+2026-01-03 18:32:41.506 [JavaFX Application Thread] INFO  com.barvip.MainApp - Cerrando aplicación...
+2026-01-03 18:32:41.507 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-01-03 18:32:41.510 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-01-03 18:32:41.510 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - Database connection pool closed
+2026-01-03 23:05:47.359 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-01-03 23:05:47.718 [JavaFX Application Thread] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@6c8944d1
+2026-01-03 23:05:47.719 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-01-03 23:05:47.729 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - Database schema created successfully
+2026-01-03 23:05:47.735 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - Database initialized successfully
+2026-01-03 23:05:48.130 [JavaFX Application Thread] INFO  com.barvip.MainApp - Aplicación iniciada correctamente
+2026-01-03 23:06:02.991 [Thread-3] INFO  c.b.service.AutenticacionService - Usuario autenticado: maalex3331
+2026-01-03 23:06:02.992 [JavaFX Application Thread] INFO  c.barvip.controller.LoginController - Login exitoso para usuario: maalex3331
+2026-01-03 23:06:11.562 [JavaFX Application Thread] INFO  c.b.controller.MembresiasController - Membresías cargadas: 0
+2026-01-03 23:06:11.563 [JavaFX Application Thread] INFO  c.b.controller.DashboardController - Vista cargada: /fxml/membresias.fxml
+2026-01-03 23:08:17.587 [JavaFX Application Thread] INFO  com.barvip.dao.MembresiaDAO - Membresía creada: 001 - mario dominguez
+2026-01-03 23:08:17.588 [JavaFX Application Thread] INFO  com.barvip.service.MembresiaService - Membresía creada: 001 - mario dominguez
+2026-01-03 23:08:23.613 [JavaFX Application Thread] INFO  c.b.controller.MembresiasController - Membresías cargadas: 1
+2026-01-03 23:08:37.197 [JavaFX Application Thread] INFO  c.b.controller.MembresiasController - Membresías cargadas: 1
+2026-01-03 23:08:37.198 [JavaFX Application Thread] INFO  c.b.controller.DashboardController - Vista cargada: /fxml/membresias.fxml
+2026-01-03 23:08:39.588 [JavaFX Application Thread] INFO  c.b.controller.MembresiasController - Membresías cargadas: 1
+2026-01-03 23:08:39.589 [JavaFX Application Thread] INFO  c.b.controller.DashboardController - Vista cargada: /fxml/membresias.fxml
+2026-01-03 23:08:44.113 [JavaFX Application Thread] INFO  c.b.controller.MembresiasController - Membresías cargadas: 1
+2026-01-03 23:08:44.113 [JavaFX Application Thread] INFO  c.b.controller.DashboardController - Vista cargada: /fxml/membresias.fxml
+2026-01-03 23:09:06.075 [JavaFX Application Thread] INFO  c.b.controller.MembresiasController - Membresías cargadas: 1
+2026-01-03 23:09:06.076 [JavaFX Application Thread] INFO  c.b.controller.DashboardController - Vista cargada: /fxml/membresias.fxml
+2026-01-03 23:09:07.263 [JavaFX Application Thread] INFO  c.b.controller.MembresiasController - Membresías cargadas: 1
+2026-01-03 23:09:07.264 [JavaFX Application Thread] INFO  c.b.controller.DashboardController - Vista cargada: /fxml/membresias.fxml
+2026-01-03 23:09:11.643 [JavaFX Application Thread] INFO  c.b.controller.DashboardController - Sesión cerrada
+2026-01-03 23:09:29.052 [Thread-4] INFO  c.b.service.AutenticacionService - Usuario autenticado: maalex3331
+2026-01-03 23:09:29.052 [JavaFX Application Thread] INFO  c.barvip.controller.LoginController - Login exitoso para usuario: maalex3331
+2026-01-03 23:09:43.187 [JavaFX Application Thread] INFO  c.b.controller.MembresiasController - Membresías cargadas: 1
+2026-01-03 23:09:43.187 [JavaFX Application Thread] INFO  c.b.controller.DashboardController - Vista cargada: /fxml/membresias.fxml
+2026-01-03 23:09:57.816 [JavaFX Application Thread] INFO  c.b.controller.MembresiasController - Membresías cargadas: 1
+2026-01-03 23:12:16.897 [JavaFX Application Thread] INFO  com.barvip.dao.MembresiaDAO - Membresía creada: 002 - pedro prueba
+2026-01-03 23:12:16.898 [JavaFX Application Thread] INFO  com.barvip.service.MembresiaService - Membresía creada: 002 - pedro prueba
+2026-01-03 23:12:25.172 [JavaFX Application Thread] INFO  c.b.controller.MembresiasController - Membresías cargadas: 2
+2026-01-03 23:12:29.083 [JavaFX Application Thread] INFO  c.b.controller.MembresiasController - Membresías cargadas: 2
+2026-01-03 23:12:29.083 [JavaFX Application Thread] INFO  c.b.controller.DashboardController - Vista cargada: /fxml/membresias.fxml
+2026-01-03 23:16:28.924 [JavaFX Application Thread] INFO  c.b.controller.DashboardController - Sesión cerrada
+2026-01-03 23:16:30.843 [JavaFX Application Thread] INFO  com.barvip.MainApp - Cerrando aplicación...
+2026-01-03 23:16:30.843 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-01-03 23:16:30.846 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-01-03 23:16:30.846 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - Database connection pool closed
+2026-01-03 23:18:05.500 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-01-03 23:18:05.692 [JavaFX Application Thread] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@2dcdcce5
+2026-01-03 23:18:05.693 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-01-03 23:18:05.703 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - Database schema created successfully
+2026-01-03 23:18:05.709 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - Database initialized successfully
+2026-01-03 23:18:06.078 [JavaFX Application Thread] INFO  com.barvip.MainApp - Aplicación iniciada correctamente
+2026-01-03 23:18:23.823 [Thread-3] INFO  c.b.service.AutenticacionService - Usuario autenticado: maalex3331
+2026-01-03 23:18:23.824 [JavaFX Application Thread] INFO  c.barvip.controller.LoginController - Login exitoso para usuario: maalex3331
+2026-01-03 23:18:26.790 [JavaFX Application Thread] INFO  c.b.controller.MembresiasController - Membresías cargadas: 2
+2026-01-03 23:18:26.791 [JavaFX Application Thread] INFO  c.b.controller.DashboardController - Vista cargada: /fxml/membresias.fxml
+2026-01-03 23:19:30.256 [JavaFX Application Thread] INFO  com.barvip.dao.MembresiaDAO - Membresía creada: 003 - juan perez
+2026-01-03 23:19:30.257 [JavaFX Application Thread] INFO  com.barvip.service.MembresiaService - Membresía creada: 003 - juan perez
+2026-01-03 23:19:36.307 [JavaFX Application Thread] INFO  c.b.controller.MembresiasController - Membresías cargadas: 3
+2026-01-03 23:19:48.028 [JavaFX Application Thread] INFO  c.b.controller.DashboardController - Sesión cerrada
+2026-01-03 23:19:50.139 [JavaFX Application Thread] INFO  com.barvip.MainApp - Cerrando aplicación...
+2026-01-03 23:19:50.140 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-01-03 23:19:50.143 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-01-03 23:19:50.143 [JavaFX Application Thread] INFO  com.barvip.config.DatabaseConfig - Database connection pool closed
